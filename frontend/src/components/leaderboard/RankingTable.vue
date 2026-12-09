@@ -19,7 +19,7 @@
                 v-for="(entry, index) in entries"
                 :key="entry.model.id"
                 :to="{ name: 'leaderboard-model', params: { modelId: entry.model.id } }"
-                class="ranking-table__row ranking-table__link row no-wrap items-center"
+                class="ranking-table__row ranking-table__link plain-link row no-wrap items-center"
             >
                 <span class="ranking-table__rank text-subtitle1 text-muted">
                     {{ firstRank + index }}
@@ -85,7 +85,6 @@ const submissions = useSubmissionsStore();
     &__link {
         border-radius: var(--or-radius-md);
         color: var(--or-text);
-        text-decoration: none;
 
         &:hover {
             background: var(--or-bg-surface);

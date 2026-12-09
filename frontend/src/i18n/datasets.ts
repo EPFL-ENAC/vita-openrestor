@@ -89,18 +89,6 @@ export const datasetsMessages = {
         en: 'Install the AWS CLI',
         fr: 'Installer l’AWS CLI',
     },
-    'datasets.download.copy': {
-        en: 'Copy command',
-        fr: 'Copier la commande',
-    },
-    'datasets.download.copied': {
-        en: 'Copied',
-        fr: 'Copiée',
-    },
-    'datasets.download.close': {
-        en: 'Close',
-        fr: 'Fermer',
-    },
 
     'datasets.splits.train.name': {
         en: 'Train',

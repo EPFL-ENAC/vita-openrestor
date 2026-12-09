@@ -1,7 +1,7 @@
 <template>
     <router-link
         to="/"
-        class="app-brand row inline no-wrap items-center"
+        class="app-brand plain-link row inline no-wrap items-center"
         :class="{ 'app-brand--compact': compact }"
     >
         <!-- Signal bars of the brand mark, heights relative to the mark size -->
@@ -36,7 +36,6 @@ const { t } = useI18n();
 .app-brand {
     gap: var(--or-spacing-sm);
     color: var(--or-text);
-    text-decoration: none;
 
     &__mark {
         gap: var(--or-spacing-xxs);
