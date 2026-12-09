@@ -17,12 +17,28 @@ export const useDatasetsStore = defineStore('datasets', () => {
 
     const track = computed(() => catalog.value?.tracks.find((t) => t.id === trackId.value) ?? null);
 
+    // Tracks scored on the leaderboard. A track that is not ranked is on the datasets page only.
+    const rankedTracks = computed(() => catalog.value?.tracks.filter((t) => t.ranked) ?? []);
+
     async function load() {
         const data = await fetchCatalog();
         catalog.value = data;
         if (!data.tracks.some((t) => t.id === trackId.value)) {
             trackId.value = data.tracks[0]?.id ?? null;
         }
+    }
+
+    // The leaderboard pages call this: they show ranked tracks only, so they leave a track
+    // that is not ranked for the first ranked one. Does nothing before the catalog loads.
+    function selectRankedTrack() {
+        if (!catalog.value || track.value?.ranked) {
+            return;
+        }
+        const first = rankedTracks.value[0];
+        if (!first) {
+            throw new Error('No ranked track in the catalog');
+        }
+        trackId.value = first.id;
     }
 
     function selectTrack(id: string) {
@@ -56,5 +72,5 @@ export const useDatasetsStore = defineStore('datasets', () => {
         );
     }
 
-    return { catalog, trackId, track, load, selectTrack, play };
+    return { catalog, trackId, track, rankedTracks, load, selectTrack, selectRankedTrack, play };
 });

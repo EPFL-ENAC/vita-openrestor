@@ -170,7 +170,7 @@ const leaderboard = useLeaderboardStore();
 const player = usePlayerStore();
 
 const isDesktop = computed(() => $q.screen.gt.sm);
-const tracks = computed(() => datasets.catalog?.tracks ?? []);
+const tracks = computed(() => datasets.rankedTracks);
 const trackId = computed(() => datasets.trackId);
 const release = computed(() => leaderboard.board?.release ?? '');
 const podium = computed(() => leaderboard.ranked.slice(0, PODIUM_SIZE));
@@ -183,10 +183,14 @@ const sortLabel = computed(() =>
     t('leaderboard.sortBy', { metric: t(`leaderboard.metrics.${leaderboard.sort}`) }),
 );
 
+// Before the watchers below run, so they never load the leaderboard of an unranked track
+datasets.selectRankedTrack();
+
 onMounted(async () => {
     if (!datasets.catalog) {
         await datasets.load();
     }
+    datasets.selectRankedTrack();
 });
 
 // Reload the ranking whenever the track changes (here or on the datasets page)

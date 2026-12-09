@@ -1,13 +1,18 @@
 // A track is one benchmark dataset (SyntheticSimple, synthetic_blind, real_blind).
-// Every model is scored on every track, so the same ids drive the datasets page
-// and the leaderboard tabs.
+// Every model is scored on every ranked track, so the same ids drive the datasets page
+// and the leaderboard tabs. A track that is not ranked (the smoke test data) is on the
+// datasets page only.
 export interface DatasetTrack {
     id: string;
     name: string;
+    ranked: boolean;
     description: string;
     // How degraded versions relate to an original clip, e.g. "21, ordered" or "1, random"
     versionsPerClip: string;
     degradations: string[];
+    // Bucket prefix of every file of the track (all splits, original and degraded).
+    // null until the track is published.
+    downloadPrefix: string | null;
     splits: DatasetSplit[];
 }
 
@@ -25,8 +30,15 @@ export interface DatasetSplit {
     // A hidden split is listed but cannot be downloaded
     hidden: boolean;
     parts: SplitPart[];
+    // Bucket prefixes of the split and of each part. null until the split is published.
+    download: SplitDownloadPrefixes | null;
     // A few clips anyone can play on the page
     samples: DatasetSample[];
+}
+
+export interface SplitDownloadPrefixes {
+    prefix: string;
+    parts: Record<SplitPart, string>;
 }
 
 export interface DatasetSample {
@@ -44,6 +56,14 @@ export interface DatasetInfo {
     metadataStandards: string[];
     // Not chosen yet (Creative Commons or MIT)
     licence: string;
+    storage: DatasetStorage;
+}
+
+// Public S3 bucket that holds the dataset files. Users download them with a sync command,
+// which resumes after a dropped connection and so holds up for terabyte splits.
+export interface DatasetStorage {
+    endpoint: string;
+    bucket: string;
 }
 
 export interface DatasetCatalog {

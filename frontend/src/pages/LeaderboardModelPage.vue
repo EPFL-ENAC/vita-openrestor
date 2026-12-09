@@ -294,10 +294,14 @@ const others = computed(() =>
         .slice(0, OTHER_MODELS),
 );
 
+// Before the watchers below run, so they never load the leaderboard of an unranked track
+datasets.selectRankedTrack();
+
 onMounted(async () => {
     if (!datasets.catalog) {
         await datasets.load();
     }
+    datasets.selectRankedTrack();
 });
 
 watch(

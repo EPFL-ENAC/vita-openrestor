@@ -52,6 +52,56 @@ export const datasetsMessages = {
         fr: "Télécharger l'audio {part} de la partie {split}",
     },
 
+    'datasets.downloadSplit': {
+        en: 'Download original and degraded audio of the {split} split',
+        fr: "Télécharger l'audio original et dégradé de la partie {split}",
+    },
+
+    'datasets.download.all': {
+        en: 'Download all',
+        fr: 'Tout télécharger',
+    },
+    'datasets.download.notPublished': {
+        en: 'Not published yet',
+        fr: 'Pas encore publié',
+    },
+    'datasets.download.trackTitle': {
+        en: '{track} · all splits',
+        fr: '{track} · toutes les parties',
+    },
+    'datasets.download.splitTitle': {
+        en: '{track} · {split} split',
+        fr: '{track} · partie {split}',
+    },
+    'datasets.download.partTitle': {
+        en: '{track} · {split} split · {part}',
+        fr: '{track} · partie {split} · {part}',
+    },
+    'datasets.download.intro': {
+        en: 'Run this command in a terminal. It copies the files into a folder named openrestor, in the current folder.',
+        fr: 'Lancez cette commande dans un terminal. Elle copie les fichiers dans un dossier openrestor, dans le dossier courant.',
+    },
+    'datasets.download.resume': {
+        en: 'If the download stops, run the same command again. It skips the files that are complete.',
+        fr: 'Si le téléchargement s’arrête, relancez la même commande. Elle ignore les fichiers déjà complets.',
+    },
+    'datasets.download.install': {
+        en: 'Install the AWS CLI',
+        fr: 'Installer l’AWS CLI',
+    },
+    'datasets.download.copy': {
+        en: 'Copy command',
+        fr: 'Copier la commande',
+    },
+    'datasets.download.copied': {
+        en: 'Copied',
+        fr: 'Copiée',
+    },
+    'datasets.download.close': {
+        en: 'Close',
+        fr: 'Fermer',
+    },
+
     'datasets.splits.train.name': {
         en: 'Train',
         fr: 'Entraînement',
@@ -81,6 +131,10 @@ export const datasetsMessages = {
     'datasets.parts.degraded': {
         en: 'Degraded',
         fr: 'Dégradé',
+    },
+    'datasets.parts.all': {
+        en: 'All',
+        fr: 'Tout',
     },
 
     'datasets.samples.title': {

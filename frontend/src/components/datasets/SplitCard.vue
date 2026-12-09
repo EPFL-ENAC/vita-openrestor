@@ -26,6 +26,14 @@
                             split: name,
                         })
                     "
+                    :disable="!split.download"
+                    @click="emit('download', split.id, part)"
+                />
+                <split-download
+                    :label="t('datasets.parts.all')"
+                    :a11y-label="t('datasets.downloadSplit', { split: name })"
+                    :disable="!split.download"
+                    @click="emit('download', split.id, 'all')"
                 />
             </div>
         </header>
@@ -95,7 +103,8 @@ import LockedBadge from 'components/LockedBadge.vue';
 import SoundThumb from 'components/SoundThumb.vue';
 import { formatDuration } from 'components/leaderboard/format';
 import SplitDownload from './SplitDownload.vue';
-import type { DatasetSample, DatasetSplit, SplitId } from 'src/types/datasets';
+import { formatSize } from './download';
+import type { DatasetSample, DatasetSplit, SplitId, SplitPart } from 'src/types/datasets';
 
 // One split of a track: download buttons and a few sample clips. A hidden split shows a
 // Locked badge instead of downloads.
@@ -110,6 +119,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{
     play: [splitId: SplitId, sample: DatasetSample];
+    // Original or degraded half of the split, or both
+    download: [splitId: SplitId, part: SplitPart | 'all'];
 }>();
 
 const { t, n, locale } = useI18n();
@@ -117,21 +128,12 @@ const player = usePlayerStore();
 
 const name = computed(() => t(`datasets.splits.${props.split.id}.name`));
 
-const GB = 1e9;
-const TB = 1e12;
-
-function formatSize(bytes: number): string {
-    const [value, unit] = bytes >= TB ? [bytes / TB, 'TB'] : [bytes / GB, 'GB'];
-    const number = new Intl.NumberFormat(locale.value, { maximumFractionDigits: 1 }).format(value);
-    return `${number} ${unit}`;
-}
-
 const stats = computed(() =>
     [
         t('datasets.clips', { n: n(props.split.clipCount) }),
         props.split.sizeBytes === null
             ? t('datasets.notDownloadable')
-            : formatSize(props.split.sizeBytes),
+            : formatSize(props.split.sizeBytes, locale.value),
         props.split.hidden ? null : t('datasets.contents.pairs'),
     ]
         .filter(Boolean)
