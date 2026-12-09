@@ -4,12 +4,17 @@
         "clipSeconds": 30,
         "audioFormat": "WAV (to confirm)",
         "metadataStandards": ["Dublin Core", "AudioMD"],
-        "licence": "CC or MIT (to confirm)"
+        "licence": "CC or MIT (to confirm)",
+        "storage": {
+            "endpoint": "https://datasets.epfl.ch",
+            "bucket": "openrestor"
+        }
     },
     "tracks": [
         {
             "id": "synthetic-simple",
             "name": "SyntheticSimple",
+            "ranked": true,
             "description": "Every original clip comes with 21 degraded versions, in a fixed order.",
             "versionsPerClip": "21, ordered",
             "degradations": [
@@ -35,6 +40,7 @@
                 "eq_tilt",
                 "phase_shift"
             ],
+            "downloadPrefix": null,
             "splits": [
                 {
                     "id": "train",
@@ -42,6 +48,7 @@
                     "sizeBytes": 2190000000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "syntheticsimple_train_00012",
@@ -75,6 +82,7 @@
                     "sizeBytes": 274000000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "syntheticsimple_0412",
@@ -107,6 +115,7 @@
         {
             "id": "synthetic-blind",
             "name": "synthetic_blind",
+            "ranked": true,
             "description": "Each clip gets a random mix of synthetic degradations. The mix is not given to the model.",
             "versionsPerClip": "1, random",
             "degradations": [
@@ -121,6 +130,7 @@
                 "packet_loss",
                 "compression"
             ],
+            "downloadPrefix": null,
             "splits": [
                 {
                     "id": "train",
@@ -128,6 +138,7 @@
                     "sizeBytes": 104000000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "synthetic_train_00031",
@@ -161,6 +172,7 @@
                     "sizeBytes": 13000000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "synthetic_0087",
@@ -193,9 +205,11 @@
         {
             "id": "real-blind",
             "name": "real_blind",
+            "ranked": true,
             "description": "Recordings with real, undocumented degradations. Original references exist only where a better source was found.",
             "versionsPerClip": "1, real",
             "degradations": [],
+            "downloadPrefix": null,
             "splits": [
                 {
                     "id": "train",
@@ -203,6 +217,7 @@
                     "sizeBytes": 15600000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "real_train_0007",
@@ -236,6 +251,7 @@
                     "sizeBytes": 2100000000,
                     "hidden": false,
                     "parts": ["original", "degraded"],
+                    "download": null,
                     "samples": [
                         {
                             "id": "real_0019",
@@ -260,6 +276,43 @@
                             "degradation": "real",
                             "severity": "unknown",
                             "durationSeconds": 30
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "smoke-test",
+            "name": "Smoke test",
+            "ranked": false,
+            "description": "One generated original and degraded pair that tests the download. It is not part of the benchmark.",
+            "versionsPerClip": "1",
+            "degradations": ["fixture_gain_noise"],
+            "downloadPrefix": "smoke/2026-11-12-v1/",
+            "splits": [
+                {
+                    "id": "test",
+                    "clipCount": 1,
+                    "sizeBytes": 15877844,
+                    "hidden": false,
+                    "parts": ["original", "degraded"],
+                    "download": {
+                        "prefix": "smoke/2026-11-12-v1/",
+                        "parts": {
+                            "original": "smoke/2026-11-12-v1/clean/",
+                            "degraded": "smoke/2026-11-12-v1/degraded/"
+                        }
+                    },
+                    "samples": [
+                        {
+                            "id": "dash-smoke-001",
+                            "degradation": "fixture_gain_noise",
+                            "severity": "fixture_only",
+                            "durationSeconds": 30,
+                            "audio": {
+                                "original": "https://datasets.epfl.ch/openrestor/smoke/2026-11-12-v1/clean/audio/dash-smoke-001.wav",
+                                "degraded": "https://datasets.epfl.ch/openrestor/smoke/2026-11-12-v1/degraded/audio/dash-smoke-001.wav"
+                            }
                         }
                     ]
                 }

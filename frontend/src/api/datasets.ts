@@ -15,10 +15,13 @@ export function fetchCatalog(): Promise<DatasetCatalog> {
                 ...split,
                 id: split.id as DatasetSplit['id'],
                 parts: split.parts as SplitPart[],
-                // Every clip uses the same mock audio until the API serves real clips
+                // A clip without its own audio (not published yet) uses the mock audio
                 samples: split.samples.map((sample) => ({
                     ...sample,
-                    audio: { original: audio.original, degraded: audio.degraded },
+                    audio:
+                        'audio' in sample
+                            ? sample.audio
+                            : { original: audio.original, degraded: audio.degraded },
                 })),
             })),
         })),

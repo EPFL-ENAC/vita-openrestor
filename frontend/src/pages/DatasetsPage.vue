@@ -3,7 +3,7 @@
         <template v-if="catalog">
             <dataset-heading
                 :dataset="catalog.dataset"
-                :track-count="catalog.tracks.length"
+                :track-count="datasets.rankedTracks.length"
                 :compact="!isDesktop"
             />
 
@@ -37,15 +37,32 @@
                         :split="split"
                         :compact="!isDesktop"
                         @play="play"
+                        @download="downloadSplit"
                     />
                 </template>
             </div>
+
+            <download-dialog
+                v-if="download"
+                v-model="dialogOpen"
+                :title="download.title"
+                :size-bytes="download.sizeBytes"
+                :command="syncCommand(catalog.dataset.storage, download.prefix)"
+            />
         </template>
 
         <template v-if="catalog && track" #aside>
             <div class="datasets-page__panel column no-wrap">
                 <h2 class="text-h6 q-ma-none">{{ t('datasets.trackDetails') }}</h2>
                 <track-details :track="track" :dataset="catalog.dataset" />
+                <action-button
+                    block
+                    tone="accent"
+                    :label="`↓ ${t('datasets.download.all')}`"
+                    :disable="!track.downloadPrefix"
+                    :title="track.downloadPrefix ? undefined : t('datasets.download.notPublished')"
+                    @click="downloadTrack"
+                />
                 <action-button
                     block
                     :label="`↓ ${t('datasets.recipes')}`"
@@ -57,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { exportFile, useQuasar } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useDatasetsStore } from 'src/stores/datasets';
@@ -67,7 +84,9 @@ import TrackTabs from 'components/TrackTabs.vue';
 import DatasetHeading from 'components/datasets/DatasetHeading.vue';
 import SplitCard from 'components/datasets/SplitCard.vue';
 import TrackDetails from 'components/datasets/TrackDetails.vue';
-import type { DatasetSample, SplitId } from 'src/types/datasets';
+import DownloadDialog from 'components/datasets/DownloadDialog.vue';
+import { syncCommand } from 'components/datasets/download';
+import type { DatasetSample, SplitId, SplitPart } from 'src/types/datasets';
 
 // Datasets: pick a track, then download its train and test splits or listen to sample clips
 const $q = useQuasar();
@@ -80,6 +99,65 @@ const track = computed(() => datasets.track);
 
 function play(splitId: SplitId, sample: DatasetSample) {
     return datasets.play(splitId, t(`datasets.splits.${splitId}.name`), sample);
+}
+
+// What the download dialog shows. It stays set while the dialog closes, so the content
+// does not disappear during the close animation.
+interface Download {
+    title: string;
+    sizeBytes: number | null;
+    prefix: string;
+}
+const download = ref<Download | null>(null);
+const dialogOpen = ref(false);
+
+function openDownload(value: Download) {
+    download.value = value;
+    dialogOpen.value = true;
+}
+
+// Every split of the track, original and degraded
+function downloadTrack() {
+    if (!track.value?.downloadPrefix) {
+        throw new Error('The track is not published');
+    }
+    const sizes = track.value.splits.map((s) => s.sizeBytes);
+    openDownload({
+        title: t('datasets.download.trackTitle', { track: track.value.name }),
+        sizeBytes: sizes.every((size) => size !== null)
+            ? sizes.reduce((sum, size) => sum + size, 0)
+            : null,
+        prefix: track.value.downloadPrefix,
+    });
+}
+
+// One part of a split, or the whole split. Only the whole split has a known size.
+function downloadSplit(splitId: SplitId, part: SplitPart | 'all') {
+    const split = track.value?.splits.find((s) => s.id === splitId);
+    if (!track.value || !split?.download) {
+        throw new Error(`Split "${splitId}" is not published`);
+    }
+    const splitName = t(`datasets.splits.${splitId}.name`);
+    openDownload(
+        part === 'all'
+            ? {
+                  title: t('datasets.download.splitTitle', {
+                      track: track.value.name,
+                      split: splitName,
+                  }),
+                  sizeBytes: split.sizeBytes,
+                  prefix: split.download.prefix,
+              }
+            : {
+                  title: t('datasets.download.partTitle', {
+                      track: track.value.name,
+                      split: splitName,
+                      part: t(`datasets.parts.${part}`),
+                  }),
+                  sizeBytes: null,
+                  prefix: split.download.parts[part],
+              },
+    );
 }
 
 onMounted(async () => {
