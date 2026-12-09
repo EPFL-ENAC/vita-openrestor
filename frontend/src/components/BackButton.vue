@@ -1,7 +1,7 @@
 <template>
     <router-link
         :to="to"
-        class="back-button row inline no-wrap items-center self-start text-body2 text-weight-bold text-soft bg-control"
+        class="back-button plain-link row inline no-wrap items-center self-start text-body2 text-weight-bold text-soft bg-control"
     >
         <img :src="chevronLeftIcon" width="12" height="12" alt="" />
         {{ label }}
@@ -27,6 +27,5 @@ defineProps<{
     height: 28px;
     padding: 0 var(--or-spacing-sm-md) 0 var(--or-spacing-sm);
     border-radius: var(--or-radius-pill);
-    text-decoration: none;
 }
 </style>

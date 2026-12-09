@@ -228,28 +228,32 @@ export const submissionMessages = {
     },
 
     'submission.dockerfile.title': {
-        en: 'Dockerfile',
-        fr: 'Dockerfile',
+        en: 'Project',
+        fr: 'Projet',
     },
     'submission.dockerfile.target': {
         en: 'All 3 tracks · {release}',
         fr: 'Les 3 pistes · {release}',
     },
     'submission.dockerfile.drop': {
-        en: 'Drop your Dockerfile here',
-        fr: 'Déposez votre Dockerfile ici',
+        en: 'Drop your project ZIP here',
+        fr: 'Déposez le ZIP de votre projet ici',
     },
     'submission.dockerfile.dropHint': {
-        en: 'One Dockerfile that builds and runs your model. No audio files.',
-        fr: 'Un Dockerfile qui construit et exécute votre modèle. Pas de fichiers audio.',
+        en: 'A ZIP of your template folder, with the Dockerfile at its root. No audio files.',
+        fr: 'Un ZIP de votre dossier de modèle, avec le Dockerfile à la racine. Pas de fichiers audio.',
     },
     'submission.dockerfile.addMobile': {
-        en: 'Add your Dockerfile',
-        fr: 'Ajoutez votre Dockerfile',
+        en: 'Add your project ZIP',
+        fr: 'Ajoutez le ZIP de votre projet',
     },
     'submission.dockerfile.dropHintMobile': {
-        en: 'Start from the template. No audio files: we run your model on the test audio.',
-        fr: 'Partez du modèle. Pas de fichiers audio : nous exécutons votre modèle sur l’audio de test.',
+        en: 'Start from the template and send its folder as a ZIP. No audio files: we run your model on the test audio.',
+        fr: 'Partez du modèle et envoyez son dossier en ZIP. Pas de fichiers audio : nous exécutons votre modèle sur l’audio de test.',
+    },
+    'submission.dockerfile.notZip': {
+        en: 'This file is not a ZIP. Send the template folder as a .zip file.',
+        fr: 'Ce fichier n’est pas un ZIP. Envoyez le dossier du modèle en fichier .zip.',
     },
     'submission.dockerfile.browse': {
         en: 'Browse files',
@@ -264,12 +268,12 @@ export const submissionMessages = {
         fr: 'Fonctionnement',
     },
     'submission.dockerfile.instructions.template': {
-        en: '1. Start from the template.',
-        fr: '1. Partez du modèle de Dockerfile.',
+        en: '1. Start from the template: a Python entry point and a Dockerfile. Replace the restore function in model.py with your model, then send the folder as a ZIP.',
+        fr: '1. Partez du modèle : un point d’entrée Python et un Dockerfile. Remplacez la fonction restore de model.py par votre modèle, puis envoyez le dossier en ZIP.',
     },
     'submission.dockerfile.instructions.io': {
-        en: '2. Your container reads audio from /input and writes restored files, with the same names, to /output.',
-        fr: '2. Votre conteneur lit l’audio dans /input et écrit les fichiers restaurés, avec les mêmes noms, dans /output.',
+        en: '2. Your container reads the degraded audio and its list from /input/degraded. It writes one WAV file per item to /output/audio, and one line per item, with the same ID, to /output/restoration_outputs.jsonl.',
+        fr: '2. Votre conteneur lit l’audio dégradé et sa liste dans /input/degraded. Il écrit un fichier WAV par élément dans /output/audio, et une ligne par élément, avec le même identifiant, dans /output/restoration_outputs.jsonl.',
     },
     'submission.dockerfile.instructions.hidden': {
         en: '3. We run it on the test split. You do not upload any audio.',
@@ -280,20 +284,85 @@ export const submissionMessages = {
         fr: 'Télécharger le modèle',
     },
     'submission.dockerfile.file': {
-        en: 'Dockerfile · {size} · uploaded {date}',
-        fr: 'Dockerfile · {size} · envoyé le {date}',
+        en: 'Project ZIP · {size} · uploaded {date}',
+        fr: 'ZIP du projet · {size} · envoyé le {date}',
     },
     'submission.dockerfile.fileShort': {
-        en: 'Dockerfile · {size}',
-        fr: 'Dockerfile · {size}',
+        en: 'Project ZIP · {size}',
+        fr: 'ZIP du projet · {size}',
     },
     'submission.dockerfile.noFile': {
-        en: 'No Dockerfile',
-        fr: 'Aucun Dockerfile',
+        en: 'No project ZIP',
+        fr: 'Aucun ZIP de projet',
     },
     'submission.dockerfile.hiddenAudio': {
         en: 'We run your model on the test split. You do not upload any audio.',
         fr: 'Nous exécutons votre modèle sur la partie de test. Vous n’envoyez aucun audio.',
+    },
+
+    'submission.template.title': {
+        en: 'Model template',
+        fr: 'Modèle de soumission',
+    },
+    'submission.template.subtitle': {
+        en: 'Python and Dockerfile · starter project',
+        fr: 'Python et Dockerfile · projet de départ',
+    },
+    'submission.template.intro': {
+        en: 'The template is a container that already follows the scoring rules. Its model copies each degraded file to the output and does not restore audio. Replace that model with yours.',
+        fr: 'Le modèle est un conteneur qui suit déjà les règles de l’évaluation. Son modèle copie chaque fichier dégradé vers la sortie et ne restaure pas l’audio. Remplacez ce modèle par le vôtre.',
+    },
+    'submission.template.filesTitle': {
+        en: 'Files',
+        fr: 'Fichiers',
+    },
+    'submission.template.files.model': {
+        en: 'Your model. Replace restore(audio, sample_rate, metadata). It gets one stereo 44.1 kHz float32 array and must return a finite array of the same shape.',
+        fr: 'Votre modèle. Remplacez restore(audio, sample_rate, metadata). Elle reçoit un tableau float32 stéréo à 44,1 kHz et doit renvoyer un tableau fini de même forme.',
+    },
+    'submission.template.files.runInference': {
+        en: 'The entry point. It reads the input list, calls restore for each item, and writes the WAV files and the output list. You do not need to change it.',
+        fr: 'Le point d’entrée. Il lit la liste d’entrée, appelle restore pour chaque élément et écrit les fichiers WAV et la liste de sortie. Vous n’avez pas besoin de le modifier.',
+    },
+    'submission.template.files.requirements': {
+        en: 'The Python packages. Add the packages that your model needs.',
+        fr: 'Les paquets Python. Ajoutez les paquets dont votre modèle a besoin.',
+    },
+    'submission.template.files.dockerfile': {
+        en: 'Builds the image from python:3.11-slim. Add your weights here, or a CUDA base image if your model needs a GPU.',
+        fr: 'Construit l’image à partir de python:3.11-slim. Ajoutez ici vos poids, ou une image de base CUDA si votre modèle a besoin d’un GPU.',
+    },
+    'submission.template.ioTitle': {
+        en: 'Input and output',
+        fr: 'Entrée et sortie',
+    },
+    'submission.template.input': {
+        en: 'Input: /input/degraded/index.jsonl lists the items, one JSON line each, with id and degraded_path. The audio files are in /input/degraded/audio.',
+        fr: 'Entrée : /input/degraded/index.jsonl liste les éléments, une ligne JSON chacun, avec id et degraded_path. Les fichiers audio sont dans /input/degraded/audio.',
+    },
+    'submission.template.output': {
+        en: 'Output: one WAV file per item in /output/audio, and one line per item, with the same id, in /output/restoration_outputs.jsonl.',
+        fr: 'Sortie : un fichier WAV par élément dans /output/audio, et une ligne par élément, avec le même id, dans /output/restoration_outputs.jsonl.',
+    },
+    'submission.template.sandbox': {
+        en: 'The container runs without network access. It does not get the clean reference audio.',
+        fr: 'Le conteneur s’exécute sans accès au réseau. Il ne reçoit pas l’audio de référence propre.',
+    },
+    'submission.template.testTitle': {
+        en: 'Test it on your computer',
+        fr: 'Testez-le sur votre ordinateur',
+    },
+    'submission.template.testHint': {
+        en: 'Run this in bash or zsh (macOS, Linux or WSL on Windows), in the template folder. Replace /path/to/degraded with a degraded folder that you downloaded from the Datasets page. When it works, send the folder as a ZIP on this page.',
+        fr: 'Lancez ceci dans bash ou zsh (macOS, Linux ou WSL sous Windows), dans le dossier du modèle. Remplacez /path/to/degraded par un dossier degraded téléchargé depuis la page Jeux de données. Quand cela fonctionne, envoyez le dossier en ZIP sur cette page.',
+    },
+    'submission.template.viewRepo': {
+        en: 'View on GitHub',
+        fr: 'Voir sur GitHub',
+    },
+    'submission.template.downloadZip': {
+        en: 'Download ZIP',
+        fr: 'Télécharger le ZIP',
     },
 
     'submission.modelCard.title': {
@@ -411,16 +480,16 @@ export const submissionMessages = {
         fr: 'Vérification échouée : {check}',
     },
     'submission.notices.checks_failed.body': {
-        en: 'Fix the problem shown in the checks, then run them again. Fix and resubmit makes the Dockerfile and model card editable.',
-        fr: 'Corrigez le problème indiqué dans les vérifications, puis relancez-les. Corriger et resoumettre rend le Dockerfile et la fiche du modèle modifiables.',
+        en: 'Fix the problem shown in the checks, then run them again. Fix and resubmit makes the project and model card editable.',
+        fr: 'Corrigez le problème indiqué dans les vérifications, puis relancez-les. Corriger et resoumettre rend le projet et la fiche du modèle modifiables.',
     },
     'submission.notices.draft.title': {
         en: 'Before you start',
         fr: 'Avant de commencer',
     },
     'submission.notices.draft.body': {
-        en: 'Add your Dockerfile and fill in the model card. The run starts when both are complete.',
-        fr: 'Ajoutez votre Dockerfile et remplissez la fiche du modèle. Les vérifications commencent quand les deux sont complets.',
+        en: 'Add your project ZIP and fill in the model card. The run starts when both are complete.',
+        fr: 'Ajoutez le ZIP de votre projet et remplissez la fiche du modèle. Les vérifications commencent quand les deux sont complets.',
     },
     'submission.notices.checks_running.title': {
         en: 'What happens next',

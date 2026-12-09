@@ -162,7 +162,7 @@ import {
 
 // Submission page: one attempt to get a model version scored, through five stages
 // (draft → checks → submitted → in review → decision). A draft is editable; from the
-// checks on, the Dockerfile and model card are locked.
+// checks on, the project ZIP and model card are locked.
 //
 // One model has one submission: there are no versions. /submissions/new starts a new
 // model. A run that stopped at a failed check shows that check, and "Fix and resubmit"
@@ -299,7 +299,7 @@ const notice = computed(() => {
     }
 });
 
-// Checks can start once there is a Dockerfile and every model card field is filled in
+// Checks can start once there is a project ZIP and every model card field is filled in
 const isComplete = computed(
     () => dockerfile.value !== null && Object.values(card.value).every((v) => v.trim() !== ''),
 );
@@ -406,7 +406,7 @@ onMounted(async () => {
     }
 });
 
-// A new submission starts empty; an existing one loads its Dockerfile and model card
+// A new submission starts empty; an existing one loads its project ZIP and model card
 watch(
     submissionId,
     async (id) => {

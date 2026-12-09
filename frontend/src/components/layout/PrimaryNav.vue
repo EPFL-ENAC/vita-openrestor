@@ -8,7 +8,7 @@
             v-for="item in items"
             :key="item.route"
             :to="{ name: item.route }"
-            class="primary-nav__item no-wrap items-center"
+            class="primary-nav__item plain-link no-wrap items-center"
             :class="[
                 layout === 'sidebar' ? 'row' : 'col column',
                 { 'primary-nav__item--active': isActive(item.routes) },
@@ -55,7 +55,6 @@ function isActive(routes: readonly string[]): boolean {
 // The colors stay here because the active state changes them.
 .primary-nav__item {
     color: var(--or-text-muted);
-    text-decoration: none;
 
     &--active {
         color: var(--or-text);

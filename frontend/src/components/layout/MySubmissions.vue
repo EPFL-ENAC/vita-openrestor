@@ -8,7 +8,7 @@
             v-for="submission in submissions"
             :key="submission.id"
             :to="{ name: 'submission', params: { id: submission.id } }"
-            class="my-submissions__entry row no-wrap items-center"
+            class="my-submissions__entry plain-link row no-wrap items-center"
         >
             <model-avatar :name="submission.modelName" mine :size="28" />
             <span class="my-submissions__text col-shrink column no-wrap">
@@ -86,7 +86,6 @@ function hint(submission: Submission): string | null {
         border-left: 3px solid transparent;
         border-radius: var(--or-radius-md);
         color: var(--or-text);
-        text-decoration: none;
 
         &:hover {
             background: var(--or-bg-surface);

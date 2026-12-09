@@ -29,6 +29,13 @@ body {
     cursor: pointer;
 }
 
+// Link without the browser look: no underline, the color of its text. Zero specificity,
+// like .plain-button, so component rules set the color and the hover.
+:where(.plain-link) {
+    color: inherit;
+    text-decoration: none;
+}
+
 // Thin red line at the top of the content (desktop) or of the mobile header
 .release-accent {
     height: 3px;
