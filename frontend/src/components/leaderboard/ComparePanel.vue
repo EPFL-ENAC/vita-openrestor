@@ -49,7 +49,7 @@
                     params: { modelId: other.entry.model.id },
                     query: { sample: sample.id },
                 }"
-                class="compare-panel__other row no-wrap items-center text-body2"
+                class="compare-panel__other plain-link row no-wrap items-center text-body2"
             >
                 <model-avatar
                     :name="other.entry.model.name"
@@ -138,7 +138,6 @@ const player = usePlayerStore();
     &__other {
         gap: var(--or-spacing-sm-md);
         color: var(--or-text);
-        text-decoration: none;
     }
 
     &__other-identity {

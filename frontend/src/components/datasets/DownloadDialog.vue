@@ -17,29 +17,13 @@
                     round
                     dense
                     :icon="matClose"
-                    :aria-label="t('datasets.download.close')"
+                    :aria-label="t('dialog.close')"
                 />
             </div>
 
             <p class="text-body1 text-soft q-ma-none">{{ t('datasets.download.intro') }}</p>
 
-            <!-- Terminal box: the command, with its copy button in the top right corner -->
-            <div
-                class="download-dialog__terminal row no-wrap items-start rounded-sm bg-sunken border-default"
-            >
-                <code class="download-dialog__command col text-body2">{{ command }}</code>
-                <q-btn
-                    flat
-                    round
-                    dense
-                    size="sm"
-                    :icon="copied ? matCheck : matContentCopy"
-                    :class="{ 'download-dialog__copy--done': copied }"
-                    :aria-label="copyLabel"
-                    :title="copyLabel"
-                    @click="copy"
-                />
-            </div>
+            <command-box :command="command" />
 
             <p class="text-body2 text-muted q-ma-none">
                 {{ t('datasets.download.resume') }}
@@ -56,10 +40,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { copyToClipboard } from 'quasar';
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { matCheck, matClose, matContentCopy } from '@quasar/extras/material-icons';
+import { matClose } from '@quasar/extras/material-icons';
+import CommandBox from 'components/CommandBox.vue';
 import { formatSize } from './download';
 
 // Download of a bucket prefix: the sync command to copy into a terminal.
@@ -81,30 +65,6 @@ const { t, locale } = useI18n();
 const size = computed(() =>
     props.sizeBytes === null ? null : formatSize(props.sizeBytes, locale.value),
 );
-
-// The copy icon turns into a check mark for a moment after a copy
-const COPIED_MS = 2000;
-const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-const copyLabel = computed(() =>
-    copied.value ? t('datasets.download.copied') : t('datasets.download.copy'),
-);
-
-async function copy() {
-    await copyToClipboard(props.command);
-    copied.value = true;
-    clearTimeout(timer);
-    timer = setTimeout(() => (copied.value = false), COPIED_MS);
-}
-
-// A new command starts with the copy icon
-watch(
-    () => props.command,
-    () => (copied.value = false),
-);
-
-onBeforeUnmount(() => clearTimeout(timer));
 </script>
 
 <style scoped lang="scss">
@@ -117,22 +77,6 @@ onBeforeUnmount(() => clearTimeout(timer));
 
     &__heading {
         gap: var(--or-spacing-xs);
-    }
-
-    &__terminal {
-        gap: var(--or-spacing-sm);
-        padding: var(--or-spacing-sm-md);
-    }
-
-    // The page turns off text selection: the command must stay selectable
-    &__command {
-        overflow-wrap: anywhere;
-        user-select: text;
-        font-family: inherit;
-    }
-
-    &__copy--done {
-        color: var(--or-text-success);
     }
 
     &__link {

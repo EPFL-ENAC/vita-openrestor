@@ -17,6 +17,24 @@ export const commonMessages = {
         fr: "Retour à l'accueil",
     },
 
+    'command.copy': {
+        en: 'Copy command',
+        fr: 'Copier la commande',
+    },
+    'command.copied': {
+        en: 'Copied',
+        fr: 'Copiée',
+    },
+    'command.copyFailed': {
+        en: 'Copy failed. Select the command and copy it by hand.',
+        fr: 'La copie a échoué. Sélectionnez la commande et copiez-la à la main.',
+    },
+
+    'dialog.close': {
+        en: 'Close',
+        fr: 'Fermer',
+    },
+
     'nav.primary': {
         en: 'Primary navigation',
         fr: 'Navigation principale',

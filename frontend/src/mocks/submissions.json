@@ -24,7 +24,7 @@
                 "licence": "MIT"
             },
             "dockerfile": {
-                "name": "Dockerfile",
+                "name": "project.zip",
                 "sizeBytes": 1980,
                 "uploadedAt": "2026-10-10"
             },
