@@ -22,5 +22,13 @@ for envrow in $(printenv); do
 done
 echo "};" >> "${ENV_PATH}"
 
+# Fill the origins in the Content-Security-Policy. The defaults match src/boot/api.ts.
+API_ORIGIN=$(printf '%s' "${API_URL}" | grep -oE '^https?://[^/]+' || true)
+KEYCLOAK_ORIGIN=$(printf '%s' "${KEYCLOAK_URL:-https://enac-it-sso2.epfl.ch}" | grep -oE '^https?://[^/]+')
+export API_ORIGIN KEYCLOAK_ORIGIN
+envsubst '${API_ORIGIN} ${KEYCLOAK_ORIGIN}' \
+  < /etc/nginx/security-headers.conf.template \
+  > /etc/nginx/security-headers.conf
+
 # execute the web server
 nginx -g 'daemon off;'

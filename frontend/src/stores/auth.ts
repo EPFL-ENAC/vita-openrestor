@@ -29,6 +29,8 @@ export const useAuthStore = defineStore('auth', () => {
         try {
             const authenticated = await keycloak.init({
                 onLoad: 'check-sso',
+                // Explicit so that a change of the library default cannot turn PKCE off
+                pkceMethod: 'S256',
             });
             initialized.value = true;
 

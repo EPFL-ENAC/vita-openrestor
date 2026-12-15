@@ -1,0 +1,10 @@
+# entrypoint.sh fills ${API_ORIGIN} and ${KEYCLOAK_ORIGIN} with envsubst.
+# Include this file in the server block and in every location that has its own add_header,
+# because nginx drops the inherited add_header lines in such a location.
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' ${API_ORIGIN} ${KEYCLOAK_ORIGIN} https://enac-it-glitchtip.epfl.ch; frame-src ${KEYCLOAK_ORIGIN}; form-action 'self' ${KEYCLOAK_ORIGIN}; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" always;
+add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;

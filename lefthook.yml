@@ -8,7 +8,7 @@ pre-commit:
       root: frontend
       glob: "frontend/src/**/*.{ts,vue}"
       exclude: "frontend/third-party/**"
-      run: test -f .quasar/tsconfig.json || npx quasar prepare && npx --yes -- vue-tsc@3.3.0 --noEmit --project tsconfig.typecheck.json
+      run: test -f .quasar/tsconfig.json || npx quasar prepare && npx --no-install vue-tsc --noEmit --project tsconfig.typecheck.json
     frontend-lint:
       root: frontend
       glob: "frontend/src/**/*.{ts,js,cjs,mjs,vue}"
