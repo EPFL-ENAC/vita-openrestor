@@ -180,6 +180,8 @@ Each page group has its own folder in `components/` and its own files in `api/`,
 - The lanes of the home round and of the Arena have no key caps. The keys I, A and B do nothing there, and in the Arena the left and right arrows do not select A and B. The up and down arrows switch lanes.
 - On the lanes that do not play (home round, Arena, model pair player), the played bars are grey (`text-tertiary`, neutral 500), not near black.
 - The leaderboard page has a "My leaderboard" link button in place of the Public / My workspace switch, because the second choice opens another page (Studio · My leaderboard).
+- The split rows on the Datasets page have no download icon. The buttons of the dataset card are the only downloads.
+- The docs navigation lists pages only: Evaluation protocol, About and Privacy notice. The design also lists sections of pages and API keys (a Studio page). The sections stay in the "On this page" list, and the protocol page links to API keys.
 - On the home page, the vote is the first Arena vote. After a pick, "Open the Arena" reads "Submit and continue to the Arena" and shows the Enter key cap. The Arena opens on the same clip, sends the vote and shows the reveal.
 - Players start at 0:00 with no played bars. The frames show a clip in the middle of playback.
 - The dark Arena reveal frame has a larger side panel than the light frame. Both themes use the content of the light frame.

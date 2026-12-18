@@ -19,10 +19,6 @@ export const docsMessages = {
         en: 'Get started',
         fr: 'Pour commencer',
     },
-    'docs.group.tools': {
-        en: 'Tools',
-        fr: 'Outils',
-    },
     'docs.group.project': {
         en: 'Project',
         fr: 'Projet',

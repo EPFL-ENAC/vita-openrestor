@@ -16,8 +16,8 @@ import SideNav, { type SideNavGroup } from 'components/docs/SideNav.vue';
 const { t } = useI18n();
 const route = useRoute();
 
-// A link to a page is the current one on that page. A link to a section of a page, or to
-// another part of the site, never is.
+// The navigation lists pages only, so every link opens a page and one link is the current
+// page. The sections of a page are in its "On this page" list.
 const groups = computed<SideNavGroup[]>(() => [
     {
         title: t('docs.group.start'),
@@ -26,26 +26,6 @@ const groups = computed<SideNavGroup[]>(() => [
                 label: t('docs.nav.protocol'),
                 to: { name: 'docs-protocol' },
                 active: route.name === 'docs-protocol',
-            },
-            {
-                label: t('docs.nav.submission'),
-                to: { name: 'docs-protocol', hash: '#prepare-a-synthetic-submission' },
-                active: false,
-            },
-        ],
-    },
-    {
-        title: t('docs.group.tools'),
-        items: [
-            {
-                label: t('docs.nav.apiCli'),
-                to: { name: 'docs-protocol', hash: '#api-and-cli' },
-                active: false,
-            },
-            {
-                label: t('docs.nav.apiKeys'),
-                to: { name: 'studio-api-keys' },
-                active: false,
             },
         ],
     },
@@ -61,11 +41,6 @@ const groups = computed<SideNavGroup[]>(() => [
                 label: t('docs.nav.privacy'),
                 to: { name: 'docs-privacy' },
                 active: route.name === 'docs-privacy',
-            },
-            {
-                label: t('docs.nav.cite'),
-                to: { name: 'docs-about', hash: '#contact-and-citation' },
-                active: false,
             },
         ],
     },

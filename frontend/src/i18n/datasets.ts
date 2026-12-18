@@ -342,10 +342,6 @@ export const datasetsMessages = {
         en: 'separate',
         fr: 'séparée',
     },
-    'datasets.splits.download': {
-        en: 'Download the {split} split',
-        fr: 'Télécharger la partition {split}',
-    },
     'datasets.split.train.use': {
         en: 'Train your restoration model.',
         fr: 'Entraînez votre modèle de restauration.',

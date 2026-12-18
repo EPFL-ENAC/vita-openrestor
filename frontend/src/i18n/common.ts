@@ -110,17 +110,9 @@ export const commonMessages = {
         en: 'Evaluation protocol',
         fr: "Protocole d'évaluation",
     },
-    'docs.nav.submission': {
-        en: 'Prepare a submission',
-        fr: 'Préparer une soumission',
-    },
     'docs.nav.apiCli': {
         en: 'API and CLI',
         fr: 'API et CLI',
-    },
-    'docs.nav.apiKeys': {
-        en: 'API keys',
-        fr: 'Clés API',
     },
     'docs.nav.about': {
         en: 'About',
