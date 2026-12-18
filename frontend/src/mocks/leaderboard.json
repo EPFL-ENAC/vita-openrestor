@@ -1,319 +1,388 @@
 {
-    "release": "v0.1",
-    "models": [
+    "release": "1.0",
+    "metrics": [
         {
-            "id": "wavemend",
-            "name": "WaveMend",
-            "lab": "Sample Lab A",
-            "card": {
-                "approvedAt": "2026-10-12",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "zimtohrli",
+            "label": "Zimtohrli",
+            "group": "similarity",
+            "direction": "lower",
+            "decimals": 2,
+            "defaultVisible": true
         },
         {
-            "id": "restorformer",
-            "name": "RestorFormer",
-            "lab": "Sample Lab B",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "rmmsnr",
+            "label": "RMMSNR dB",
+            "group": "similarity",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": true
         },
         {
-            "id": "spectrafix",
-            "name": "SpectraFix",
-            "lab": "Sample Lab C",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "si_sdr",
+            "label": "SI-SDR dB",
+            "group": "similarity",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": true
         },
         {
-            "id": "cleartone-v2",
-            "name": "ClearTone v2",
-            "lab": "Sample Lab D",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "log_mel",
+            "label": "Log-mel",
+            "group": "similarity",
+            "direction": "lower",
+            "decimals": 2,
+            "defaultVisible": true
         },
         {
-            "id": "denoisenet-l",
-            "name": "DeNoiseNet-L",
-            "lab": "Sample Lab A",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "clap",
+            "label": "CLAP",
+            "group": "similarity",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": false
         },
         {
-            "id": "echopatch",
-            "name": "EchoPatch",
-            "lab": "Sample Lab E",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": "https://example.org/paper"
-                }
-            }
+            "key": "log_mel_ssim",
+            "label": "Log-mel SSIM",
+            "group": "similarity",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": false
         },
         {
-            "id": "baseline-unet",
-            "name": "Baseline U-Net",
-            "lab": "OpenRestor team",
-            "card": {
-                "approvedAt": "2026-09-30",
-                "architecture": "[Architecture]",
-                "parameters": "[Parameter count]",
-                "trainedOn": "[training data]",
-                "links": {
-                    "code": "https://example.org/code",
-                    "weights": "https://example.org/weights",
-                    "paper": null
-                }
-            }
+            "key": "mad",
+            "label": "MAD",
+            "group": "perceptual",
+            "direction": "lower",
+            "decimals": 2,
+            "defaultVisible": true
+        },
+        {
+            "key": "kad",
+            "label": "KAD",
+            "group": "perceptual",
+            "direction": "lower",
+            "decimals": 3,
+            "defaultVisible": true
+        },
+        {
+            "key": "visqol",
+            "label": "ViSQOL",
+            "group": "perceptual",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": true
+        },
+        {
+            "key": "audiobox_ce",
+            "label": "Audiobox CE",
+            "group": "perceptual",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": false
+        },
+        {
+            "key": "audiobox_pq",
+            "label": "Audiobox PQ",
+            "group": "perceptual",
+            "direction": "higher",
+            "decimals": 2,
+            "defaultVisible": true
+        },
+        {
+            "key": "fadtk",
+            "label": "FADTK",
+            "group": "perceptual",
+            "direction": "lower",
+            "decimals": 2,
+            "defaultVisible": true
+        },
+        {
+            "key": "fadtk_fma_pop",
+            "label": "FADTK FMA-Pop",
+            "group": "perceptual",
+            "direction": "lower",
+            "decimals": 2,
+            "defaultVisible": false
         }
     ],
-    "tracks": [
+    "datasets": [
         {
-            "trackId": "synthetic-simple",
-            "scores": {
-                "wavemend": [14.2, 4.41],
-                "restorformer": [13.6, 4.38],
-                "spectrafix": [12.9, 4.12],
-                "cleartone-v2": [11.7, 4.05],
-                "denoisenet-l": [10.8, 3.96],
-                "echopatch": [9.4, 3.71],
-                "baseline-unet": [7.1, 3.4]
-            },
-            "samples": [
-                {
-                    "id": "syntheticsimple_0412",
-                    "degradation": "lowpass",
-                    "severity": "medium",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0413",
-                    "degradation": "reverb_real",
-                    "severity": "high",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0414",
-                    "degradation": "codec",
-                    "severity": "low",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0415",
-                    "degradation": "clipping",
-                    "severity": "medium",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0416",
-                    "degradation": "hum",
-                    "severity": "high",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0417",
-                    "degradation": "neural_codec",
-                    "severity": "medium",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "syntheticsimple_0418",
-                    "degradation": "dropouts_glitches",
-                    "severity": "low",
-                    "durationSeconds": 30
-                }
+            "id": "synthetic-simple",
+            "tracks": ["ssi+ssb", "ssi", "ssb"],
+            "defaultTrack": "ssb",
+            "degradations": [
+                { "id": "spectral-eq", "name": "Spectral EQ" },
+                { "id": "smartphone-capture", "name": "Smartphone capture" },
+                { "id": "low-pass", "name": "Low-pass" },
+                { "id": "high-pass", "name": "High-pass" },
+                { "id": "compression", "name": "Compression" },
+                { "id": "saturation-overdrive", "name": "Saturation / overdrive" },
+                { "id": "small-room-reverb", "name": "Small-room reverb" },
+                { "id": "large-room-reverb", "name": "Large-room reverb" },
+                { "id": "mixed-reverb", "name": "Mixed reverb" },
+                { "id": "real-reverb", "name": "Real reverb" },
+                { "id": "distant-microphone", "name": "Distant microphone" },
+                { "id": "noise", "name": "Noise" },
+                { "id": "hum", "name": "Hum" },
+                { "id": "clicks-crackle", "name": "Clicks / crackle" },
+                { "id": "dropouts-glitches", "name": "Dropouts / glitches" },
+                { "id": "codec", "name": "Codec" },
+                { "id": "stereo-collapse", "name": "Stereo collapse" },
+                { "id": "channel-damage", "name": "Channel damage" },
+                { "id": "pitch-speed-instability", "name": "Pitch / speed instability" }
             ],
-            "categories": [
-                "lowpass",
-                "highpass",
-                "spectral_eq",
-                "reverb",
-                "codec",
-                "neural_codec",
-                "clipping",
-                "saturation_overdrive",
-                "low_sample_rate",
-                "hum",
-                "noise",
-                "dropouts_glitches",
-                "pitch_speed_instability",
-                "compression",
-                "channel_damage"
-            ],
-            "sampleScores": {
-                "wavemend": [14.9, 14.9, 14.5, 14.2, 13.7, 13, 13],
-                "restorformer": [14.5, 14, 14.1, 13.3, 13.3, 12.6, 12.1],
-                "spectrafix": [14, 13.5, 13.1, 12.8, 12.3, 12.1, 11.6],
-                "cleartone-v2": [12.5, 12.5, 12.1, 11.3, 11.3, 10.6, 10.6],
-                "denoisenet-l": [11.8, 11.3, 11.4, 10.6, 10.1, 9.9, 9.4],
-                "echopatch": [10.1, 10.1, 9.7, 9.4, 8.9, 8.2, 8.2],
-                "baseline-unet": [8, 7.5, 7.6, 6.8, 6.8, 6.1, 5.6]
-            }
+            "defaultDegradation": "noise",
+            "hasMetrics": true
         },
         {
-            "trackId": "synthetic-blind",
-            "scores": {
-                "wavemend": [11.3, 4.02],
-                "restorformer": [11.9, 4.1],
-                "spectrafix": [10.2, 3.88],
-                "cleartone-v2": [9.8, 3.79],
-                "denoisenet-l": [10.4, 3.84],
-                "echopatch": [7.6, 3.42],
-                "baseline-unet": [5.2, 3.05]
-            },
-            "samples": [
-                {
-                    "id": "synthetic_0087",
-                    "degradation": "random mix",
-                    "severity": "high",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "synthetic_0088",
-                    "degradation": "random mix",
-                    "severity": "medium",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "synthetic_0089",
-                    "degradation": "random mix",
-                    "severity": "low",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "synthetic_0090",
-                    "degradation": "random mix",
-                    "severity": "high",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "synthetic_0091",
-                    "degradation": "random mix",
-                    "severity": "medium",
-                    "durationSeconds": 30
-                }
-            ],
-            "categories": [
-                "lowpass",
-                "highpass",
-                "reverb",
-                "codec",
-                "clipping",
-                "hum",
-                "noise",
-                "dropouts_glitches",
-                "compression"
-            ],
-            "sampleScores": {
-                "wavemend": [12, 12, 11.6, 11.3, 10.8],
-                "restorformer": [12.8, 12.3, 12.4, 11.6, 11.6],
-                "spectrafix": [11.3, 10.8, 10.4, 10.1, 9.6],
-                "cleartone-v2": [10.6, 10.6, 10.2, 9.4, 9.4],
-                "denoisenet-l": [11.4, 10.9, 11, 10.2, 9.7],
-                "echopatch": [8.3, 8.3, 7.9, 7.6, 7.1],
-                "baseline-unet": [6.1, 5.6, 5.7, 4.9, 4.9]
-            }
+            "id": "synthetic-multiple-blind",
+            "tracks": ["smb"],
+            "defaultTrack": "smb",
+            "degradations": [],
+            "defaultDegradation": null,
+            "hasMetrics": true
         },
         {
-            "trackId": "real-blind",
-            "scores": {
-                "wavemend": [8.1, 3.92],
-                "restorformer": [7.4, 3.85],
-                "spectrafix": [8.6, 3.97],
-                "cleartone-v2": [6.9, 3.61],
-                "denoisenet-l": [6.2, 3.52],
-                "echopatch": [5.8, 3.33],
-                "baseline-unet": [3.9, 2.88]
-            },
-            "samples": [
-                {
-                    "id": "real_0019",
-                    "degradation": "real",
-                    "severity": "unknown",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "real_0020",
-                    "degradation": "real",
-                    "severity": "unknown",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "real_0021",
-                    "degradation": "real",
-                    "severity": "unknown",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "real_0022",
-                    "degradation": "real",
-                    "severity": "unknown",
-                    "durationSeconds": 30
-                },
-                {
-                    "id": "real_0023",
-                    "degradation": "real",
-                    "severity": "unknown",
-                    "durationSeconds": 30
-                }
-            ],
-            "categories": [],
-            "sampleScores": {
-                "wavemend": [8.8, 8.8, 8.4, 8.1, 7.6],
-                "restorformer": [8.3, 7.8, 7.9, 7.1, 7.1],
-                "spectrafix": [9.7, 9.2, 8.8, 8.5, 8],
-                "cleartone-v2": [7.7, 7.7, 7.3, 6.5, 6.5],
-                "denoisenet-l": [7.2, 6.7, 6.8, 6, 5.5],
-                "echopatch": [6.5, 6.5, 6.1, 5.8, 5.3],
-                "baseline-unet": [4.8, 4.3, 4.4, 3.6, 3.6]
-            }
+            "id": "live-real",
+            "tracks": ["lr"],
+            "defaultTrack": "lr",
+            "degradations": [],
+            "defaultDegradation": null,
+            "hasMetrics": false
         }
-    ]
+    ],
+    "workspaceDefaultPublic": ["sonicflow-v1.4", "audiobloom-v1.0"],
+    "versions": [
+        {
+            "id": "sonicflow-v1.4",
+            "model": "SonicFlow",
+            "versionLabel": "v1.4",
+            "team": "Acoustic Lab",
+            "mine": false,
+            "published": true,
+            "supersededBy": null
+        },
+        {
+            "id": "harmonia-v2.0",
+            "model": "Harmonia",
+            "versionLabel": "v2.0",
+            "team": "Demo researcher",
+            "mine": true,
+            "published": true,
+            "supersededBy": "harmonia-v2.1"
+        },
+        {
+            "id": "audiobloom-v1.0",
+            "model": "AudioBloom",
+            "versionLabel": "v1.0",
+            "team": "Sound Research",
+            "mine": false,
+            "published": true,
+            "supersededBy": null
+        },
+        {
+            "id": "sonicflow-v1.3",
+            "model": "SonicFlow",
+            "versionLabel": "v1.3",
+            "team": "Acoustic Lab",
+            "mine": false,
+            "published": true,
+            "supersededBy": "sonicflow-v1.4"
+        },
+        {
+            "id": "wavelet-baseline",
+            "model": "Wavelet",
+            "versionLabel": "baseline",
+            "team": "OpenRestor baseline",
+            "mine": false,
+            "published": true,
+            "supersededBy": null
+        },
+        {
+            "id": "lp-4k-baseline",
+            "model": "LP-4k",
+            "versionLabel": "baseline",
+            "team": "OpenRestor baseline",
+            "mine": false,
+            "published": true,
+            "supersededBy": null
+        },
+        {
+            "id": "harmonia-v2.1",
+            "model": "Harmonia",
+            "versionLabel": "v2.1",
+            "team": "Demo researcher",
+            "mine": true,
+            "published": false,
+            "supersededBy": null
+        }
+    ],
+    "base": {
+        "dataset": "synthetic-simple",
+        "track": "ssb",
+        "degradation": "noise",
+        "clip": {
+            "id": "188f4c",
+            "title": "Test clip 188f4c",
+            "source": "Free Music Archive",
+            "licence": "CC BY"
+        },
+        "results": [
+            {
+                "versionId": "sonicflow-v1.4",
+                "rating": 1096,
+                "votes": 412,
+                "metrics": {
+                    "zimtohrli": 0.21,
+                    "rmmsnr": 18.9,
+                    "si_sdr": 17.42,
+                    "log_mel": 2.31,
+                    "clap": 0.93,
+                    "log_mel_ssim": 0.9,
+                    "mad": 0.19,
+                    "kad": 0.021,
+                    "visqol": 4.52,
+                    "audiobox_ce": 7.38,
+                    "audiobox_pq": 8.1,
+                    "fadtk": 1.02,
+                    "fadtk_fma_pop": 1.84
+                }
+            },
+            {
+                "versionId": "harmonia-v2.0",
+                "rating": 1058,
+                "votes": 156,
+                "metrics": {
+                    "zimtohrli": 0.26,
+                    "rmmsnr": 17.8,
+                    "si_sdr": 16.1,
+                    "log_mel": 2.58,
+                    "clap": 0.91,
+                    "log_mel_ssim": 0.88,
+                    "mad": 0.24,
+                    "kad": 0.034,
+                    "visqol": 4.31,
+                    "audiobox_ce": 7.1,
+                    "audiobox_pq": 7.72,
+                    "fadtk": 1.35,
+                    "fadtk_fma_pop": 2.08
+                }
+            },
+            {
+                "versionId": "audiobloom-v1.0",
+                "rating": 1041,
+                "votes": 388,
+                "metrics": {
+                    "zimtohrli": 0.24,
+                    "rmmsnr": 17.1,
+                    "si_sdr": 15.87,
+                    "log_mel": 2.94,
+                    "clap": 0.9,
+                    "log_mel_ssim": 0.87,
+                    "mad": 0.17,
+                    "kad": 0.029,
+                    "visqol": 4.58,
+                    "audiobox_ce": 7.31,
+                    "audiobox_pq": 8.22,
+                    "fadtk": 1.18,
+                    "fadtk_fma_pop": 1.97
+                }
+            },
+            {
+                "versionId": "sonicflow-v1.3",
+                "rating": 1012,
+                "votes": 301,
+                "metrics": {
+                    "zimtohrli": 0.29,
+                    "rmmsnr": 16.4,
+                    "si_sdr": 15.02,
+                    "log_mel": 3.1,
+                    "clap": 0.88,
+                    "log_mel_ssim": 0.85,
+                    "mad": 0.31,
+                    "kad": 0.041,
+                    "visqol": 4.12,
+                    "audiobox_ce": 6.92,
+                    "audiobox_pq": 7.4,
+                    "fadtk": 1.62,
+                    "fadtk_fma_pop": 2.31
+                }
+            },
+            {
+                "versionId": "wavelet-baseline",
+                "rating": 1000,
+                "votes": 0,
+                "metrics": {
+                    "zimtohrli": 0.41,
+                    "rmmsnr": 13.9,
+                    "si_sdr": 13.2,
+                    "log_mel": 3.88,
+                    "clap": 0.81,
+                    "log_mel_ssim": 0.79,
+                    "mad": 0.47,
+                    "kad": 0.072,
+                    "visqol": 3.61,
+                    "audiobox_ce": 6.02,
+                    "audiobox_pq": 6.35,
+                    "fadtk": 2.44,
+                    "fadtk_fma_pop": 3.12
+                }
+            },
+            {
+                "versionId": "lp-4k-baseline",
+                "rating": 912,
+                "votes": 455,
+                "metrics": {
+                    "zimtohrli": 0.63,
+                    "rmmsnr": 9.4,
+                    "si_sdr": 9.86,
+                    "log_mel": 5.92,
+                    "clap": 0.69,
+                    "log_mel_ssim": 0.66,
+                    "mad": 0.81,
+                    "kad": 0.143,
+                    "visqol": 2.84,
+                    "audiobox_ce": 4.71,
+                    "audiobox_pq": 5.02,
+                    "fadtk": 4.11,
+                    "fadtk_fma_pop": 4.86
+                }
+            },
+            {
+                "versionId": "harmonia-v2.1",
+                "rating": null,
+                "votes": 0,
+                "metrics": {
+                    "zimtohrli": 0.23,
+                    "rmmsnr": 18.2,
+                    "si_sdr": 16.9,
+                    "log_mel": 2.44,
+                    "clap": 0.92,
+                    "log_mel_ssim": 0.89,
+                    "mad": 0.22,
+                    "kad": 0.031,
+                    "visqol": 4.4,
+                    "audiobox_ce": 7.24,
+                    "audiobox_pq": 7.95,
+                    "fadtk": 1.28,
+                    "fadtk_fma_pop": 1.95
+                }
+            }
+        ]
+    },
+    "clips": {
+        "synthetic-multiple-blind": {
+            "id": "2798ba",
+            "title": "Test clip 2798ba",
+            "source": "Free Music Archive",
+            "licence": "CC BY"
+        },
+        "live-real": {
+            "id": "tater-famine",
+            "title": "Tater Famine, Government",
+            "source": "Internet Archive",
+            "licence": "CC BY-NC"
+        }
+    }
 }

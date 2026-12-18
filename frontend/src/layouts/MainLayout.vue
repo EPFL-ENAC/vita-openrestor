@@ -1,29 +1,18 @@
 <template>
-    <q-layout view="hHh LpR fFf">
-        <q-header v-if="!isDesktop">
-            <mobile-header />
+    <q-layout view="hHh lpR fFf">
+        <q-header class="bg-canvas">
+            <top-nav />
         </q-header>
 
-        <q-drawer
-            v-if="isDesktop"
-            :model-value="true"
-            side="left"
-            behavior="desktop"
-            :width="288"
-            bordered
-            persistent
-            class="bg-sunken"
-        >
-            <app-sidebar />
-        </q-drawer>
-
         <q-page-container>
-            <router-view />
+            <div class="main-layout__body column no-wrap" :style="bodyStyle">
+                <router-view class="col-grow" />
+                <site-footer v-if="showFooter" />
+            </div>
         </q-page-container>
 
-        <q-footer v-if="showPlayer || !isDesktop" class="bg-transparent">
-            <audio-player v-if="showPlayer" :compact="!isDesktop" />
-            <primary-nav v-if="!isDesktop" layout="bottom" />
+        <q-footer v-if="showPlayer" class="bg-transparent">
+            <player-bar />
         </q-footer>
     </q-layout>
 </template>
@@ -31,28 +20,33 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useQuasar } from 'quasar';
-import AppSidebar from 'components/layout/AppSidebar.vue';
-import MobileHeader from 'components/layout/MobileHeader.vue';
-import PrimaryNav from 'components/layout/PrimaryNav.vue';
-import AudioPlayer from 'components/player/AudioPlayer.vue';
+import PlayerBar from 'components/layout/PlayerBar.vue';
+import SiteFooter from 'components/layout/SiteFooter.vue';
+import TopNav from 'components/layout/TopNav.vue';
 import { usePlayerStore } from 'src/stores/player';
 
-const $q = useQuasar();
+// Heights of the fixed bars, to let the page fill the rest of the window
+const TOP_NAV_HEIGHT = 64;
+const PLAYER_BAR_HEIGHT = 72;
+
 const route = useRoute();
 const player = usePlayerStore();
 
-// Desktop shell (sidebar) from Quasar's md breakpoint; below it, mobile header + bottom navigation
-const isDesktop = computed(() => $q.screen.gt.sm);
-// The player appears once a sound is loaded (it stays while paused), on the pages that
-// play sound: datasets and leaderboard (see route meta.hidePlayer)
-const showPlayer = computed(() => route.meta.hidePlayer !== true && player.track !== null);
-// A page without the player has no way to stop the sound, so leaving for one pauses it.
-// The player comes back, paused, on the next page that shows it.
+const showFooter = computed(() => route.meta.hideFooter !== true);
+// The player bar appears once a docked clip is loaded (it stays while paused)
+const showPlayer = computed(() => route.meta.hidePlayer !== true && player.track?.docked === true);
+
+// The page takes at least the window height, so the footer sits at the bottom of short pages
+const bodyStyle = computed(() => {
+    const bars = TOP_NAV_HEIGHT + (showPlayer.value ? PLAYER_BAR_HEIGHT : 0);
+    return { minHeight: `calc(100vh - ${bars}px)` };
+});
+
+// A page without the player bar has no way to stop a docked clip, so leaving for one pauses it
 watch(
     () => route.meta.hidePlayer === true,
     (hidden) => {
-        if (hidden) {
+        if (hidden && player.track?.docked) {
             player.pause();
         }
     },

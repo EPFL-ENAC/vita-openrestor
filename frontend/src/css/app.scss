@@ -1,21 +1,40 @@
 // app global css in SCSS form
+@use 'sass:map';
 @use 'tokens/decisions' as dec;
 
-// Dark native controls; scrollbars blend into the page instead of the browser's light grey
-html {
-    color-scheme: dark;
-}
-
+// Scrollbars blend into the page in both themes
 * {
-    scrollbar-color: var(--or-bg-badge) transparent;
+    scrollbar-color: var(--or-border-medium) transparent;
 }
 
 body {
-    user-select: none;
+    background: var(--or-bg-canvas);
+    color: var(--or-text-primary);
+}
+
+// Quasar's text-<name> classes set size, weight, line height and letter spacing.
+// The styles marked `mono` in the decision tokens also use the mono font.
+@each $name, $style in dec.$text-styles {
+    @if map.get($style, 'mono') {
+        .text-#{$name} {
+            font-family: var(--or-font-mono);
+        }
+    }
 }
 
 .text-overline {
     text-transform: uppercase;
+}
+
+// Headings and paragraphs carry no margin of their own: the layout sets the gaps
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
 }
 
 // Native <button> without the browser look. :where() keeps it at zero specificity,
@@ -26,35 +45,63 @@ body {
     background: transparent;
     color: inherit;
     font: inherit;
+    text-align: inherit;
     cursor: pointer;
 }
 
-// Thin red line at the top of the content (desktop) or of the mobile header
-.release-accent {
-    height: 3px;
-    background: var(--q-primary);
+// Link without the browser look (navigation, footer, table rows)
+:where(.plain-link) {
+    color: inherit;
+    text-decoration: none;
 }
 
-// Compact layout (below Quasar's md breakpoint, where pages switch with $q.screen.gt.sm):
-// the design's 390px frames use smaller titles
+// Inline text link in the accent text color, with an optional arrow icon after it
+.text-link {
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+// One focus ring for every control that does not draw its own
+:where(a, button, [role='button'], [role='tab'], [role='slider'], [tabindex]):focus-visible {
+    outline: 2px solid var(--or-border-focus);
+    outline-offset: 2px;
+}
+
+// Centered page column: the design's 1440 px frames keep 48 px on each side
+.page-column {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: var(--or-page-padding-x);
+    padding-right: var(--or-page-padding-x);
+}
+
+// Compact layout (below Quasar's md breakpoint): smaller side padding and titles.
+// The design only has desktop frames, so these values are a fallback, not a design.
 @media (max-width: $breakpoint-sm-max) {
-    h1,
+    :root {
+        --or-page-padding-x: #{map.get(dec.$spacing, '16')};
+    }
+
+    .text-display-xl,
+    .text-display-lg {
+        font-size: map.get(map.get(dec.$text-styles, 'h1'), 'size');
+        line-height: map.get(map.get(dec.$text-styles, 'h1'), 'line-height');
+    }
+
     .text-h1 {
-        font-size: dec.$text-mobile-page-title-size;
-        letter-spacing: dec.$text-mobile-page-title-letter-spacing;
+        font-size: map.get(map.get(dec.$text-styles, 'numeric-xl'), 'size');
+        line-height: map.get(map.get(dec.$text-styles, 'numeric-xl'), 'line-height');
     }
+}
 
-    h3,
-    .text-h3 {
-        font-size: dec.$text-mobile-display-md-size;
-    }
-
-    h4,
-    .text-h4 {
-        font-size: dec.$text-mobile-section-title-size;
-    }
-
-    .text-subtitle1 {
-        font-size: dec.$text-mobile-subtitle-size;
-    }
+// Short message at the bottom of the window (Quasar Notify), on the inverse surface
+.app-notice {
+    border-radius: var(--or-radius-md);
+    background: var(--or-bg-inverse);
+    box-shadow: var(--or-elevation-3);
+    color: var(--or-text-inverse);
 }

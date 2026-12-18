@@ -1,11 +1,7 @@
-// Theme colors as CSS custom properties (--or-*), switched by Quasar's body--dark / body--light class.
-// The values live in tokens/_decisions.scss.
-//
-// Adding a light theme:
-//   1. Add a $theme-light map with the same keys as $theme-dark in tokens/_decisions.scss.
-//   2. Emit it under body.body--light (same loop as below), and override the brand colors
-//      that come from the dark theme there (--q-secondary, --q-accent, --q-info).
-//   3. Change `framework.config.dark` in quasar.config.ts to 'auto', or toggle it with $q.dark.
+// Theme colors as CSS custom properties (--or-*), switched by Quasar's body--light / body--dark
+// class. The values live in tokens/_decisions.scss. The top navigation toggles the class with
+// Quasar's Dark plugin (src/stores/theme.ts).
+@use 'sass:map';
 @use 'tokens/decisions' as dec;
 
 @mixin theme-vars($theme) {
@@ -14,48 +10,104 @@
     }
 }
 
+// Quasar's brand colors follow the theme too (their light values are in quasar.variables.scss)
+@mixin quasar-brand($theme) {
+    --q-primary: #{map.get($theme, 'accent-default')};
+    --q-secondary: #{map.get($theme, 'text-secondary')};
+    --q-accent: #{map.get($theme, 'accent-text')};
+    --q-positive: #{map.get($theme, 'status-success-default')};
+    --q-negative: #{map.get($theme, 'status-danger-default')};
+    --q-warning: #{map.get($theme, 'status-warning-default')};
+    --q-info: #{map.get($theme, 'status-info-default')};
+}
+
+// The light values are also the default, for the short time before Quasar sets the body class
+:root,
+body.body--light {
+    @include theme-vars(dec.$theme-light);
+    color-scheme: light;
+}
+
 body.body--dark {
     @include theme-vars(dec.$theme-dark);
+    @include quasar-brand(dec.$theme-dark);
+    color-scheme: dark;
 }
 
-// Spacing and corner radius are the same in every theme
+// A block that keeps the dark colors in both themes (the sign-in side panel)
+.theme-dark {
+    @include theme-vars(dec.$theme-dark);
+    @include quasar-brand(dec.$theme-dark);
+    color: var(--or-text-primary);
+}
+
+// Spacing, corner radius and elevation are the same in every theme
 :root {
-    --or-spacing-xxs: #{dec.$spacing-xxs};
-    --or-spacing-xs: #{dec.$spacing-xs};
-    --or-spacing-sm: #{dec.$spacing-sm};
-    --or-spacing-sm-md: #{dec.$spacing-sm-md};
-    --or-spacing-md: #{dec.$spacing-md};
-    --or-spacing-md-lg: #{dec.$spacing-md-lg};
-    --or-spacing-lg: #{dec.$spacing-lg};
-    --or-spacing-xl: #{dec.$spacing-xl};
+    @each $name, $value in dec.$spacing {
+        --or-space-#{$name}: #{$value};
+    }
 
-    --or-radius-xs: #{dec.$radius-xs};
-    --or-radius-sm: #{dec.$radius-sm};
-    --or-radius-md: #{dec.$radius-md};
-    --or-radius-lg: #{dec.$radius-lg};
-    --or-radius-xl: #{dec.$radius-xl};
-    --or-radius-pill: #{dec.$radius-pill};
+    @each $name, $value in dec.$radius {
+        --or-radius-#{$name}: #{$value};
+    }
+
+    @each $name, $value in dec.$elevation {
+        --or-elevation-#{$name}: #{$value};
+    }
+
+    --or-font-body: #{dec.$font-body};
+    --or-font-mono: #{dec.$font-mono};
+    --or-top-nav-height: #{dec.$top-nav-height};
+    --or-page-padding-x: #{dec.$page-padding-x};
 }
 
-// Utility classes, named like Quasar's own bg-* / text-* classes
-@each $name in ('page', 'sunken', 'panel', 'surface', 'raised', 'control') {
+// Utility classes, named like Quasar's own bg-* / text-* classes.
+// text/primary is `text-default` and text/secondary is Quasar's `text-secondary`, because
+// Quasar already has text-primary (the accent color).
+@each $name in ('canvas', 'surface', 'muted', 'raised', 'inverse') {
     .bg-#{$name} {
         background: var(--or-bg-#{$name}) !important;
     }
 }
 
-@each $name in ('soft', 'muted', 'subtle', 'on-accent') {
+.text-default {
+    color: var(--or-text-primary) !important;
+}
+
+@each $name in ('tertiary', 'disabled', 'link', 'inverse', 'on-accent') {
     .text-#{$name} {
         color: var(--or-text-#{$name}) !important;
     }
 }
 
-.border-default {
-    border: 1px solid var(--or-border);
+@each $name in ('success', 'warning', 'danger', 'info') {
+    .text-status-#{$name} {
+        color: var(--or-status-#{$name}-text) !important;
+    }
 }
 
-@each $name in ('xs', 'sm', 'md', 'lg', 'xl', 'pill') {
+@each $name in ('subtle', 'default', 'medium', 'strong') {
+    .border-#{$name} {
+        border: 1px solid var(--or-border-#{$name});
+    }
+
+    .border-top-#{$name} {
+        border-top: 1px solid var(--or-border-#{$name});
+    }
+
+    .border-bottom-#{$name} {
+        border-bottom: 1px solid var(--or-border-#{$name});
+    }
+}
+
+@each $name, $value in dec.$radius {
     .rounded-#{$name} {
         border-radius: var(--or-radius-#{$name});
+    }
+}
+
+@each $name, $value in dec.$elevation {
+    .elevation-#{$name} {
+        box-shadow: var(--or-elevation-#{$name});
     }
 }

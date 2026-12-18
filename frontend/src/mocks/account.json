@@ -1,0 +1,58 @@
+{
+    "listening": {
+        "level": "regular",
+        "points": 310,
+        "nextLevel": "specialist",
+        "levelProgress": 0.09,
+        "levels": [
+            { "id": "listener", "points": 0, "ratings": null },
+            { "id": "regular", "points": 250, "ratings": 25 },
+            { "id": "specialist", "points": 1000, "ratings": 100 },
+            { "id": "expert", "points": 2500, "ratings": 250 }
+        ],
+        "datasets": [
+            {
+                "datasetId": "synthetic-simple",
+                "ratings": 19,
+                "badges": [
+                    { "id": "bronze", "ratings": 15, "earned": true },
+                    { "id": "silver", "ratings": 50, "earned": false },
+                    { "id": "gold", "ratings": 125, "earned": false }
+                ],
+                "next": { "badge": "silver", "remaining": 31 }
+            },
+            {
+                "datasetId": "synthetic-multiple-blind",
+                "ratings": 12,
+                "badges": [
+                    { "id": "bronze", "ratings": 15, "earned": false },
+                    { "id": "silver", "ratings": 50, "earned": false },
+                    { "id": "gold", "ratings": 125, "earned": false }
+                ],
+                "next": { "badge": "bronze", "remaining": 3 }
+            }
+        ]
+    },
+    "sharedLinks": [
+        {
+            "id": "link-3f9a-71c2",
+            "kind": "named",
+            "name": "Harmonia v2.1",
+            "url": "/models/harmonia-v2.1?shared=3f9a-71c2"
+        },
+        {
+            "id": "link-8b2e-40d7",
+            "kind": "anonymized",
+            "name": "Harmonia v2.1",
+            "url": "/models/harmonia-v2.1?shared=8b2e-40d7"
+        },
+        {
+            "id": "link-7c41-e2",
+            "kind": "study",
+            "name": "Harmonia v2.1 listening study",
+            "url": "/arena?study=7c41-e2"
+        }
+    ],
+    "apiKeys": [{ "id": "preview-key-1", "name": "preview-key-1", "createdAt": "today" }],
+    "publishedModels": [{ "versionId": "harmonia-v2.0", "label": "Harmonia v2.0" }]
+}

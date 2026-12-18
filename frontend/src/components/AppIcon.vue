@@ -4,20 +4,28 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { ICONS, type IconName } from 'src/constants/icons';
 
-// Renders a design SVG as a mask so it takes the current text color (active / inactive states).
-const props = defineProps<{
-    src: string;
-    size: number;
-}>();
+// Renders a design icon as a mask, so it takes the current text color in both themes.
+const props = withDefaults(
+    defineProps<{
+        name: IconName;
+        // Width and height in px
+        size?: number;
+    }>(),
+    { size: 20 },
+);
 
-const style = computed(() => ({
-    width: `${props.size}px`,
-    height: `${props.size}px`,
+const style = computed(() => {
     // Quoted: Vite inlines small SVGs as data URLs that contain quotes
-    maskImage: `url("${props.src}")`,
-    WebkitMaskImage: `url("${props.src}")`,
-}));
+    const image = `url("${ICONS[props.name]}")`;
+    return {
+        width: `${props.size}px`,
+        height: `${props.size}px`,
+        maskImage: image,
+        WebkitMaskImage: image,
+    };
+});
 </script>
 
 <style scoped lang="scss">

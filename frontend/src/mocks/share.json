@@ -1,0 +1,19 @@
+{
+    "links": [
+        {
+            "token": "3f9a-71c2",
+            "versionId": "harmonia-v2.1",
+            "path": "/model?shared=3f9a-71c2&degradation=Noise"
+        },
+        {
+            "token": "8b2e-40d7",
+            "versionId": "harmonia-v2.0",
+            "path": "/model?shared=8b2e-40d7&degradation=Noise"
+        },
+        {
+            "token": "c51d-9a36",
+            "versionId": "wavecraft-v1.2",
+            "path": "/model?shared=c51d-9a36"
+        }
+    ]
+}
