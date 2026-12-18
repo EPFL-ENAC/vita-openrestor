@@ -1,75 +1,154 @@
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
-import { fetchLeaderboard, restoredAudioUrl } from 'src/api/leaderboard';
-import { fetchModelMetrics } from 'src/api/metrics';
-import type { ModelMetrics } from 'src/types/metrics';
-import { usePlayerStore, type AudioVersion } from 'src/stores/player';
-import { useSubmissionsStore } from 'src/stores/submissions';
+import { fetchLeaderboard, fetchLeaderboardOptions, restoredAudioUrl } from 'src/api/leaderboard';
+import { usePlayerStore, type PlayerTrack } from 'src/stores/player';
+import { TRACKS, datasetById, type DatasetId } from 'src/constants/datasets';
+import { peaksFor } from 'src/utils/waveform';
 import type {
-    LeaderboardEntry,
+    LeaderboardBoard,
+    LeaderboardOptions,
+    LeaderboardRow,
+    LeaderboardScope,
     LeaderboardSort,
-    TestSample,
-    TrackLeaderboard,
+    TrackFilter,
 } from 'src/types/leaderboard';
 
-const PEAK_COUNT = 240;
+// Two no-break spaces around the bullet, as the design writes "A  •  B"
+const BULLET = '\u00a0\u00a0•\u00a0\u00a0';
 
-// Deterministic fake waveform, seeded by a string
-export function peaksFor(seed: string): number[] {
-    let state = [...seed].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) % 4294967296, 7);
-    const next = () => {
-        state = (state * 1664525 + 1013904223) % 4294967296;
-        return state / 4294967296;
+// The clip of one row of a board, for the global player.
+// The id tells which selection and which version play, so the row can show its state.
+export function rowTrack(board: LeaderboardBoard, row: LeaderboardRow): PlayerTrack {
+    const { dataset, track, degradation } = board.query;
+    const id = `leaderboard/${dataset}/${track}/${degradation}/${row.versionId}`;
+    return {
+        id,
+        title: `${row.model} ${row.versionLabel}${BULLET}${board.clip.title}`,
+        subtitle: `${board.clip.source}${BULLET}${board.clip.licence}`,
+        sources: [
+            { key: 'input', url: board.clip.inputUrl },
+            { key: 'restored', url: restoredAudioUrl(dataset, row.versionId, board.clip.id) },
+        ],
+        peaks: peaksFor(id),
+        docked: true,
     };
-    return Array.from({ length: PEAK_COUNT }, () => 0.08 + 0.92 * next() ** 2);
 }
 
-// Player track id of one model's restoration of one sample
-function playerTrackId(trackId: string, modelId: string, sampleId: string): string {
-    return `${trackId}/${modelId}/${sampleId}`;
-}
-
+// The leaderboard of the Leaderboard page (scope public) and of Studio · My leaderboard
+// (scope workspace). Both pages share the filters, so a switch between them keeps the
+// selection.
 export const useLeaderboardStore = defineStore('leaderboard', () => {
     const player = usePlayerStore();
-    const submissions = useSubmissionsStore();
 
-    const board = ref<TrackLeaderboard | null>(null);
-    const sort = ref<LeaderboardSort>('snrGain');
+    const options = ref<LeaderboardOptions | null>(null);
+    const board = ref<LeaderboardBoard | null>(null);
     const loading = ref(false);
+    const error = ref<string | null>(null);
+
+    const scope = ref<LeaderboardScope>('public');
+    const dataset = ref<DatasetId>('synthetic-simple');
+    const track = ref<TrackFilter>('ssb');
+    const degradation = ref('noise');
+    const latestOnly = ref(false);
+    const find = ref('');
+    const sort = ref<LeaderboardSort>({ key: 'preference', descending: true });
+    // Keys of the metric columns that show. null: the default columns.
+    const chosenMetrics = ref<string[] | null>(null);
+    // Public board: versions picked with "Compare models". null: every version.
+    const compared = ref<string[] | null>(null);
+    // Workspace board: public versions next to the researcher's own. null: the default ones.
+    const workspacePublic = ref<string[] | null>(null);
+
     let requestId = 0;
 
-    // Best first; the rank is the position in this order
-    const ranked = computed<LeaderboardEntry[]>(() => {
-        const entries = [...(board.value?.entries ?? [])];
-        return entries.sort((a, b) => b[sort.value] - a[sort.value]);
+    const datasetOptions = computed(
+        () => options.value?.datasets.find((d) => d.id === dataset.value) ?? null,
+    );
+
+    const visibleMetrics = computed(() => {
+        if (!options.value || !datasetOptions.value?.hasMetrics) {
+            return [];
+        }
+        const chosen = chosenMetrics.value;
+        return options.value.metrics.filter((metric) =>
+            chosen ? chosen.includes(metric.key) : metric.defaultVisible,
+        );
     });
 
-    // Which model and sample are in the player, if they belong to this board
-    const nowPlaying = computed(() => {
-        const current = board.value;
-        const id = player.track?.id;
-        if (!current || !id) {
-            return null;
+    // Rows of the other researchers on the board: what "Compare models" and "Public models"
+    // choose from
+    const publicRows = computed(() =>
+        (board.value?.rows ?? []).filter((row) => row.visibility === 'public'),
+    );
+
+    // Ids of the public rows that show
+    const shownPublic = computed(() => {
+        if (scope.value === 'workspace') {
+            return workspacePublic.value ?? options.value?.workspaceDefaultPublic ?? [];
         }
-        for (const entry of current.entries) {
-            for (const sample of current.samples) {
-                if (playerTrackId(current.trackId, entry.model.id, sample.id) === id) {
-                    return { entry, sample };
-                }
+        return compared.value ?? publicRows.value.map((row) => row.versionId);
+    });
+
+    function sortValue(row: LeaderboardRow): number | null {
+        if (sort.value.key === 'preference') {
+            return row.rating;
+        }
+        if (sort.value.key === 'votes') {
+            return row.votes;
+        }
+        return row.metrics[sort.value.key] ?? null;
+    }
+
+    // The rows of the table: chosen, found by the Find text, then sorted.
+    // A row without a value for the sorted column goes last.
+    const rows = computed(() => {
+        const text = find.value.trim().toLowerCase();
+        const kept = (board.value?.rows ?? []).filter((row) => {
+            const chosen = row.visibility !== 'public' || shownPublic.value.includes(row.versionId);
+            const name = `${row.model} ${row.versionLabel} ${row.team}`.toLowerCase();
+            return chosen && name.includes(text);
+        });
+        const direction = sort.value.descending ? -1 : 1;
+        return [...kept].sort((a, b) => {
+            const [x, y] = [sortValue(a), sortValue(b)];
+            if (x === null || y === null) {
+                return (x === null ? 1 : 0) - (y === null ? 1 : 0);
             }
-        }
-        return null;
+            return (x - y) * direction;
+        });
     });
 
-    async function load(trackId: string) {
+    // Title of the selection: "Synthetic Simple Blind • Noise"
+    const selectionTitle = computed(() => {
+        const trackName =
+            TRACKS.find((t) => t.id === track.value)?.name ?? datasetById(dataset.value).name;
+        const className = datasetOptions.value?.degradations.find(
+            (d) => d.id === degradation.value,
+        )?.name;
+        return { trackName, className: className ?? null };
+    });
+
+    async function load() {
         const id = ++requestId;
         loading.value = true;
+        error.value = null;
         try {
-            // My models are shown distinctly, so know which ones they are (no sidebar on mobile)
-            const [data] = await Promise.all([fetchLeaderboard(trackId), submissions.load()]);
-            // Ignore a response that arrives after a newer track was picked
+            options.value ??= await fetchLeaderboardOptions();
+            const data = await fetchLeaderboard({
+                scope: scope.value,
+                dataset: dataset.value,
+                track: track.value,
+                degradation: degradation.value,
+                latestOnly: latestOnly.value,
+            });
+            // Ignore an answer that arrives after a newer selection
             if (id === requestId) {
                 board.value = data;
+            }
+        } catch (e: unknown) {
+            if (id === requestId) {
+                board.value = null;
+                error.value = e instanceof Error ? e.message : String(e);
             }
         } finally {
             if (id === requestId) {
@@ -78,81 +157,120 @@ export const useLeaderboardStore = defineStore('leaderboard', () => {
         }
     }
 
-    function entry(modelId: string): LeaderboardEntry | null {
-        return board.value?.entries.find((e) => e.model.id === modelId) ?? null;
+    // A page calls this when it opens
+    function open(next: LeaderboardScope) {
+        scope.value = next;
+        return load();
     }
 
-    function rank(modelId: string): number {
-        return ranked.value.findIndex((e) => e.model.id === modelId) + 1;
+    // A dataset has its own tracks and classes: the selection goes to its defaults
+    function setDataset(id: DatasetId) {
+        const next = options.value?.datasets.find((d) => d.id === id);
+        if (!next) {
+            throw new Error(`Unknown dataset "${id}"`);
+        }
+        dataset.value = id;
+        track.value = next.defaultTrack;
+        degradation.value = next.defaultDegradation ?? 'all';
+        return load();
     }
 
-    // True when this model (and this sample, if given) is loaded in the player
-    function isLoaded(target: LeaderboardEntry, sampleId?: string): boolean {
-        const current = nowPlaying.value;
-        return (
-            current?.entry.model.id === target.model.id &&
-            (sampleId === undefined || current.sample.id === sampleId)
-        );
+    function setTrack(next: TrackFilter) {
+        track.value = next;
+        return load();
     }
 
-    function isPlaying(target: LeaderboardEntry, sampleId?: string): boolean {
-        return isLoaded(target, sampleId) && player.isPlaying;
+    function setDegradation(next: string) {
+        degradation.value = next;
+        return load();
     }
 
-    // Play a model's restoration of a sample (the track's preview clip by default).
-    // Same sound again: pause or resume. With a version: switch to it at the same position.
-    async function play(
-        target: LeaderboardEntry,
-        trackName: string,
-        sample?: TestSample,
-        version?: AudioVersion,
-    ) {
-        const current = board.value;
-        const clip = sample ?? current?.samples[0];
-        if (!current || !clip) {
+    function setLatestOnly(next: boolean) {
+        latestOnly.value = next;
+        return load();
+    }
+
+    function setVisibleMetrics(keys: string[]) {
+        chosenMetrics.value = keys;
+        // A sorted column that goes away gives the order back to the preference rating
+        if (!['preference', 'votes', ...keys].includes(sort.value.key)) {
+            sort.value = { key: 'preference', descending: true };
+        }
+    }
+
+    function setShownPublic(ids: string[]) {
+        if (scope.value === 'workspace') {
+            workspacePublic.value = ids;
+        } else {
+            compared.value = ids;
+        }
+    }
+
+    // Sort by a column. The first click puts the best value first, the next click reverses.
+    function sortBy(key: string) {
+        const metric = options.value?.metrics.find((m) => m.key === key);
+        const bestFirst = metric?.direction !== 'lower';
+        sort.value =
+            sort.value.key === key
+                ? { key, descending: !sort.value.descending }
+                : { key, descending: bestFirst };
+    }
+
+    function isLoaded(row: LeaderboardRow): boolean {
+        return board.value !== null && player.track?.id === rowTrack(board.value, row).id;
+    }
+
+    function isPlaying(row: LeaderboardRow): boolean {
+        return isLoaded(row) && player.isPlaying;
+    }
+
+    // Play a row's restoration of the Test clip, or pause it when it plays.
+    // The skip buttons of the player bar move through the rows of the table.
+    async function play(row: LeaderboardRow) {
+        if (!board.value) {
             throw new Error('Leaderboard not loaded');
         }
-        const id = playerTrackId(current.trackId, target.model.id, clip.id);
-        if (player.track?.id === id) {
-            if (version && version !== player.version) {
-                await player.setVersion(version);
-            } else {
-                await player.toggle();
-            }
+        if (isLoaded(row)) {
+            await player.toggle();
             return;
         }
+        const current = board.value;
         await player.load(
-            {
-                id,
-                title: clip.id,
-                attribution: `${target.model.name} · ${trackName}`,
-                sources: {
-                    ...clip.audio,
-                    restored: restoredAudioUrl(current.trackId, target.model.id, clip.id),
-                },
-                peaks: peaksFor(id),
-            },
-            version ?? 'restored',
+            rowTrack(current, row),
+            'restored',
+            rows.value.map((r) => rowTrack(current, r)),
         );
-    }
-
-    // Every pipeline metric of one model on one track (not cached: small and rarely reopened)
-    function loadMetrics(trackId: string, modelId: string): Promise<ModelMetrics> {
-        return fetchModelMetrics(trackId, modelId);
     }
 
     return {
+        options,
         board,
-        sort,
         loading,
-        ranked,
-        nowPlaying,
+        error,
+        scope,
+        dataset,
+        track,
+        degradation,
+        latestOnly,
+        find,
+        sort,
+        datasetOptions,
+        visibleMetrics,
+        publicRows,
+        shownPublic,
+        rows,
+        selectionTitle,
         load,
-        entry,
-        rank,
+        open,
+        setDataset,
+        setTrack,
+        setDegradation,
+        setLatestOnly,
+        setVisibleMetrics,
+        setShownPublic,
+        sortBy,
         isLoaded,
         isPlaying,
         play,
-        loadMetrics,
     };
 });

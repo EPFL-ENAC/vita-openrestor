@@ -1,174 +1,317 @@
 // Decision tokens: what each option is used for. Names describe the purpose, values come from
 // _options.scss. To change a design choice, change it here. To add a new raw value, add it to
 // _options.scss first.
+// The names are the names of the Figma variables (collection "Color", modes Light and Dark),
+// so a Figma value such as color/bg/canvas is the key 'bg-canvas' here and the CSS custom
+// property --or-bg-canvas in the components.
 @use 'options' as opt;
 
 // Theme colors. theme.scss emits each key as a CSS custom property (--or-<key>).
-// A light theme adds a $theme-light map with the same keys.
-$theme-dark: (
-    // page background
-    'bg-page': opt.$grey-7,
-    // sidebar, desktop audio player, mobile bottom navigation
-    'bg-sunken': opt.$grey-4,
-    // side panels (compare, checks)
-    'bg-panel': opt.$grey-6,
-    // navigation items, podium cards, locked values, mobile audio player
-    'bg-surface': opt.$grey-11,
-    // cards: Dockerfile, model card, score summary
-    'bg-raised': opt.$grey-13,
-    // inputs, chips, secondary buttons
-    'bg-control': opt.$grey-16,
-    // method badges
-    'bg-badge': opt.$grey-19,
-    // dividers, card outlines
-    'border': opt.$grey-15,
-    // faint divider between sidebar sections
-    'border-subtle': opt.$white-8,
-    // outlined action buttons
-    'border-strong': opt.$grey-47,
-    // empty part of progress bars
-    'progress-track': opt.$grey-33,
-    'text': opt.$grey-100,
-    'text-soft': opt.$grey-87,
-    // secondary text, table headers
-    'text-muted': opt.$grey-67,
-    // section labels
-    'text-subtle': opt.$grey-55,
-    // input placeholders
-    'text-placeholder': opt.$grey-47,
-    // text on the white selected segment
-    'text-on-accent': opt.$grey-0,
-    'waveform': opt.$grey-53,
-    'waveform-dim': opt.$grey-47,
-    // waveform when nothing is playing
-    'waveform-idle': opt.$grey-31,
-    // winner podium card
-    'bg-winner': opt.$red-darkest,
-    // success notice (approved submission)
-    'bg-success': opt.$green-darkest,
-    'border-success': opt.$green-dark,
-    'text-success': opt.$green-light,
-    // locked badge outline
-    'border-locked': opt.$grey-45
+// Both maps must have the same keys.
+$theme-light: (
+    // Backgrounds: page, sunken areas (footer, sub navigation, panels), fills (chips, key caps),
+    // cards and floating layers, hovered controls, and the dark surface (neutral buttons, code)
+    'bg-canvas': opt.$neutral-0,
+    'bg-surface': opt.$neutral-50,
+    'bg-muted': opt.$neutral-100,
+    'bg-raised': opt.$neutral-0,
+    'bg-hover': opt.$neutral-200,
+    'bg-inverse': opt.$neutral-900,
+    // Text
+    'text-primary': opt.$neutral-900,
+    'text-secondary': opt.$neutral-600,
+    'text-tertiary': opt.$neutral-500,
+    'text-disabled': opt.$neutral-400,
+    'text-link': opt.$brand-700,
+    'text-inverse': opt.$neutral-0,
+    'text-on-accent': opt.$neutral-0,
+    'text-on-tone': opt.$neutral-0,
+    // Borders
+    'border-subtle': opt.$neutral-100,
+    'border-default': opt.$neutral-200,
+    'border-medium': opt.$neutral-300,
+    'border-strong': opt.$neutral-400,
+    'border-focus': opt.$blue-500,
+    // Accent (sound and the main action) and waveform bars
+    'accent-default': opt.$brand-500,
+    'accent-hover': opt.$brand-600,
+    'accent-subtle': opt.$brand-100,
+    'accent-text': opt.$brand-700,
+    'wave-played': opt.$brand-500,
+    'wave-idle': opt.$neutral-900,
+    'wave-muted': opt.$neutral-300,
+    // Scheme 1, selection: the source that plays is red, every other source is grey
+    'source-selected-default': opt.$brand-500,
+    'source-selected-subtle': opt.$brand-100,
+    'source-selected-text': opt.$brand-700,
+    'source-idle-default': opt.$neutral-700,
+    'source-idle-subtle': opt.$neutral-100,
+    'source-idle-text': opt.$neutral-600,
+    // Scheme 2, datasets: violet is Synthetic Simple, rose is Synthetic Multiple Blind,
+    // grey is Live Real
+    'dataset-simple-default': opt.$violet-500,
+    'dataset-simple-subtle': opt.$violet-100,
+    'dataset-simple-text': opt.$violet-600,
+    'dataset-multiple-default': opt.$rose-500,
+    'dataset-multiple-subtle': opt.$rose-100,
+    'dataset-multiple-text': opt.$rose-600,
+    'dataset-live-default': opt.$neutral-500,
+    'dataset-live-subtle': opt.$neutral-100,
+    'dataset-live-text': opt.$neutral-600,
+    // Status
+    'status-success-default': opt.$green-500,
+    'status-success-subtle': opt.$green-100,
+    'status-success-text': opt.$green-600,
+    'status-warning-default': opt.$amber-500,
+    'status-warning-subtle': opt.$amber-100,
+    'status-warning-text': opt.$amber-600,
+    'status-danger-default': opt.$red-500,
+    'status-danger-subtle': opt.$red-100,
+    'status-danger-text': opt.$red-600,
+    'status-info-default': opt.$blue-500,
+    'status-info-subtle': opt.$blue-100,
+    'status-info-text': opt.$blue-600
 );
 
-// Brand and status colors
-$color-primary: opt.$red; // primary actions, active navigation, playback progress
-$color-positive: opt.$green;
-$color-warning: opt.$yellow;
+$theme-dark: (
+    'bg-canvas': opt.$neutral-950,
+    'bg-surface': opt.$neutral-900,
+    'bg-muted': opt.$neutral-850,
+    'bg-raised': opt.$neutral-850,
+    'bg-hover': opt.$neutral-800,
+    'bg-inverse': opt.$neutral-50,
+    'text-primary': opt.$neutral-50,
+    'text-secondary': opt.$neutral-400,
+    'text-tertiary': opt.$neutral-500,
+    'text-disabled': opt.$neutral-600,
+    'text-link': opt.$brand-400,
+    'text-inverse': opt.$neutral-950,
+    'text-on-accent': opt.$neutral-0,
+    'text-on-tone': opt.$neutral-950,
+    'border-subtle': opt.$neutral-850,
+    'border-default': opt.$neutral-800,
+    'border-medium': opt.$neutral-700,
+    'border-strong': opt.$neutral-600,
+    'border-focus': opt.$blue-400,
+    'accent-default': opt.$brand-500,
+    'accent-hover': opt.$brand-400,
+    'accent-subtle': opt.$brand-900,
+    'accent-text': opt.$brand-400,
+    'wave-played': opt.$brand-500,
+    'wave-idle': opt.$neutral-50,
+    'wave-muted': opt.$neutral-700,
+    'source-selected-default': opt.$brand-500,
+    'source-selected-subtle': opt.$brand-900,
+    'source-selected-text': opt.$brand-400,
+    'source-idle-default': opt.$neutral-400,
+    'source-idle-subtle': opt.$neutral-850,
+    'source-idle-text': opt.$neutral-400,
+    'dataset-simple-default': opt.$violet-400,
+    'dataset-simple-subtle': opt.$violet-900,
+    'dataset-simple-text': opt.$violet-300,
+    'dataset-multiple-default': opt.$rose-400,
+    'dataset-multiple-subtle': opt.$rose-900,
+    'dataset-multiple-text': opt.$rose-300,
+    'dataset-live-default': opt.$neutral-400,
+    'dataset-live-subtle': opt.$neutral-850,
+    'dataset-live-text': opt.$neutral-400,
+    'status-success-default': opt.$green-400,
+    'status-success-subtle': opt.$green-900,
+    'status-success-text': opt.$green-400,
+    'status-warning-default': opt.$amber-400,
+    'status-warning-subtle': opt.$amber-900,
+    'status-warning-text': opt.$amber-400,
+    'status-danger-default': opt.$red-400,
+    'status-danger-subtle': opt.$red-900,
+    'status-danger-text': opt.$red-400,
+    'status-info-default': opt.$blue-400,
+    'status-info-subtle': opt.$blue-900,
+    'status-info-text': opt.$blue-400,
+);
 
-// Spacing. theme.scss emits each one as a CSS custom property (--or-spacing-<size>).
-$spacing-xxs: opt.$space-2;
-$spacing-xs: opt.$space-4;
-$spacing-sm: opt.$space-8;
-$spacing-sm-md: opt.$space-12;
-$spacing-md: opt.$space-16;
-$spacing-md-lg: opt.$space-20;
-$spacing-lg: opt.$space-24;
-$spacing-xl: opt.$space-32;
+// Spacing. theme.scss emits each one as a CSS custom property named after the Figma variable
+// (--or-space-<px>). quasar.variables.scss gives the same steps to Quasar's q-pa-*, q-ma-*
+// and q-gutter-* classes.
+$spacing: (
+    '2': opt.$space-2,
+    '4': opt.$space-4,
+    '8': opt.$space-8,
+    '12': opt.$space-12,
+    '16': opt.$space-16,
+    '20': opt.$space-20,
+    '24': opt.$space-24,
+    '32': opt.$space-32,
+    '40': opt.$space-40,
+    '48': opt.$space-48,
+    '64': opt.$space-64,
+    '80': opt.$space-80,
+    '96': opt.$space-96,
+);
 
-// Corner radius
-$radius-xs: opt.$radius-2; // progress tracks
-$radius-sm: opt.$radius-4; // inputs, locked values
-$radius-md: opt.$radius-6; // list rows, navigation items
-$radius-lg: opt.$radius-8; // cards, panels
-$radius-xl: opt.$radius-10; // badges
-$radius-pill: opt.$radius-full; // buttons, chips, toggles
+// Corner radius (--or-radius-<name>)
+$radius: (
+    // source tags, key caps, checkboxes
+    'sm': opt.$radius-4,
+    // fields, code blocks
+    'md': opt.$radius-8,
+    // cards, panels, notes
+    'lg': opt.$radius-12,
+    // dialogs, large cards
+    'xl': opt.$radius-16,
+    // buttons, chips, badges, play controls
+    'full': opt.$radius-999
+);
+
+// Elevation (--or-elevation-<level>). Only for what floats: 1 for the selected segment of a
+// switch, 2 for the selected lane and the player bar, 3 for dialogs and menus.
+$elevation: (
+    '1': 0 1px 2px opt.$black-8,
+    '2': (
+        0 2px 4px opt.$black-6,
+        0 8px 24px opt.$black-12,
+    ),
+    '3': (
+        0 8px 16px opt.$black-12,
+        0 24px 64px opt.$black-24,
+    ),
+);
+
+// Page frame
+$top-nav-height: opt.$space-64;
+$page-padding-x: opt.$space-48;
 
 // Buttons
-$button-padding-y: opt.$space-8;
-$button-padding-x: opt.$space-16;
-$button-font-weight: opt.$font-weight-400;
+$button-padding-x: opt.$space-20;
+$button-font-weight: opt.$font-weight-600;
 
 // Typography
-$font-body: opt.$font-inter;
-$text-size-base: opt.$font-size-14;
-$text-line-height-base: opt.$line-height-125;
+$font-body: opt.$font-overpass;
+$font-mono: opt.$font-overpass-mono;
 
 // Quasar's text-weight-* classes, limited to the loaded weights
 $text-weights: (
     'regular': opt.$font-weight-400,
+    'semibold': opt.$font-weight-600,
     'bold': opt.$font-weight-700,
-    'bolder': opt.$font-weight-800,
 );
 
-// Text styles, desktop. quasar.variables.scss maps them to Quasar's h1 to overline.
-$text-page-title: (
-    size: opt.$font-size-48,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-tightest,
-    weight: opt.$font-weight-800,
+// Text styles, named like the Figma text styles. quasar.variables.scss turns each one into a
+// text-<name> class. A style with `mono: true` uses the mono font (see app.scss).
+// The page loads few font files on purpose, so two Figma weights snap to a loaded one:
+// the display styles use 700 (Figma: 800) and the mono styles use 400 (Figma: 500 for
+// overline and numeric-md).
+$text-styles: (
+    'display-xl': (
+        size: opt.$font-size-72,
+        line-height: opt.$line-height-76,
+        letter-spacing: opt.$letter-spacing-tight-2,
+        weight: opt.$font-weight-700,
+    ),
+    'display-lg': (
+        size: opt.$font-size-56,
+        line-height: opt.$line-height-60,
+        letter-spacing: opt.$letter-spacing-tight-2,
+        weight: opt.$font-weight-700,
+    ),
+    'h1': (
+        size: opt.$font-size-40,
+        line-height: opt.$line-height-46,
+        letter-spacing: opt.$letter-spacing-tight-15,
+        weight: opt.$font-weight-700,
+    ),
+    'h2': (
+        size: opt.$font-size-28,
+        line-height: opt.$line-height-34,
+        letter-spacing: opt.$letter-spacing-tight-1,
+        weight: opt.$font-weight-700,
+    ),
+    'h3': (
+        size: opt.$font-size-20,
+        line-height: opt.$line-height-26,
+        letter-spacing: opt.$letter-spacing-tight-05,
+        weight: opt.$font-weight-700,
+    ),
+    'h4': (
+        size: opt.$font-size-16,
+        line-height: opt.$line-height-22,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-600,
+    ),
+    'body-lg': (
+        size: opt.$font-size-18,
+        line-height: opt.$line-height-28,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+    ),
+    'body-md': (
+        size: opt.$font-size-15,
+        line-height: opt.$line-height-22,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+    ),
+    'body-sm': (
+        size: opt.$font-size-13,
+        line-height: opt.$line-height-18,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+    ),
+    'label-lg': (
+        size: opt.$font-size-15,
+        line-height: opt.$line-height-20,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-600,
+    ),
+    'label-md': (
+        size: opt.$font-size-13,
+        line-height: opt.$line-height-16,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-600,
+    ),
+    'label-sm': (
+        size: opt.$font-size-12,
+        line-height: opt.$line-height-16,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-600,
+    ),
+    // uppercase (see app.scss)
+    'overline': (
+            size: opt.$font-size-11,
+            line-height: opt.$line-height-16,
+            letter-spacing: opt.$letter-spacing-wide-8,
+            weight: opt.$font-weight-400,
+            mono: true,
+        ),
+    'numeric-xl': (
+        size: opt.$font-size-32,
+        line-height: opt.$line-height-36,
+        letter-spacing: opt.$letter-spacing-tight-15,
+        weight: opt.$font-weight-700,
+    ),
+    'numeric-lg': (
+        size: opt.$font-size-20,
+        line-height: opt.$line-height-24,
+        letter-spacing: opt.$letter-spacing-tight-1,
+        weight: opt.$font-weight-600,
+    ),
+    'numeric-md': (
+        size: opt.$font-size-13,
+        line-height: opt.$line-height-18,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+        mono: true,
+    ),
+    'mono-md': (
+        size: opt.$font-size-13,
+        line-height: opt.$line-height-20,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+        mono: true,
+    ),
+    'mono-sm': (
+        size: opt.$font-size-11,
+        line-height: opt.$line-height-16,
+        letter-spacing: opt.$letter-spacing-0,
+        weight: opt.$font-weight-400,
+        mono: true,
+    ),
 );
-$text-display-lg: (
-    size: opt.$font-size-24,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-tight,
-    weight: opt.$font-weight-800,
-);
-$text-display-md: (
-    size: opt.$font-size-22,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-snug,
-    weight: opt.$font-weight-800,
-);
-$text-section-title: (
-    size: opt.$font-size-20,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-snug,
-    weight: opt.$font-weight-800,
-);
-$text-card-title: (
-    size: opt.$font-size-18,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-800,
-);
-$text-title-sm: (
-    size: opt.$font-size-16,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-800,
-);
-$text-subtitle: (
-    size: opt.$font-size-16,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-400,
-);
-$text-label: (
-    size: opt.$font-size-14,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-700,
-);
-$text-body: (
-    size: opt.$font-size-14,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-400,
-);
-$text-paragraph: (
-    size: opt.$font-size-13,
-    line-height: opt.$line-height-140,
-    letter-spacing: normal,
-    weight: opt.$font-weight-400,
-);
-$text-caption: (
-    size: opt.$font-size-12,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-default,
-    weight: opt.$font-weight-400,
-);
-$text-overline: (
-    size: opt.$font-size-11,
-    line-height: opt.$line-height-125,
-    letter-spacing: opt.$letter-spacing-wide,
-    weight: opt.$font-weight-700,
-); // uppercase
-
-// Text styles, mobile (the design's 390px frames use smaller titles)
-$text-mobile-page-title-size: opt.$font-size-32;
-$text-mobile-page-title-letter-spacing: opt.$letter-spacing-tighter;
-$text-mobile-display-md-size: opt.$font-size-19;
-$text-mobile-section-title-size: opt.$font-size-18;
-$text-mobile-subtitle-size: opt.$font-size-15;

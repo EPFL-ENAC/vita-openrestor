@@ -12,7 +12,7 @@ export default defineConfig((ctx) => {
         // app boot file (/src/boot)
         // --> boot files are part of "main.js"
         // https://v2.quasar.dev/quasar-cli-vite/boot-files
-        boot: ['sentry', 'i18n'],
+        boot: ['sentry', 'i18n', 'theme'],
 
         // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
         css: ['theme.scss', 'app.scss'],
@@ -95,8 +95,9 @@ export default defineConfig((ctx) => {
         // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
         framework: {
             config: {
-                // The design is dark only for now; use 'auto' once a light theme exists (see src/css/theme.scss)
-                dark: true,
+                // Follows the system until the user picks a theme with the toggle in the top
+                // navigation (src/stores/theme.ts)
+                dark: 'auto',
             },
 
             // Icons drawn by Quasar components themselves, as SVG (no icon font)
@@ -111,7 +112,7 @@ export default defineConfig((ctx) => {
             // directives: [],
 
             // Quasar plugins
-            plugins: [],
+            plugins: ['Notify'],
         },
 
         // animations: 'all', // --- includes all animations

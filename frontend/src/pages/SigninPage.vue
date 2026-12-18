@@ -1,63 +1,78 @@
 <template>
-    <div class="signin-page row no-wrap items-center justify-center q-pa-lg">
-        <section class="signin-panel text-center">
-            <h1 class="signin-panel__title q-mt-none q-mb-sm">{{ t('auth.signinTitle') }}</h1>
-            <p class="text-muted q-mb-lg">{{ t('auth.signinSubtitle') }}</p>
-            <q-btn
-                color="primary"
-                :icon="matLogin"
-                :label="t('auth.signin')"
-                :loading="loading"
-                @click="signin"
+    <div class="signin-page row no-wrap items-stretch">
+        <pitch-panel class="gt-sm" />
+        <div class="col signin-page__form row items-center justify-center">
+            <signin-form
+                :mode="mode"
+                :busy="busy"
+                @update:mode="setMode"
+                @submit="signIn"
+                @forgot="notice.preview()"
             />
-        </section>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { useI18n } from 'vue-i18n';
-import { matLogin } from '@quasar/extras/material-icons';
+import PitchPanel from 'components/signin/PitchPanel.vue';
+import SigninForm, { type SigninMode } from 'components/signin/SigninForm.vue';
+import { useNotice } from 'src/composables/useNotice';
+import { AFTER_SIGNIN_ROUTE } from 'src/router';
 import { useAuthStore } from 'src/stores/auth';
 
 const route = useRoute();
 const router = useRouter();
-const { t } = useI18n();
-const authStore = useAuthStore();
-const loading = ref(false);
+const auth = useAuthStore();
+const notice = useNotice();
 
-async function signin() {
-    loading.value = true;
+const busy = ref(false);
+
+// The page opens on "Create account". The "Sign in" button of the top navigation adds
+// ?mode=signin.
+const mode = computed<SigninMode>(() => (route.query.mode === 'signin' ? 'signin' : 'create'));
+
+async function setMode(next: SigninMode) {
+    const query = { ...route.query };
+    delete query.mode;
+    if (next === 'signin') {
+        query.mode = 'signin';
+    }
+    await router.replace({ query });
+}
+
+// The page that the visitor asked for before the sign-in, when it is a path of this site.
+// Any other value is ignored, so a crafted link cannot send the visitor elsewhere.
+const requestedPath = computed(() => {
+    const redirect = Array.isArray(route.query.redirect)
+        ? route.query.redirect[0]
+        : route.query.redirect;
+    if (redirect?.startsWith('/') && !redirect.startsWith('//')) {
+        return redirect;
+    }
+    return null;
+});
+
+// Every button of the form opens the demo session. Nothing typed is sent.
+async function signIn() {
+    busy.value = true;
     try {
-        const requestedRoute = Array.isArray(route.query.redirect)
-            ? route.query.redirect[0]
-            : route.query.redirect;
-        const safeRequestedRoute =
-            requestedRoute?.startsWith('/') && !requestedRoute.startsWith('//')
-                ? requestedRoute
-                : '/';
-        const redirectPath = router.resolve(safeRequestedRoute).href;
-
-        await authStore.login(new URL(redirectPath, window.location.origin).href);
+        await auth.signIn();
+        await router.replace(requestedPath.value ?? { name: AFTER_SIGNIN_ROUTE });
     } finally {
-        loading.value = false;
+        busy.value = false;
     }
 }
 </script>
 
 <style scoped lang="scss">
-// Flex, spacing and colors come from the global classes in the template
 .signin-page {
-    min-height: 100vh;
-}
+    min-width: 0;
 
-.signin-panel {
-    max-width: 420px;
-
-    // 32px ($font-size-32) on every screen: no text class has this size on desktop
-    &__title {
-        font-size: 2rem;
+    &__form {
+        min-width: 0;
+        padding: var(--or-space-32) var(--or-page-padding-x);
     }
 }
 </style>

@@ -1,0 +1,138 @@
+{
+    "models": [
+        {
+            "id": "harmonia-v2.1",
+            "name": "Harmonia",
+            "version": "v2.1",
+            "trackId": "ssb",
+            "updatedAt": "today",
+            "visibility": "private",
+            "audioUploaded": true,
+            "metricsIn": true,
+            "shared": true,
+            "coverage": { "unit": "classes", "done": 19, "total": 19 },
+            "rating": null,
+            "publicVotes": 0,
+            "rank": null,
+            "studyVotes": 14,
+            "activeStudies": 1,
+            "preview": { "title": "Test clip 188f4c", "credit": "Free Music Archive • CC BY" }
+        },
+        {
+            "id": "harmonia-v2.0",
+            "name": "Harmonia",
+            "version": "v2.0",
+            "trackId": "ssb",
+            "updatedAt": "2026-12-08",
+            "visibility": "published",
+            "audioUploaded": true,
+            "metricsIn": true,
+            "shared": true,
+            "coverage": { "unit": "classes", "done": 19, "total": 19 },
+            "rating": 1058,
+            "publicVotes": 156,
+            "rank": { "position": 2, "view": "Synthetic Simple Blind, Noise" },
+            "studyVotes": 0,
+            "activeStudies": 0,
+            "preview": { "title": "Test clip 188f4c", "credit": "Free Music Archive • CC BY" }
+        },
+        {
+            "id": "wavecraft-v1.2",
+            "name": "WaveCraft",
+            "version": "v1.2",
+            "trackId": "smb",
+            "updatedAt": "2026-12-05",
+            "visibility": "private",
+            "audioUploaded": false,
+            "metricsIn": false,
+            "shared": false,
+            "coverage": { "unit": "outputs", "done": 0, "total": 100 },
+            "rating": null,
+            "publicVotes": 0,
+            "rank": null,
+            "studyVotes": 0,
+            "activeStudies": 0,
+            "preview": null
+        }
+    ],
+    "studies": [
+        {
+            "id": "7c41-e2",
+            "name": "Harmonia v2.1 listening study",
+            "status": "active",
+            "createdAt": "today",
+            "options": { "degradedInput": true, "allowTie": true, "shortListen": true },
+            "model": { "id": "harmonia-v2.1", "label": "Harmonia v2.1" },
+            "opponent": { "id": "sonicflow-v1.4", "label": "SonicFlow v1.4" },
+            "votes": 14,
+            "listeners": 5,
+            "score": 64,
+            "choices": { "done": 3, "needed": 3 }
+        },
+        {
+            "id": "5b9d-a7",
+            "name": "Reviewer round",
+            "status": "active",
+            "createdAt": "2026-12-09",
+            "options": { "degradedInput": false, "allowTie": false, "shortListen": true },
+            "model": { "id": "harmonia-v2.0", "label": "Harmonia v2.0" },
+            "opponent": { "id": "audiobloom-v1.0", "label": "AudioBloom v1.0" },
+            "votes": 2,
+            "listeners": 1,
+            "score": null,
+            "choices": { "done": 2, "needed": 3 }
+        },
+        {
+            "id": "2e60-f3",
+            "name": "Lab pilot",
+            "status": "closed",
+            "createdAt": "2026-12-02",
+            "options": { "degradedInput": true, "allowTie": true, "shortListen": true },
+            "model": { "id": "harmonia-v2.0", "label": "Harmonia v2.0" },
+            "opponent": { "id": "lp-4k-baseline", "label": "LP-4k baseline" },
+            "votes": 9,
+            "listeners": 3,
+            "score": 83,
+            "choices": { "done": 3, "needed": 3 }
+        }
+    ],
+    "apiKeys": [
+        { "id": "key-2", "name": "preview-key-2", "createdAt": "today", "lastUsedAt": null },
+        { "id": "key-1", "name": "preview-key-1", "createdAt": "2026-12-09", "lastUsedAt": "today" }
+    ],
+    "opponents": [
+        { "id": "sonicflow-v1.4", "label": "SonicFlow v1.4" },
+        { "id": "audiobloom-v1.0", "label": "AudioBloom v1.0" },
+        { "id": "sonicflow-v1.3", "label": "SonicFlow v1.3" },
+        { "id": "wavelet-baseline", "label": "Wavelet baseline" },
+        { "id": "lp-4k-baseline", "label": "LP-4k baseline" }
+    ],
+    "cardDraft": {
+        "name": "Harmonia",
+        "version": "v2.1",
+        "versions": ["v2.1", "v2.2", "v3.0"],
+        "trackId": "ssb",
+        "degradationClass": "Noise",
+        "files": [
+            {
+                "kind": "audio",
+                "name": "restored_test.zip",
+                "wavFiles": 100,
+                "degradationClass": "Noise"
+            },
+            {
+                "kind": "metrics",
+                "name": "evaluation_metrics.json",
+                "split": "Evaluation",
+                "runId": "7c21"
+            }
+        ],
+        "testOutputs": { "done": 100, "total": 100 },
+        "checks": [
+            { "id": "track", "state": "passed" },
+            { "id": "fingerprint", "state": "passed" },
+            { "id": "coverage", "state": "passed" },
+            { "id": "checksum", "state": "running" }
+        ]
+    }
+}

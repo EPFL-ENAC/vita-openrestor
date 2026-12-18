@@ -1,0 +1,150 @@
+{
+    "session": {
+        "profile": {
+            "level": "regular",
+            "points": 310,
+            "levelPoints": 250,
+            "nextLevel": "specialist",
+            "nextLevelPoints": 1000,
+            "ratingsToNextLevel": 69,
+            "levelProgress": 0.08,
+            "badges": [
+                { "tier": "bronze", "dataset": "Synthetic Simple", "earned": true },
+                { "tier": "bronze", "dataset": "Multiple Blind", "earned": false }
+            ]
+        },
+        "pointsPerRating": 10,
+        "completed": [
+            {
+                "number": 3,
+                "clipTitle": "Test clip 38e22d",
+                "choice": "b",
+                "listenerSplit": [41, 59]
+            },
+            {
+                "number": 2,
+                "clipTitle": "Test clip 2798ba",
+                "choice": "tie",
+                "listenerSplit": [50, 50]
+            },
+            {
+                "number": 1,
+                "clipTitle": "Test clip 188f4c",
+                "choice": "a",
+                "listenerSplit": [62, 38]
+            }
+        ]
+    },
+    "firstRoundNumber": 4,
+    "rounds": [
+        {
+            "id": "cantiga-99",
+            "clip": {
+                "title": "Cantiga 99 Poor Widow",
+                "artist": "CHASMA",
+                "licence": "CC BY 3.0",
+                "dataset": { "id": "synthetic-multiple-blind", "name": "Synthetic Multiple Blind" },
+                "durationSeconds": 30
+            },
+            "versions": {
+                "a": {
+                    "model": "SonicFlow",
+                    "version": "v1.4",
+                    "team": "Acoustic Lab",
+                    "siSdr": 17.42,
+                    "logMel": 2.31,
+                    "rating": 1096,
+                    "listenerShare": 62
+                },
+                "b": {
+                    "model": "AudioBloom",
+                    "version": "v1.0",
+                    "team": "Sound Research",
+                    "siSdr": 15.87,
+                    "logMel": 2.94,
+                    "rating": 1041,
+                    "listenerShare": 38
+                }
+            },
+            "ratingStep": 4.2
+        },
+        {
+            "id": "test-clip-4cf996",
+            "clip": {
+                "title": "Test clip 4cf996",
+                "artist": "Free Music Archive",
+                "licence": "CC BY",
+                "dataset": { "id": "synthetic-simple", "name": "Synthetic Simple" },
+                "durationSeconds": 30
+            },
+            "versions": {
+                "a": {
+                    "model": "Wavelet",
+                    "version": "baseline",
+                    "team": "OpenRestor baseline",
+                    "siSdr": 13.2,
+                    "logMel": 3.88,
+                    "rating": 1000,
+                    "listenerShare": 36
+                },
+                "b": {
+                    "model": "Harmonia",
+                    "version": "v2.0",
+                    "team": "Demo researcher",
+                    "siSdr": 16.1,
+                    "logMel": 2.58,
+                    "rating": 1058,
+                    "listenerShare": 64
+                }
+            },
+            "ratingStep": 3.6
+        },
+        {
+            "id": "test-clip-4fa2f7",
+            "clip": {
+                "title": "Test clip 4fa2f7",
+                "artist": "Free Music Archive",
+                "licence": "CC BY",
+                "dataset": { "id": "synthetic-simple", "name": "Synthetic Simple" },
+                "durationSeconds": 30
+            },
+            "versions": {
+                "a": {
+                    "model": "SonicFlow",
+                    "version": "v1.3",
+                    "team": "Acoustic Lab",
+                    "siSdr": 15.02,
+                    "logMel": 3.1,
+                    "rating": 1012,
+                    "listenerShare": 71
+                },
+                "b": {
+                    "model": "LP-4k",
+                    "version": "baseline",
+                    "team": "OpenRestor baseline",
+                    "siSdr": 9.86,
+                    "logMel": 5.92,
+                    "rating": 912,
+                    "listenerShare": 29
+                }
+            },
+            "ratingStep": 2.9
+        }
+    ],
+    "studies": [
+        {
+            "id": "7c41-e2",
+            "setup": { "playInput": true, "allowTie": true, "shortListen": true },
+            "total": 3,
+            "choices": [
+                {
+                    "number": 1,
+                    "clipTitle": "Test clip 188f4c",
+                    "choice": "a",
+                    "listenerSplit": null
+                }
+            ],
+            "rounds": ["cantiga-99", "test-clip-4cf996"]
+        }
+    ]
+}

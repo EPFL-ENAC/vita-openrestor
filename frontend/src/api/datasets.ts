@@ -1,30 +1,21 @@
-// Fake datasets endpoints backed by src/mocks/datasets.json.
-// Swapping them for real HTTP calls later only changes this file.
+// Fake datasets endpoint backed by src/mocks/datasets.json.
+// Swapping it for a real HTTP call later only changes this file.
 import mock from 'src/mocks/datasets.json';
 import audio from 'src/mocks/audio.json';
-import type { DatasetCatalog, DatasetSplit, SplitPart } from 'src/types/datasets';
+import type { DatasetCatalog } from 'src/types/datasets';
 import { respond } from './respond';
 
-// GET /datasets
-export function fetchCatalog(): Promise<DatasetCatalog> {
-    const catalog: DatasetCatalog = {
-        ...mock,
-        tracks: mock.tracks.map((track) => ({
-            ...track,
-            splits: track.splits.map((split) => ({
-                ...split,
-                id: split.id as DatasetSplit['id'],
-                parts: split.parts as SplitPart[],
-                // A clip without its own audio (not published yet) uses the mock audio
-                samples: split.samples.map((sample) => ({
-                    ...sample,
-                    audio:
-                        'audio' in sample
-                            ? sample.audio
-                            : { original: audio.original, degraded: audio.degraded },
-                })),
-            })),
+// GET /datasets: the three benchmark datasets with their splits and their sample clip
+export function fetchDatasetCatalog(): Promise<DatasetCatalog> {
+    const catalog = {
+        datasets: mock.datasets.map((dataset) => ({
+            ...dataset,
+            // Every sample uses the same mock audio until the API serves real clips
+            sample: dataset.sample && {
+                ...dataset.sample,
+                audio: { clean: audio.original, degraded: audio.degraded },
+            },
         })),
     };
-    return respond(catalog);
+    return respond(catalog as DatasetCatalog);
 }
