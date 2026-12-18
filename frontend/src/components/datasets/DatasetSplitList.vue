@@ -15,35 +15,22 @@
             <span class="col text-body-sm text-secondary">
                 {{ t(`datasets.split.${split.id}.use`) }}
             </span>
-            <button
-                type="button"
-                class="split-list__download plain-button text-secondary"
-                :aria-label="
-                    t('datasets.splits.download', { split: t(`datasets.split.${split.id}.name`) })
-                "
-                @click="notice.preview()"
-            >
-                <app-icon name="download" :size="16" />
-            </button>
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import AppIcon from 'components/AppIcon.vue';
-import { useNotice } from 'src/composables/useNotice';
 import type { DatasetSplit } from 'src/types/datasets';
 import { formatNumber } from 'src/utils/format';
 
-// The splits of one dataset: name, size and what each one is for.
-// The download icons have no file behind them in the design preview.
+// The splits of one dataset: name, size and what each one is for. A split has no download of
+// its own: the buttons of the dataset card download the dataset.
 defineProps<{
     splits: DatasetSplit[];
 }>();
 
 const { t, locale } = useI18n();
-const notice = useNotice();
 
 // "19,279 clips", or "separate" for a split whose size is not published
 function countOf(split: DatasetSplit): string {
@@ -67,11 +54,6 @@ function countOf(split: DatasetSplit): string {
 
     &__count {
         flex: 0 0 112px;
-    }
-
-    &__download {
-        flex-shrink: 0;
-        height: 16px;
     }
 }
 </style>
