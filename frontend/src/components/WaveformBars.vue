@@ -43,9 +43,9 @@ const props = withDefaults(
         // 0..1 share already played
         progress?: number;
         height?: number;
-        // Color of the played bars: accent red on the lane that plays, dark grey on the other
+        // Color of the played bars: accent red on the lane that plays, grey on the other
         // lanes, or the color of a dataset on the datasets page
-        played?: 'accent' | 'idle' | 'source-idle' | 'simple' | 'multiple' | 'live';
+        played?: 'accent' | 'source-idle' | 'simple' | 'multiple' | 'live';
         // Color of the bars not played yet: light grey, or dark when nothing dims them
         rest?: 'muted' | 'idle';
         // Given only where the waveform seeks: its accessible name, the position read out
@@ -131,12 +131,9 @@ function onKeydown(event: KeyboardEvent) {
     --wave-played: var(--or-wave-played);
     --wave-rest: var(--or-wave-muted);
 
-    &--played-idle {
-        --wave-played: var(--or-wave-idle);
-    }
-
+    // A grey between the bars still to play and black, so the lane that plays stands out
     &--played-source-idle {
-        --wave-played: var(--or-source-idle-default);
+        --wave-played: var(--or-text-tertiary);
     }
 
     @each $tone in ('simple', 'multiple', 'live') {

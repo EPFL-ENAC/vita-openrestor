@@ -104,6 +104,10 @@ export const homeMessages = {
         en: 'Open the Arena',
         fr: "Ouvrir l'Arena",
     },
+    'home.round.submitArena': {
+        en: 'Submit and continue to the Arena',
+        fr: "Envoyer et continuer vers l'Arena",
+    },
 
     'home.stats.datasets': {
         en: 'Datasets',

@@ -27,7 +27,6 @@
                 :key="lane.source"
                 :source="lane.source"
                 :label="t(lane.labelKey)"
-                :shortcut="lane.shortcut"
                 :selected="lane.source === selected"
                 :playing="playing"
                 :peaks="peaks"
@@ -70,14 +69,15 @@
                 :label="t(vote.labelKey)"
                 :shortcut="vote.shortcut"
                 :selected="pick === vote.choice"
-                @click="openArena"
+                @click="pick = vote.choice"
             />
             <app-button
                 class="try-round__arena"
                 variant="neutral"
                 icon="arrow-right"
-                :label="t('home.round.openArena')"
-                :to="{ name: 'arena' }"
+                :label="pick ? t('home.round.submitArena') : t('home.round.openArena')"
+                :shortcut="t('home.round.keyEnter')"
+                @click="openArena"
             />
         </div>
     </section>
@@ -93,13 +93,17 @@ import KbdKey from 'components/KbdKey.vue';
 import PlayButton from 'components/PlayButton.vue';
 import VoteButton from 'components/VoteButton.vue';
 import TryRoundLane from 'components/home/TryRoundLane.vue';
+import { useArenaStore } from 'src/stores/arena';
 import { usePlayerStore, type PlayerTrack } from 'src/stores/player';
 import { formatClock } from 'src/utils/time';
 import { peaksFor } from 'src/utils/waveform';
+import type { ArenaChoice } from 'src/types/arena';
 import type { TryRound } from 'src/types/home';
 
 // "Try one round": the same recording in three versions, played here on the page (not in the
-// player bar). The listener switches lanes with a click or the keys, and votes in the Arena.
+// player bar). The listener switches lanes with a click or the keys. A pick (a click or the
+// keys 1, 2 and 3) turns "Open the Arena" into "Submit and continue to the Arena". Enter or
+// that button then opens the Arena, which sends the pick as the first vote and reveals the pair.
 const props = defineProps<{
     round: TryRound;
 }>();
@@ -107,9 +111,9 @@ const props = defineProps<{
 type Lane = 'input' | 'a' | 'b';
 
 const LANES = [
-    { source: 'input', labelKey: 'home.round.input', shortcut: 'I' },
-    { source: 'a', labelKey: 'home.round.restorationA', shortcut: 'A' },
-    { source: 'b', labelKey: 'home.round.restorationB', shortcut: 'B' },
+    { source: 'input', labelKey: 'home.round.input' },
+    { source: 'a', labelKey: 'home.round.restorationA' },
+    { source: 'b', labelKey: 'home.round.restorationB' },
 ] as const;
 
 const VOTES = [
@@ -126,9 +130,10 @@ const BULLET = '\u00a0\u00a0•\u00a0\u00a0';
 const { t } = useI18n();
 const router = useRouter();
 const player = usePlayerStore();
+const arena = useArenaStore();
 
-// The listener's pick, set with the keys 1, 2 and 3. Enter takes it to the Arena.
-const pick = ref<'a' | 'b' | 'tie' | null>(null);
+// The listener's pick, set with a click or the keys 1, 2 and 3. Enter sends it.
+const pick = ref<ArenaChoice | null>(null);
 // The lane chosen before the first play
 const chosen = ref<Lane>('a');
 
@@ -188,7 +193,11 @@ async function select(lane: Lane) {
     }
 }
 
+// With a pick, the Arena opens on this round and sends the pick as its first vote
 async function openArena() {
+    if (pick.value) {
+        arena.queueVote(props.round.id, pick.value);
+    }
     await router.push({ name: 'arena' });
 }
 
@@ -205,13 +214,10 @@ function onKeydown(event: KeyboardEvent) {
         ArrowUp: () => select(ORDER[Math.max(0, index - 1)] ?? 'input'),
         ArrowDown: () => select(ORDER[Math.min(ORDER.length - 1, index + 1)] ?? 'b'),
         ' ': togglePlay,
-        i: () => select('input'),
-        a: () => select('a'),
-        b: () => select('b'),
         '1': () => void (pick.value = 'a'),
         '2': () => void (pick.value = 'b'),
         '3': () => void (pick.value = 'tie'),
-        Enter: () => (pick.value ? openArena() : undefined),
+        Enter: openArena,
     };
     const action = keys[event.key];
     if (!action) {
@@ -252,10 +258,10 @@ onBeforeUnmount(() => {
         gap: var(--or-space-4);
     }
 
-    // Starts under the waveforms: lane padding, tag, label, key and their gaps
+    // Starts under the waveforms: lane padding, tag, label and their gaps
     &__ruler {
-        max-width: calc(200px + 880px);
-        padding: var(--or-space-8) 0 0 200px;
+        max-width: calc(166px + 880px);
+        padding: var(--or-space-8) 0 0 166px;
     }
 
     &__keys {

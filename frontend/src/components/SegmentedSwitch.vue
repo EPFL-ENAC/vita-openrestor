@@ -26,7 +26,7 @@ import AppIcon from 'components/AppIcon.vue';
 import type { IconName } from 'src/constants/icons';
 
 // Two or three choices in one pill: Input / Restored, Clean / Degraded, Sign in / Create
-// account, Public / My workspace. The selected choice is the raised segment.
+// account. The selected choice is the raised segment.
 export interface SegmentOption<V extends string> {
     value: V;
     label: string;

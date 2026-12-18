@@ -15,14 +15,6 @@
                 <span v-if="version" class="text-mono-sm text-tertiary">{{ version }}</span>
             </span>
             <span class="arena-lane__meta arena-pre text-body-sm text-secondary">{{ meta }}</span>
-            <span v-if="keys.length > 0" class="arena-lane__keys row no-wrap items-center">
-                <kbd-key
-                    v-for="key in keys"
-                    :key="key"
-                    :label="key"
-                    :tone="selected ? 'accent' : 'default'"
-                />
-            </span>
         </button>
 
         <waveform-bars
@@ -71,7 +63,6 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppIcon from 'components/AppIcon.vue';
-import KbdKey from 'components/KbdKey.vue';
 import SourceTag from 'components/SourceTag.vue';
 import WaveformBars from 'components/WaveformBars.vue';
 import type { ArenaLane, RevealMetric, RevealVersion } from 'src/types/arena';
@@ -89,8 +80,6 @@ const props = withDefaults(
         version?: string | undefined;
         // Line under the title: listening time, or the team
         meta: string;
-        // Key caps under the meta line (none after the reveal)
-        keys?: string[];
         peaks: number[];
         progress: number;
         // Accessible name and position of the waveform when it seeks
@@ -102,7 +91,6 @@ const props = withDefaults(
     }>(),
     {
         version: undefined,
-        keys: () => [],
         seekLabel: undefined,
         valueText: undefined,
         showMetrics: false,
@@ -159,10 +147,6 @@ const deltaText = computed(() =>
 
     &__meta {
         width: 100%;
-    }
-
-    &__keys {
-        gap: var(--or-space-4);
     }
 
     &__metrics {

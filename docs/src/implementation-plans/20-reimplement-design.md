@@ -176,7 +176,11 @@ Each page group has its own folder in `components/` and its own files in `api/`,
 ## Deviations from the Figma frames
 
 - The two-segment switches of the sign-in page, the pair player and the dataset players are 32 px high. The shared switch has 28 and 36 px, so each page sets 32 px locally.
-- No vote is selected on the home page. The frame shows "A is better" selected, which would be a pick that the visitor did not make.
+- No vote is selected on the home page. The frame shows "A is better" selected, but the visitor did not make that pick.
+- The lanes of the home round and of the Arena have no key caps. The keys I, A and B do nothing there, and in the Arena the left and right arrows do not select A and B. The up and down arrows switch lanes.
+- On the lanes that do not play (home round, Arena, model pair player), the played bars are grey (`text-tertiary`, neutral 500), not near black.
+- The leaderboard page has a "My leaderboard" link button in place of the Public / My workspace switch, because the second choice opens another page (Studio · My leaderboard).
+- On the home page, the vote is the first Arena vote. After a pick, "Open the Arena" reads "Submit and continue to the Arena" and shows the Enter key cap. The Arena opens on the same clip, sends the vote and shows the reveal.
 - Players start at 0:00 with no played bars. The frames show a clip in the middle of playback.
 - The dark Arena reveal frame has a larger side panel than the light frame. Both themes use the content of the light frame.
 - The 19 class chips on the Datasets page wrap in 6, 6, 6, 1, because of the spacing that moved to the scale.

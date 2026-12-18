@@ -8,11 +8,12 @@
                 </p>
             </div>
             <q-space />
-            <segmented-switch
-                size="md"
-                model-value="public"
-                :options="scopeOptions"
-                @update:model-value="openScope"
+            <!-- A link to another page: quieter than the buttons of the table under it -->
+            <app-button
+                variant="ghost"
+                icon="arrow-right"
+                :label="t('leaderboard.openWorkspace')"
+                :to="{ name: 'studio-leaderboard' }"
             />
         </header>
 
@@ -21,31 +22,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import SegmentedSwitch, { type SegmentOption } from 'components/SegmentedSwitch.vue';
+import AppButton from 'components/AppButton.vue';
 import LeaderboardView from 'components/leaderboard/LeaderboardView.vue';
 import { useLeaderboardStore } from 'src/stores/leaderboard';
-import type { LeaderboardScope } from 'src/types/leaderboard';
 
-// The public leaderboard. "My workspace" opens the workspace board, Studio · My leaderboard
-// (after a sign-in, for a visitor who is signed out).
+// The public leaderboard. "My leaderboard" is a link to Studio · My leaderboard, another
+// page (after a sign-in, for a visitor who is signed out).
 const { t } = useI18n();
 const route = useRoute();
-const router = useRouter();
 const board = useLeaderboardStore();
-
-const scopeOptions = computed<SegmentOption<LeaderboardScope>[]>(() => [
-    { value: 'public', label: t('leaderboard.scope.public'), icon: 'globe' },
-    { value: 'workspace', label: t('leaderboard.scope.workspace'), icon: 'lock' },
-]);
-
-async function openScope(scope: LeaderboardScope) {
-    if (scope === 'workspace') {
-        await router.push({ name: 'studio-leaderboard' });
-    }
-}
 
 // The search of the top navigation arrives as /leaderboard?find=<text>
 watch(
