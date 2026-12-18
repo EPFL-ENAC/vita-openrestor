@@ -1,38 +1,80 @@
 // Option tokens: every raw value the design can use, and nothing else.
 // Names describe the value, never where it is used. Only _decisions.scss reads this file.
-// Values come from the Figma "Mockup" page (file 0199_OpenRestor).
+// Values come from the Figma "Design System" page (file 0199_OpenRestor-V2): the Primitives
+// color ramps, and the space, radius, elevation and type scales.
 
-// Neutral colors. The number is the lightness in percent (grey-0 is black, grey-100 is white).
-$grey-0: #000000;
-$grey-4: #0b0b0b;
-$grey-6: #0f0f0f;
-$grey-7: #111111;
-$grey-11: #1b1b1b;
-$grey-13: #202020;
-$grey-15: #272727;
-$grey-16: #292929;
-$grey-19: #303030;
-$grey-31: #505050;
-$grey-33: #555555;
-$grey-45: #727272;
-$grey-47: #777777;
-$grey-53: #888888;
-$grey-55: #8c8c8c;
-$grey-67: #aaaaaa;
-$grey-87: #dddddd;
-$grey-100: #ffffff;
-$white-8: rgba(255, 255, 255, 0.08);
+// Neutral ramp. The number is the step of the ramp (0 is white, 950 is near black).
+$neutral-0: #ffffff;
+$neutral-50: #f7f7f8;
+$neutral-100: #efeff1;
+$neutral-200: #e2e2e6;
+$neutral-300: #cacad1;
+$neutral-400: #a0a0ab;
+$neutral-500: #75757f;
+$neutral-600: #55555e;
+$neutral-700: #3a3a42;
+$neutral-800: #26262c;
+$neutral-850: #1c1c21;
+$neutral-900: #141417;
+$neutral-950: #0c0c0e;
 
-// Brand and status colors
-$red: #ff0000;
-$red-darkest: #211515;
-$green: #42c78a;
-$green-light: #a8d9c0;
-$green-dark: #1f5c3f;
-$green-darkest: #0e1f17;
-$yellow: #f6cb55;
+// Brand red
+$brand-100: #ffe5e5;
+$brand-200: #ffc2c2;
+$brand-300: #ff8a8a;
+$brand-400: #ff4d4d;
+$brand-500: #ff0000;
+$brand-600: #d90000;
+$brand-700: #b00000;
+$brand-900: #420000;
 
-// Spacing scale
+// Violet and rose (dataset identity)
+$violet-100: #ebe8ff;
+$violet-300: #b3a8ff;
+$violet-400: #8f7fff;
+$violet-500: #6d5bf0;
+$violet-600: #5846d6;
+$violet-900: #1e1a45;
+
+$rose-100: #ffe4ee;
+$rose-300: #ff9dbe;
+$rose-400: #f7659a;
+$rose-500: #e63e7b;
+$rose-600: #c92c65;
+$rose-900: #45152a;
+
+// Status ramps
+$green-100: #ddf7e8;
+$green-400: #3dcb85;
+$green-500: #1fa968;
+$green-600: #14854f;
+$green-900: #0f3323;
+
+$amber-100: #fff1cc;
+$amber-400: #f5b83d;
+$amber-500: #db9a0b;
+$amber-600: #946400;
+$amber-900: #3d2c05;
+
+$red-100: #ffe3e0;
+$red-400: #ff6b5e;
+$red-500: #e5412f;
+$red-600: #c22d1d;
+$red-900: #451510;
+
+$blue-100: #deebff;
+$blue-400: #5c9dff;
+$blue-500: #2f7bf5;
+$blue-600: #1f5fd1;
+$blue-900: #10254d;
+
+// Shadow colors (black at 6, 8, 12 and 24 percent)
+$black-6: rgba(0, 0, 0, 0.06);
+$black-8: rgba(0, 0, 0, 0.08);
+$black-12: rgba(0, 0, 0, 0.12);
+$black-24: rgba(0, 0, 0, 0.24);
+
+// Spacing scale (4 px base)
 $space-2: 2px;
 $space-4: 4px;
 $space-8: 8px;
@@ -41,46 +83,60 @@ $space-16: 16px;
 $space-20: 20px;
 $space-24: 24px;
 $space-32: 32px;
+$space-40: 40px;
+$space-48: 48px;
+$space-64: 64px;
+$space-80: 80px;
+$space-96: 96px;
 
 // Corner radius scale
-$radius-2: 2px;
 $radius-4: 4px;
-$radius-6: 6px;
 $radius-8: 8px;
-$radius-10: 10px;
-$radius-full: 100px;
+$radius-12: 12px;
+$radius-16: 16px;
+$radius-999: 999px;
 
-// Font family. index.html loads it from Google Fonts.
-$font-inter: 'Inter', sans-serif;
+// Font families. index.html loads them from Google Fonts.
+$font-overpass: 'Overpass', sans-serif;
+$font-overpass-mono: 'Overpass Mono', monospace;
 
 // Font sizes
 $font-size-11: 0.6875rem;
 $font-size-12: 0.75rem;
 $font-size-13: 0.8125rem;
-$font-size-14: 0.875rem;
 $font-size-15: 0.9375rem;
 $font-size-16: 1rem;
 $font-size-18: 1.125rem;
-$font-size-19: 1.1875rem;
 $font-size-20: 1.25rem;
-$font-size-22: 1.375rem;
-$font-size-24: 1.5rem;
+$font-size-28: 1.75rem;
 $font-size-32: 2rem;
-$font-size-48: 3rem;
+$font-size-40: 2.5rem;
+$font-size-56: 3.5rem;
+$font-size-72: 4.5rem;
 
-// Font weights. index.html loads only these three.
+// Font weights. index.html loads only these three for Overpass, and 400 for Overpass Mono.
 $font-weight-400: 400;
+$font-weight-600: 600;
 $font-weight-700: 700;
-$font-weight-800: 800;
 
 // Line heights
-$line-height-125: 1.25;
-$line-height-140: 1.4;
+$line-height-16: 1rem;
+$line-height-18: 1.125rem;
+$line-height-20: 1.25rem;
+$line-height-22: 1.375rem;
+$line-height-24: 1.5rem;
+$line-height-26: 1.625rem;
+$line-height-28: 1.75rem;
+$line-height-34: 2.125rem;
+$line-height-36: 2.25rem;
+$line-height-46: 2.875rem;
+$line-height-60: 3.75rem;
+$line-height-76: 4.75rem;
 
-// Letter spacing
-$letter-spacing-tightest: -0.013em;
-$letter-spacing-tighter: -0.011em;
-$letter-spacing-tight: -0.009em;
-$letter-spacing-snug: -0.007em;
-$letter-spacing-default: -0.003em;
-$letter-spacing-wide: 0.06em;
+// Letter spacing, as a share of the font size (Figma gives it in percent)
+$letter-spacing-tight-2: -0.02em;
+$letter-spacing-tight-15: -0.015em;
+$letter-spacing-tight-1: -0.01em;
+$letter-spacing-tight-05: -0.005em;
+$letter-spacing-0: 0;
+$letter-spacing-wide-8: 0.08em;

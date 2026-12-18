@@ -3,105 +3,96 @@
 @use 'sass:map';
 @use 'tokens/decisions' as dec;
 
-// Brand colors. Quasar also exposes them at runtime as --q-<name>, so a theme can override them.
-$primary: dec.$color-primary;
-$secondary: map.get(dec.$theme-dark, 'bg-control'); // chips, secondary buttons, inputs
-$accent: map.get(dec.$theme-dark, 'text'); // selected segment of a segmented control
-$positive: dec.$color-positive;
-$negative: dec.$color-primary;
-$warning: dec.$color-warning;
-$info: map.get(dec.$theme-dark, 'text-muted');
+// Brand colors, light theme. Quasar also exposes them at runtime as --q-<name>, and theme.scss
+// sets the dark values there. Each one is a design token, so Quasar's own text-<name> and
+// bg-<name> classes stay inside the design:
+//   primary = accent/default, secondary = text/secondary, accent = accent/text,
+//   positive, negative, warning, info = the four status colors.
+$primary: map.get(dec.$theme-light, 'accent-default');
+$secondary: map.get(dec.$theme-light, 'text-secondary');
+$accent: map.get(dec.$theme-light, 'accent-text');
+$positive: map.get(dec.$theme-light, 'status-success-default');
+$negative: map.get(dec.$theme-light, 'status-danger-default');
+$warning: map.get(dec.$theme-light, 'status-warning-default');
+$info: map.get(dec.$theme-light, 'status-info-default');
 
-// Dark mode base colors used by Quasar components
-$dark-page: map.get(dec.$theme-dark, 'bg-page');
-$dark: map.get(dec.$theme-dark, 'bg-surface');
-$separator-dark-color: map.get(dec.$theme-dark, 'border');
+// Base colors used by Quasar components in dark mode
+$dark-page: map.get(dec.$theme-dark, 'bg-canvas');
+$dark: map.get(dec.$theme-dark, 'bg-raised');
+$separator-color: map.get(dec.$theme-light, 'border-default');
+$separator-dark-color: map.get(dec.$theme-dark, 'border-default');
 
-// Typography. Mobile sizes are set in app.scss.
+// Typography. Quasar builds one text-<name> class for each key of $headings, so the design's
+// text styles become text-display-xl, text-h1, text-body-md, text-label-md, text-numeric-md, ...
+// Quasar's own names stay for its components and point to the closest design style.
 $typography-font-family: dec.$font-body;
-$body-font-size: dec.$text-size-base;
-$body-line-height: dec.$text-line-height-base;
-$h1: dec.$text-page-title;
-$h2: dec.$text-display-lg;
-$h3: dec.$text-display-md;
-$h4: dec.$text-section-title;
-$h5: dec.$text-card-title;
-$h6: dec.$text-title-sm;
-$subtitle1: dec.$text-subtitle;
-$subtitle2: dec.$text-label;
-$body1: dec.$text-body;
-$body2: dec.$text-paragraph;
-$caption: dec.$text-caption;
-$overline: dec.$text-overline;
+$body-font-size: map.get(map.get(dec.$text-styles, 'body-md'), 'size');
+$body-line-height: map.get(map.get(dec.$text-styles, 'body-md'), 'line-height');
+$headings: map.merge(
+    dec.$text-styles,
+    (
+        // The design has four heading levels: h5 and h6 reuse h4
+        'h5': map.get(dec.$text-styles, 'h4'),
+        'h6': map.get(dec.$text-styles, 'h4'),
+        'subtitle1': map.get(dec.$text-styles, 'body-lg'),
+        'subtitle2': map.get(dec.$text-styles, 'label-md'),
+        'body1': map.get(dec.$text-styles, 'body-md'),
+        'body2': map.get(dec.$text-styles, 'body-sm'),
+        'caption': map.get(dec.$text-styles, 'label-sm')
+    )
+);
 $text-weights: dec.$text-weights;
 
 // Spacing: q-pa-*, q-ma-*, q-gutter-*. Quasar's xs/sm/md/lg names keep their usual values.
-// sm-md (12px) and md-lg (20px) are added because the design uses them often.
-$space-base: dec.$spacing-md;
-$space-none: (
-    x: 0,
-    y: 0,
-);
-$space-xxs: (
-    x: dec.$spacing-xxs,
-    y: dec.$spacing-xxs,
-);
-$space-xs: (
-    x: dec.$spacing-xs,
-    y: dec.$spacing-xs,
-);
-$space-sm: (
-    x: dec.$spacing-sm,
-    y: dec.$spacing-sm,
-);
-$space-sm-md: (
-    x: dec.$spacing-sm-md,
-    y: dec.$spacing-sm-md,
-);
-$space-md: (
-    x: dec.$spacing-md,
-    y: dec.$spacing-md,
-);
-$space-md-lg: (
-    x: dec.$spacing-md-lg,
-    y: dec.$spacing-md-lg,
-);
-$space-lg: (
-    x: dec.$spacing-lg,
-    y: dec.$spacing-lg,
-);
-$space-xl: (
-    x: dec.$spacing-xl,
-    y: dec.$spacing-xl,
+// The other steps of the design scale are added around them.
+$space-base: map.get(dec.$spacing, '16');
+$space-names: (
+    'xxs': '2',
+    'xs': '4',
+    'sm': '8',
+    'sm-md': '12',
+    'md': '16',
+    'md-lg': '20',
+    'lg': '24',
+    'xl': '32',
+    '2xl': '40',
+    '3xl': '48',
+    '4xl': '64',
+    '5xl': '80',
+    '6xl': '96',
 );
 $spaces: (
-    'none': $space-none,
-    'xxs': $space-xxs,
-    'xs': $space-xs,
-    'sm': $space-sm,
-    'sm-md': $space-sm-md,
-    'md': $space-md,
-    'md-lg': $space-md-lg,
-    'lg': $space-lg,
-    'xl': $space-xl,
+    'none': (
+        x: 0,
+        y: 0,
+    ),
 );
-
-// Gutters (q-gutter-*, q-col-gutter-*) use the same sizes as spacing
 $flex-gutter: (
     'none': 0,
-    'xxs': dec.$spacing-xxs,
-    'xs': dec.$spacing-xs,
-    'sm': dec.$spacing-sm,
-    'sm-md': dec.$spacing-sm-md,
-    'md': dec.$spacing-md,
-    'md-lg': dec.$spacing-md-lg,
-    'lg': dec.$spacing-lg,
-    'xl': dec.$spacing-xl,
 );
+@each $name, $step in $space-names {
+    $value: map.get(dec.$spacing, $step);
+    $spaces: map.merge(
+        $spaces,
+        (
+            $name: (
+                    x: $value,
+                    y: $value,
+                ),
+        )
+    );
+    // Gutters (q-gutter-*, q-col-gutter-*) use the same sizes as spacing
+    $flex-gutter: map.merge(
+        $flex-gutter,
+        (
+            $name: $value,
+        )
+    );
+}
 
 // Corner radius
-$generic-border-radius: dec.$radius-sm;
-$button-border-radius: dec.$radius-pill;
-$button-rounded-border-radius: dec.$radius-pill;
-$button-padding: dec.$button-padding-y dec.$button-padding-x;
+$generic-border-radius: map.get(dec.$radius, 'md');
+$button-border-radius: map.get(dec.$radius, 'full');
+$button-rounded-border-radius: map.get(dec.$radius, 'full');
+$button-padding: 0 dec.$button-padding-x;
 $button-font-weight: dec.$button-font-weight;

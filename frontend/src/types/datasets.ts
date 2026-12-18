@@ -1,72 +1,76 @@
-// A track is one benchmark dataset (SyntheticSimple, synthetic_blind, real_blind).
-// Every model is scored on every ranked track, so the same ids drive the datasets page
-// and the leaderboard tabs. A track that is not ranked (the smoke test data) is on the
-// datasets page only.
-export interface DatasetTrack {
-    id: string;
-    name: string;
-    ranked: boolean;
-    description: string;
-    // How degraded versions relate to an original clip, e.g. "21, ordered" or "1, random"
-    versionsPerClip: string;
-    degradations: string[];
-    // Bucket prefix of every file of the track (all splits, original and degraded).
-    // null until the track is published.
-    downloadPrefix: string | null;
-    splits: DatasetSplit[];
-}
+import type { DatasetId, TrackId } from 'src/constants/datasets';
 
-// Both splits are public. Submitted models run on the test split, which gives the scores.
-export type SplitId = 'train' | 'test';
+// The four parts of a dataset. Train and Validation are for building a model. Test is the
+// set that a submission restores for listening. Evaluation is a separate set for local metrics.
+export const SPLIT_IDS = ['train', 'validation', 'test', 'evaluation'] as const;
+export type SplitId = (typeof SPLIT_IDS)[number];
 
-// What a download button fetches: the original or the degraded half of a split
-export type SplitPart = 'original' | 'degraded';
+// Where the audio of a dataset comes from
+export type AudioSourceId = 'fma' | 'internet-archive';
+
+// What the hours of a dataset count: clean music excerpts, or real live recordings
+export type RecordingKind = 'clean-music' | 'real-recordings';
+
+// Whether each degraded clip has its clean version (needed for metrics)
+export type ReferenceKind = 'paired' | 'listening-only';
+
+// The kinds of audio a dataset holds
+export type ContentId = 'clean' | 'degraded' | 'natural';
 
 export interface DatasetSplit {
     id: SplitId;
-    clipCount: number;
-    // null when the split cannot be downloaded
-    sizeBytes: number | null;
-    // A hidden split is listed but cannot be downloaded
-    hidden: boolean;
-    parts: SplitPart[];
-    // Bucket prefixes of the split and of each part. null until the split is published.
-    download: SplitDownloadPrefixes | null;
-    // A few clips anyone can play on the page
-    samples: DatasetSample[];
+    // null when the size of the split is not published
+    clipCount: number | null;
 }
 
-export interface SplitDownloadPrefixes {
-    prefix: string;
-    parts: Record<SplitPart, string>;
-}
-
+// One clip that anyone can play on the page, in its clean and its degraded version
 export interface DatasetSample {
     id: string;
-    degradation: string;
-    severity: string;
-    durationSeconds: number;
-    audio: { original: string; degraded: string };
-}
-
-export interface DatasetInfo {
-    version: string;
-    clipSeconds: number;
-    audioFormat: string;
-    metadataStandards: string[];
-    // Not chosen yet (Creative Commons or MIT)
+    title: string;
+    artist: string;
     licence: string;
-    storage: DatasetStorage;
+    sourceUrl: string;
+    licenceUrl: string;
+    split: SplitId;
+    // Degradation class of the degraded version. null when it combines several.
+    degradation: string | null;
+    durationSeconds: number;
+    audio: { clean: string; degraded: string };
 }
 
-// Public S3 bucket that holds the dataset files. Users download them with a sync command,
-// which resumes after a dropped connection and so holds up for terabyte splits.
-export interface DatasetStorage {
-    endpoint: string;
-    bucket: string;
+// A recording to hear on the site of its archive
+export interface ExternalRecording {
+    artist: string;
+    title: string;
+    url: string;
+}
+
+export interface Dataset {
+    id: DatasetId;
+    // Position in the benchmark, shown as "Dataset 01"
+    number: number;
+    version: string;
+    tracks: TrackId[];
+    source: AudioSourceId;
+    recordings: RecordingKind;
+    hours: number;
+    clipSeconds: number;
+    // Size of the full download. null when the clips are rebuilt on the user's machine.
+    downloadBytes: number | null;
+    // Audio format, given when the dataset has no download size
+    format: string | null;
+    references: ReferenceKind;
+    contents: ContentId[];
+    // Ids of the degradation classes, in order. Empty when the dataset has no classes.
+    degradationClasses: string[];
+    splits: DatasetSplit[];
+    // null when the dataset has no clip to play on the page
+    sample: DatasetSample | null;
+    // Size of the sample archive. null when the dataset has none.
+    sampleZipBytes: number | null;
+    externalRecordings: ExternalRecording[];
 }
 
 export interface DatasetCatalog {
-    dataset: DatasetInfo;
-    tracks: DatasetTrack[];
+    datasets: Dataset[];
 }

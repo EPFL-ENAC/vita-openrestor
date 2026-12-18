@@ -1,0 +1,913 @@
+{
+    "metricGroups": [
+        {
+            "id": "audio_similarity",
+            "metrics": [
+                {
+                    "id": "zimtohrli",
+                    "name": "Zimtohrli",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "rmmsnr_db",
+                    "name": "RMMSNR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "si_sdr_db",
+                    "name": "SI-SDR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "log_mel",
+                    "name": "Log-mel distance",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "clap_cosine",
+                    "name": "CLAP cosine similarity",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "log_mel_ssim",
+                    "name": "Log-mel SSIM",
+                    "direction": "higher",
+                    "decimals": 2
+                }
+            ]
+        },
+        {
+            "id": "perceptual_quality",
+            "metrics": [
+                {
+                    "id": "mad",
+                    "name": "MAD",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "kad",
+                    "name": "KAD",
+                    "direction": "lower",
+                    "decimals": 3
+                },
+                {
+                    "id": "visqol",
+                    "name": "ViSQOL",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "audiobox_ce",
+                    "name": "Audiobox CE",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "audiobox_cu",
+                    "name": "Audiobox CU",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "audiobox_pc",
+                    "name": "Audiobox PC",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "audiobox_pq",
+                    "name": "Audiobox PQ",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "fadtk_clean",
+                    "name": "FADTK vs. clean",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "fadtk_fma_pop",
+                    "name": "FADTK vs. FMA-Pop",
+                    "direction": "lower",
+                    "decimals": 2
+                }
+            ]
+        },
+        {
+            "id": "signal_diagnostics",
+            "metrics": [
+                {
+                    "id": "mmsnr_db",
+                    "name": "MMSNR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "l1",
+                    "name": "L1",
+                    "direction": "lower",
+                    "decimals": 4
+                },
+                {
+                    "id": "rmse",
+                    "name": "RMSE",
+                    "direction": "lower",
+                    "decimals": 4
+                },
+                {
+                    "id": "snr_db",
+                    "name": "SNR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "si_snr_db",
+                    "name": "SI-SNR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "lsd_db",
+                    "name": "LSD dB",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "mrstft",
+                    "name": "MR-STFT",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "ltas",
+                    "name": "LTAS",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "spectral_kl",
+                    "name": "Spectral KL",
+                    "direction": "lower",
+                    "decimals": 2
+                },
+                {
+                    "id": "rt60_s",
+                    "name": "RT60 s",
+                    "direction": "lower",
+                    "decimals": 3
+                },
+                {
+                    "id": "drr_db",
+                    "name": "DRR dB",
+                    "direction": "higher",
+                    "decimals": 2
+                },
+                {
+                    "id": "late_tail_db",
+                    "name": "Late tail dB",
+                    "direction": "lower",
+                    "decimals": 2
+                }
+            ]
+        }
+    ],
+    "keyMetrics": [
+        {
+            "id": "preference",
+            "name": "Preference",
+            "unit": null,
+            "decimals": 0
+        },
+        {
+            "id": "si_sdr_db",
+            "name": "SI-SDR",
+            "unit": "dB",
+            "decimals": 2
+        },
+        {
+            "id": "log_mel",
+            "name": "Log-mel distance",
+            "unit": null,
+            "decimals": 2
+        },
+        {
+            "id": "zimtohrli",
+            "name": "Zimtohrli",
+            "unit": null,
+            "decimals": 2
+        },
+        {
+            "id": "visqol",
+            "name": "ViSQOL",
+            "unit": null,
+            "decimals": 2
+        },
+        {
+            "id": "audiobox_pq",
+            "name": "Audiobox PQ",
+            "unit": null,
+            "decimals": 2
+        }
+    ],
+    "scopes": [
+        {
+            "id": "noise",
+            "name": "Noise"
+        },
+        {
+            "id": "hum",
+            "name": "Hum"
+        },
+        {
+            "id": "low_pass",
+            "name": "Low-pass"
+        },
+        {
+            "id": "high_pass",
+            "name": "High-pass"
+        },
+        {
+            "id": "codec",
+            "name": "Codec"
+        },
+        {
+            "id": "clicks_crackle",
+            "name": "Clicks / crackle"
+        },
+        {
+            "id": "compression",
+            "name": "Compression"
+        },
+        {
+            "id": "spectral_eq",
+            "name": "Spectral EQ"
+        },
+        {
+            "id": "smartphone_capture",
+            "name": "Smartphone capture"
+        },
+        {
+            "id": "saturation_overdrive",
+            "name": "Saturation / overdrive"
+        },
+        {
+            "id": "small_room_reverb",
+            "name": "Small-room reverb"
+        },
+        {
+            "id": "large_room_reverb",
+            "name": "Large-room reverb"
+        },
+        {
+            "id": "mixed_reverb",
+            "name": "Mixed reverb"
+        },
+        {
+            "id": "real_reverb",
+            "name": "Real reverb"
+        },
+        {
+            "id": "distant_microphone",
+            "name": "Distant microphone"
+        },
+        {
+            "id": "dropouts_glitches",
+            "name": "Dropouts / glitches"
+        },
+        {
+            "id": "stereo_collapse",
+            "name": "Stereo collapse"
+        },
+        {
+            "id": "channel_damage",
+            "name": "Channel damage"
+        },
+        {
+            "id": "pitch_speed_instability",
+            "name": "Pitch / speed instability"
+        }
+    ],
+    "clips": [
+        {
+            "id": "188f4c",
+            "title": "Test clip 188f4c",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "2798ba",
+            "title": "Test clip 2798ba",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "38e22d",
+            "title": "Test clip 38e22d",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "4cf996",
+            "title": "Test clip 4cf996",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "4fa2f7",
+            "title": "Test clip 4fa2f7",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "5b5aaa",
+            "title": "Test clip 5b5aaa",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "6c1d9e",
+            "title": "Test clip 6c1d9e",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "7a50b3",
+            "title": "Test clip 7a50b3",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "8e2f61",
+            "title": "Test clip 8e2f61",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        },
+        {
+            "id": "9d47c0",
+            "title": "Test clip 9d47c0",
+            "source": "Free Music Archive",
+            "licence": "CC BY",
+            "sourceUrl": "https://freemusicarchive.org/",
+            "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "durationSeconds": 30
+        }
+    ],
+    "versions": [
+        {
+            "id": "sonicflow-v1.4",
+            "model": "SonicFlow",
+            "version": "v1.4",
+            "team": "Acoustic Lab",
+            "ownerEmail": null,
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-12-10T12:00:00Z",
+            "links": {
+                "code": "https://example.org/sonicflow/code",
+                "weights": "https://example.org/sonicflow/weights",
+                "paper": "https://example.org/sonicflow/paper"
+            },
+            "preference": 1096,
+            "votes": 412,
+            "demoAudio": "FFmpeg spectral denoiser stand-in",
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.21,
+                "rmmsnr_db": 18.9,
+                "si_sdr_db": 17.42,
+                "log_mel": 2.31,
+                "clap_cosine": 0.92,
+                "log_mel_ssim": 0.9,
+                "mad": 0.19,
+                "kad": 0.021,
+                "visqol": 4.52,
+                "audiobox_ce": 7.57,
+                "audiobox_cu": 7.93,
+                "audiobox_pc": 7.37,
+                "audiobox_pq": 8.1,
+                "fadtk_clean": 1.02,
+                "fadtk_fma_pop": 1.85,
+                "mmsnr_db": 18.22,
+                "l1": 0.0162,
+                "rmse": 0.0276,
+                "snr_db": 17.48,
+                "si_snr_db": 17.07,
+                "lsd_db": 1.55,
+                "mrstft": 0.36,
+                "ltas": 0.82,
+                "spectral_kl": 0.06,
+                "rt60_s": 0.188,
+                "drr_db": 13.43,
+                "late_tail_db": -32.48
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 1,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 1,
+                "si_sdr_db": 1,
+                "log_mel": 1,
+                "zimtohrli": 1,
+                "visqol": 2,
+                "audiobox_pq": 2
+            }
+        },
+        {
+            "id": "harmonia-v2.0",
+            "model": "Harmonia",
+            "version": "v2.0",
+            "team": "Demo researcher, Preview",
+            "ownerEmail": "demo@example.org",
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-12-08T12:00:00Z",
+            "links": {
+                "code": "https://example.org/harmonia/code",
+                "weights": "https://example.org/harmonia/weights",
+                "paper": "https://example.org/harmonia/paper"
+            },
+            "preference": 1058,
+            "votes": 156,
+            "demoAudio": "FFmpeg wavelet denoiser stand-in",
+            "listeningStudies": {
+                "active": 1,
+                "votes": 14
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.26,
+                "rmmsnr_db": 17.8,
+                "si_sdr_db": 16.1,
+                "log_mel": 2.58,
+                "clap_cosine": 0.91,
+                "log_mel_ssim": 0.88,
+                "mad": 0.24,
+                "kad": 0.034,
+                "visqol": 4.31,
+                "audiobox_ce": 7.1,
+                "audiobox_cu": 7.44,
+                "audiobox_pc": 6.92,
+                "audiobox_pq": 7.72,
+                "fadtk_clean": 1.35,
+                "fadtk_fma_pop": 2.08,
+                "mmsnr_db": 17.1,
+                "l1": 0.0182,
+                "rmse": 0.0311,
+                "snr_db": 16.4,
+                "si_snr_db": 16.02,
+                "lsd_db": 1.74,
+                "mrstft": 0.41,
+                "ltas": 0.92,
+                "spectral_kl": 0.07,
+                "rt60_s": 0.212,
+                "drr_db": 12.6,
+                "late_tail_db": -31.2
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 2,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 2,
+                "si_sdr_db": 2,
+                "log_mel": 2,
+                "zimtohrli": 3,
+                "visqol": 3,
+                "audiobox_pq": 3
+            }
+        },
+        {
+            "id": "audiobloom-v1.0",
+            "model": "AudioBloom",
+            "version": "v1.0",
+            "team": "Sound Research",
+            "ownerEmail": null,
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-11-28T12:00:00Z",
+            "links": {
+                "code": "https://example.org/audiobloom/code",
+                "weights": "https://example.org/audiobloom/weights",
+                "paper": "https://example.org/audiobloom/paper"
+            },
+            "preference": 1041,
+            "votes": 388,
+            "demoAudio": "FFmpeg FFT denoiser stand-in",
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.24,
+                "rmmsnr_db": 17.1,
+                "si_sdr_db": 15.87,
+                "log_mel": 2.94,
+                "clap_cosine": 0.91,
+                "log_mel_ssim": 0.88,
+                "mad": 0.17,
+                "kad": 0.029,
+                "visqol": 4.58,
+                "audiobox_ce": 7.02,
+                "audiobox_cu": 7.35,
+                "audiobox_pc": 6.84,
+                "audiobox_pq": 8.22,
+                "fadtk_clean": 1.18,
+                "fadtk_fma_pop": 2.13,
+                "mmsnr_db": 16.9,
+                "l1": 0.0186,
+                "rmse": 0.0318,
+                "snr_db": 16.21,
+                "si_snr_db": 15.84,
+                "lsd_db": 1.78,
+                "mrstft": 0.42,
+                "ltas": 0.94,
+                "spectral_kl": 0.07,
+                "rt60_s": 0.217,
+                "drr_db": 12.46,
+                "late_tail_db": -30.98
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 3,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 3,
+                "si_sdr_db": 3,
+                "log_mel": 3,
+                "zimtohrli": 2,
+                "visqol": 1,
+                "audiobox_pq": 1
+            }
+        },
+        {
+            "id": "sonicflow-v1.3",
+            "model": "SonicFlow",
+            "version": "v1.3",
+            "team": "Acoustic Lab",
+            "ownerEmail": null,
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-11-20T12:00:00Z",
+            "links": {
+                "code": "https://example.org/sonicflow/code",
+                "weights": "https://example.org/sonicflow/weights",
+                "paper": "https://example.org/sonicflow/paper"
+            },
+            "preference": 1012,
+            "votes": 301,
+            "demoAudio": "FFmpeg spectral denoiser stand-in",
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.29,
+                "rmmsnr_db": 16.4,
+                "si_sdr_db": 15.02,
+                "log_mel": 3.1,
+                "clap_cosine": 0.9,
+                "log_mel_ssim": 0.86,
+                "mad": 0.31,
+                "kad": 0.041,
+                "visqol": 4.12,
+                "audiobox_ce": 6.72,
+                "audiobox_cu": 7.04,
+                "audiobox_pc": 6.55,
+                "audiobox_pq": 7.4,
+                "fadtk_clean": 1.62,
+                "fadtk_fma_pop": 2.31,
+                "mmsnr_db": 16.18,
+                "l1": 0.0202,
+                "rmse": 0.0345,
+                "snr_db": 15.52,
+                "si_snr_db": 15.16,
+                "lsd_db": 1.93,
+                "mrstft": 0.46,
+                "ltas": 1.02,
+                "spectral_kl": 0.08,
+                "rt60_s": 0.235,
+                "drr_db": 11.92,
+                "late_tail_db": -30.15
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 4,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 4,
+                "si_sdr_db": 4,
+                "log_mel": 4,
+                "zimtohrli": 4,
+                "visqol": 4,
+                "audiobox_pq": 4
+            }
+        },
+        {
+            "id": "wavelet-baseline",
+            "model": "Wavelet",
+            "version": "baseline",
+            "team": "OpenRestor baseline",
+            "ownerEmail": null,
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-11-12T12:00:00Z",
+            "links": {
+                "code": "https://example.org/openrestor/baselines",
+                "weights": null,
+                "paper": null
+            },
+            "preference": 1000,
+            "votes": 0,
+            "demoAudio": "FFmpeg wavelet denoiser",
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.41,
+                "rmmsnr_db": 13.9,
+                "si_sdr_db": 13.2,
+                "log_mel": 3.88,
+                "clap_cosine": 0.87,
+                "log_mel_ssim": 0.82,
+                "mad": 0.47,
+                "kad": 0.072,
+                "visqol": 3.61,
+                "audiobox_ce": 6.08,
+                "audiobox_cu": 6.37,
+                "audiobox_pc": 5.92,
+                "audiobox_pq": 6.35,
+                "fadtk_clean": 2.44,
+                "fadtk_fma_pop": 2.8,
+                "mmsnr_db": 14.64,
+                "l1": 0.0245,
+                "rmse": 0.0419,
+                "snr_db": 14.04,
+                "si_snr_db": 13.71,
+                "lsd_db": 2.34,
+                "mrstft": 0.55,
+                "ltas": 1.24,
+                "spectral_kl": 0.09,
+                "rt60_s": 0.286,
+                "drr_db": 10.78,
+                "late_tail_db": -28.39
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 5,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 5,
+                "si_sdr_db": 5,
+                "log_mel": 5,
+                "zimtohrli": 5,
+                "visqol": 5,
+                "audiobox_pq": 5
+            }
+        },
+        {
+            "id": "lp-4k-baseline",
+            "model": "LP-4k",
+            "version": "baseline",
+            "team": "OpenRestor baseline",
+            "ownerEmail": null,
+            "visibility": "published",
+            "trackId": "ssb",
+            "updatedAt": "2026-11-12T12:00:00Z",
+            "links": {
+                "code": "https://example.org/openrestor/baselines",
+                "weights": null,
+                "paper": null
+            },
+            "preference": 912,
+            "votes": 455,
+            "demoAudio": "FFmpeg 4 kHz low-pass filter",
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.63,
+                "rmmsnr_db": 9.4,
+                "si_sdr_db": 9.86,
+                "log_mel": 5.92,
+                "clap_cosine": 0.76,
+                "log_mel_ssim": 0.68,
+                "mad": 0.81,
+                "kad": 0.143,
+                "visqol": 2.84,
+                "audiobox_ce": 4.9,
+                "audiobox_cu": 5.13,
+                "audiobox_pc": 4.77,
+                "audiobox_pq": 5.02,
+                "fadtk_clean": 4.11,
+                "fadtk_fma_pop": 4.34,
+                "mmsnr_db": 11.8,
+                "l1": 0.038,
+                "rmse": 0.0649,
+                "snr_db": 11.31,
+                "si_snr_db": 11.05,
+                "lsd_db": 3.63,
+                "mrstft": 0.86,
+                "ltas": 1.92,
+                "spectral_kl": 0.15,
+                "rt60_s": 0.442,
+                "drr_db": 8.69,
+                "late_tail_db": -25.15
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": 6,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": 6,
+                "si_sdr_db": 6,
+                "log_mel": 6,
+                "zimtohrli": 6,
+                "visqol": 6,
+                "audiobox_pq": 6
+            }
+        },
+        {
+            "id": "harmonia-v2.1",
+            "model": "Harmonia",
+            "version": "v2.1",
+            "team": "Demo researcher, Preview",
+            "ownerEmail": "demo@example.org",
+            "visibility": "private",
+            "trackId": "ssb",
+            "updatedAt": "2026-12-18T12:00:00Z",
+            "links": {
+                "code": null,
+                "weights": null,
+                "paper": null
+            },
+            "preference": null,
+            "votes": 0,
+            "demoAudio": "FFmpeg wavelet denoiser stand-in",
+            "listeningStudies": {
+                "active": 1,
+                "votes": 14
+            },
+            "datasetVersion": "1.0",
+            "values": {
+                "zimtohrli": 0.23,
+                "rmmsnr_db": 18.2,
+                "si_sdr_db": 16.9,
+                "log_mel": 2.44,
+                "clap_cosine": 0.92,
+                "log_mel_ssim": 0.89,
+                "mad": 0.22,
+                "kad": 0.031,
+                "visqol": 4.4,
+                "audiobox_ce": 7.38,
+                "audiobox_cu": 7.74,
+                "audiobox_pc": 7.2,
+                "audiobox_pq": 7.95,
+                "fadtk_clean": 1.28,
+                "fadtk_fma_pop": 1.93,
+                "mmsnr_db": 17.78,
+                "l1": 0.0169,
+                "rmse": 0.0289,
+                "snr_db": 17.05,
+                "si_snr_db": 16.66,
+                "lsd_db": 1.62,
+                "mrstft": 0.38,
+                "ltas": 0.86,
+                "spectral_kl": 0.07,
+                "rt60_s": 0.197,
+                "drr_db": 13.1,
+                "late_tail_db": -31.98
+            },
+            "coverage": {
+                "complete": 19,
+                "total": 19
+            },
+            "testOutputs": {
+                "received": 100,
+                "expected": 100
+            },
+            "rank": null,
+            "rankedCount": 6,
+            "keyRanks": {
+                "preference": null,
+                "si_sdr_db": null,
+                "log_mel": null,
+                "zimtohrli": null,
+                "visqol": null,
+                "audiobox_pq": null
+            }
+        },
+        {
+            "id": "wavecraft-v1.2",
+            "model": "WaveCraft",
+            "version": "v1.2",
+            "team": "Demo researcher, Preview",
+            "ownerEmail": "demo@example.org",
+            "visibility": "private",
+            "trackId": "smb",
+            "updatedAt": "2026-12-05T12:00:00Z",
+            "links": {
+                "code": null,
+                "weights": null,
+                "paper": null
+            },
+            "preference": null,
+            "votes": 0,
+            "demoAudio": null,
+            "listeningStudies": {
+                "active": 0,
+                "votes": 0
+            },
+            "datasetVersion": "1.0",
+            "values": null,
+            "coverage": null,
+            "testOutputs": {
+                "received": 0,
+                "expected": 100
+            },
+            "rank": null,
+            "rankedCount": null,
+            "keyRanks": null
+        }
+    ]
+}

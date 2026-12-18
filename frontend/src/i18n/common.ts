@@ -1,215 +1,288 @@
 import type { Messages } from './types';
 
-// App shell, shared by every page: navigation, sidebar, player, account, page titles. One entry per key, English and French side by side.
+// App shell, shared by every page: navigation, footer, player, theme, dialogs. One entry per
+// key, English and French side by side. Product names (OpenRestor, Arena, Studio) and the
+// names of datasets, tracks and models are not translated.
 export const commonMessages = {
     appTitle: {
         en: 'OpenRestor',
         fr: 'OpenRestor',
     },
 
-    notFoundMessage: {
-        en: 'Oops. Nothing here...',
-        fr: "Oups. Il n'y a rien ici...",
-    },
-
-    goHome: {
-        en: 'Go home',
-        fr: "Retour à l'accueil",
-    },
-
     'nav.primary': {
         en: 'Primary navigation',
         fr: 'Navigation principale',
     },
-
-    'nav.datasets': {
-        en: 'Datasets',
-        fr: 'Jeux de données',
+    'nav.arena': {
+        en: 'Arena',
+        fr: 'Arena',
     },
-
     'nav.leaderboard': {
         en: 'Leaderboard',
         fr: 'Classement',
     },
-
-    'library.mySubmissions': {
-        en: 'My submissions',
-        fr: 'Mes soumissions',
+    'nav.datasets': {
+        en: 'Datasets',
+        fr: 'Jeux de données',
+    },
+    'nav.docs': {
+        en: 'Docs',
+        fr: 'Docs',
+    },
+    'nav.studio': {
+        en: 'Studio',
+        fr: 'Studio',
+    },
+    'nav.search': {
+        en: 'Search models and teams',
+        fr: 'Rechercher des modèles et des équipes',
+    },
+    'nav.points': {
+        en: '{points} pts',
+        fr: '{points} pts',
+    },
+    'nav.listenerLevel': {
+        en: 'Your listening progress',
+        fr: "Votre progression d'écoute",
+    },
+    'nav.account': {
+        en: 'Account',
+        fr: 'Compte',
+    },
+    'nav.menu': {
+        en: 'Menu',
+        fr: 'Menu',
     },
 
-    'library.submitModel': {
-        en: 'Submit a model',
-        fr: 'Soumettre un modèle',
+    'auth.signIn': {
+        en: 'Sign in',
+        fr: 'Se connecter',
+    },
+    'auth.createAccount': {
+        en: 'Create account',
+        fr: 'Créer un compte',
     },
 
-    'library.submittedOn': {
-        en: 'submitted {date}',
-        fr: 'soumis le {date}',
+    'theme.toDark': {
+        en: 'Switch to the dark theme',
+        fr: 'Passer au thème sombre',
+    },
+    'theme.toLight': {
+        en: 'Switch to the light theme',
+        fr: 'Passer au thème clair',
     },
 
-    'library.noSubmissions': {
-        en: 'No submissions yet.',
-        fr: 'Aucune soumission pour le moment.',
+    'footer.tagline': {
+        en: 'An open benchmark for music restoration, ranked by blind listening.',
+        fr: "Un benchmark ouvert pour la restauration musicale, classé par écoute à l'aveugle.",
+    },
+    'footer.byline': {
+        en: 'A research project of the VITA laboratory, EPFL, Lausanne.',
+        fr: 'Un projet de recherche du laboratoire VITA, EPFL, Lausanne.',
+    },
+    'footer.benchmark': {
+        en: 'Benchmark',
+        fr: 'Benchmark',
+    },
+    'footer.project': {
+        en: 'Project',
+        fr: 'Projet',
+    },
+    'footer.contact': {
+        en: 'Contact',
+        fr: 'Contact',
+    },
+    'footer.copyright': {
+        en: '© 2026 VITA, EPFL',
+        fr: '© 2026 VITA, EPFL',
+    },
+    'footer.datasetsVersion': {
+        en: 'Datasets version 1.0',
+        fr: 'Jeux de données version 1.0',
+    },
+    'footer.preview': {
+        en: 'Design preview. Model names, ratings and votes are fictional.',
+        fr: 'Aperçu du design. Les noms de modèles, les notes et les votes sont fictifs.',
     },
 
-    'library.status.draft': {
-        en: 'Draft',
-        fr: 'Brouillon',
+    // Pages of the documentation, named in the footer and in the docs navigation
+    'docs.nav.protocol': {
+        en: 'Evaluation protocol',
+        fr: "Protocole d'évaluation",
     },
-    'library.status.checks_running': {
-        en: 'Checks running',
-        fr: 'Vérifications en cours',
+    'docs.nav.submission': {
+        en: 'Prepare a submission',
+        fr: 'Préparer une soumission',
     },
-    'library.status.checks_failed': {
-        en: 'Checks failed',
-        fr: 'Vérifications échouées',
+    'docs.nav.apiCli': {
+        en: 'API and CLI',
+        fr: 'API et CLI',
     },
-    'library.status.submitted': {
-        en: 'Submitted',
-        fr: 'Soumis',
+    'docs.nav.apiKeys': {
+        en: 'API keys',
+        fr: 'Clés API',
     },
-    'library.status.in_review': {
-        en: 'In review',
-        fr: 'En revue',
+    'docs.nav.about': {
+        en: 'About',
+        fr: 'À propos',
     },
-    'library.status.approved': {
-        en: 'Approved',
-        fr: 'Approuvé',
+    'docs.nav.privacy': {
+        en: 'Privacy notice',
+        fr: 'Avis de confidentialité',
     },
-    'library.status.rejected': {
-        en: 'Rejected',
-        fr: 'Refusé',
-    },
-
-    'library.hints.fixAndResubmit': {
-        en: 'fix and resubmit',
-        fr: 'corriger et resoumettre',
-    },
-    'library.hints.notSubmitted': {
-        en: 'not submitted yet',
-        fr: 'pas encore soumis',
+    'docs.nav.cite': {
+        en: 'How to cite',
+        fr: 'Comment citer',
     },
 
-    'tracks.label': {
-        en: 'Dataset track',
-        fr: 'Piste du jeu de données',
+    // Second navigation bar of the Studio
+    'studio.nav.label': {
+        en: 'Studio navigation',
+        fr: 'Navigation du Studio',
+    },
+    'studio.nav.models': {
+        en: 'Models',
+        fr: 'Modèles',
+    },
+    'studio.nav.leaderboard': {
+        en: 'My leaderboard',
+        fr: 'Mon classement',
+    },
+    'studio.nav.studies': {
+        en: 'Listening studies',
+        fr: "Études d'écoute",
+    },
+    'studio.nav.apiKeys': {
+        en: 'API keys',
+        fr: 'Clés API',
+    },
+    'studio.nav.private': {
+        en: 'Private studio',
+        fr: 'Studio privé',
+    },
+    'studio.nav.owner': {
+        en: '{name}, {affiliation}',
+        fr: '{name}, {affiliation}',
     },
 
-    'header.search': {
-        en: 'Search',
-        fr: 'Rechercher',
+    'player.region': {
+        en: 'Audio player',
+        fr: 'Lecteur audio',
     },
-
-    'account.menu': {
-        en: 'Account and language',
-        fr: 'Compte et langue',
-    },
-
-    'player.nothingPlaying': {
-        en: 'Nothing playing',
-        fr: 'Aucune lecture',
-    },
-
-    'player.addFiles': {
-        en: 'Add files to preview them here',
-        fr: 'Ajoutez des fichiers pour les écouter ici',
-    },
-
     'player.play': {
         en: 'Play',
         fr: 'Lire',
     },
-
     'player.pause': {
         en: 'Pause',
         fr: 'Pause',
     },
-
+    'player.previous': {
+        en: 'Previous clip',
+        fr: 'Extrait précédent',
+    },
+    'player.next': {
+        en: 'Next clip',
+        fr: 'Extrait suivant',
+    },
+    'player.seek': {
+        en: 'Position in the clip',
+        fr: "Position dans l'extrait",
+    },
+    'player.position': {
+        en: '{current} of {total}',
+        fr: '{current} sur {total}',
+    },
+    'player.repeat': {
+        en: 'Repeat the clip',
+        fr: "Répéter l'extrait",
+    },
     'player.mute': {
         en: 'Mute',
         fr: 'Couper le son',
     },
-
     'player.unmute': {
         en: 'Unmute',
         fr: 'Rétablir le son',
     },
 
-    'player.seek': {
-        en: 'Playback position',
-        fr: 'Position de lecture',
+    // Letters on the source tags, and names of the versions of a clip
+    'source.tag.a': {
+        en: 'A',
+        fr: 'A',
     },
-
-    'player.position': {
-        en: '{current} of {total}',
-        fr: '{current} sur {total}',
+    'source.tag.b': {
+        en: 'B',
+        fr: 'B',
     },
-
-    'player.version': {
-        en: 'Audio version',
-        fr: 'Version audio',
+    'source.tag.input': {
+        en: 'IN',
+        fr: 'IN',
     },
-
-    'player.versions.original': {
-        en: 'Original',
-        fr: 'Original',
+    'source.name.input': {
+        en: 'Input',
+        fr: 'Entrée',
     },
-    'player.versions.degraded': {
-        en: 'Degraded',
-        fr: 'Dégradé',
-    },
-    'player.versions.restored': {
+    'source.name.restored': {
         en: 'Restored',
         fr: 'Restauré',
     },
-
-    'pages.leaderboard.title': {
-        en: 'Leaderboard',
-        fr: 'Classement',
+    'source.name.clean': {
+        en: 'Clean',
+        fr: 'Propre',
+    },
+    'source.name.degraded': {
+        en: 'Degraded',
+        fr: 'Dégradé',
+    },
+    'source.name.a': {
+        en: 'A',
+        fr: 'A',
+    },
+    'source.name.b': {
+        en: 'B',
+        fr: 'B',
     },
 
-    'pages.datasets.title': {
-        en: 'Datasets',
-        fr: 'Jeux de données',
+    'datasetPicker.label': {
+        en: 'Dataset',
+        fr: 'Jeu de données',
     },
 
-    'pages.submission.title': {
-        en: 'Submission',
-        fr: 'Soumission',
+    'copy.action': {
+        en: 'Copy',
+        fr: 'Copier',
+    },
+    'copy.done': {
+        en: 'Copied',
+        fr: 'Copié',
     },
 
-    'language.label': {
-        en: 'Language',
-        fr: 'Langue',
+    // Shown when an action has no effect in the design preview (uploads, downloads, accounts)
+    'preview.notAvailable': {
+        en: 'This action is not available in the design preview.',
+        fr: "Cette action n'est pas disponible dans l'aperçu du design.",
     },
 
-    'language.english': {
-        en: 'English',
-        fr: 'English',
+    'dialog.close': {
+        en: 'Close',
+        fr: 'Fermer',
     },
 
-    'language.french': {
-        en: 'Français',
-        fr: 'Français',
+    'notFound.code': {
+        en: 'Error 404',
+        fr: 'Erreur 404',
     },
-
-    'auth.signinTitle': {
-        en: 'Sign in to OpenRestor',
-        fr: 'Connexion à OpenRestor',
+    'notFound.title': {
+        en: 'Nothing here',
+        fr: "Il n'y a rien ici",
     },
-
-    'auth.signinSubtitle': {
-        en: '',
-        fr: '',
+    'notFound.message': {
+        en: 'This page does not exist, or it moved.',
+        fr: "Cette page n'existe pas, ou elle a été déplacée.",
     },
-
-    'auth.signin': {
-        en: 'Sign in',
-        fr: 'Se connecter',
-    },
-
-    'auth.logout': {
-        en: 'Sign out',
-        fr: 'Se déconnecter',
+    'notFound.home': {
+        en: 'Go to the home page',
+        fr: "Aller à la page d'accueil",
     },
 } satisfies Messages;

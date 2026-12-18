@@ -1,0 +1,19 @@
+{
+    "stats": {
+        "datasets": 3,
+        "datasetsVersion": "1.0",
+        "tracks": 4,
+        "degradationClasses": 19,
+        "testClipsPerClass": 100,
+        "publishedVersions": 6,
+        "ratedVersions": 5,
+        "blindVotes": 1284
+    },
+    "round": {
+        "id": "cantiga-99-poor-widow",
+        "title": "Cantiga 99 Poor Widow",
+        "artist": "CHASMA",
+        "licence": "CC BY 3.0",
+        "durationSeconds": 30
+    }
+}
