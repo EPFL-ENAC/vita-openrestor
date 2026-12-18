@@ -20,7 +20,6 @@
                 :title="item.title"
                 :version="item.version"
                 :meta="item.meta"
-                :keys="item.keys"
                 :peaks="item.peaks"
                 :progress="arena.progress"
                 :seek-label="seekLabel"
@@ -51,8 +50,6 @@ import { formatClock } from 'src/utils/time';
 // The timeline of the comparison: a ruler, one lane for each source, and a note about what
 // the waveforms show
 const TICK_COUNT = 7;
-// Keys that select a lane, as the key caps show them
-const LANE_KEYS: Record<LaneId, string[]> = { input: ['I'], a: ['A', '←'], b: ['B', '→'] };
 
 const { t } = useI18n();
 const arena = useArenaStore();
@@ -62,7 +59,6 @@ interface LaneItem {
     title: string;
     version: string | undefined;
     meta: string;
-    keys: string[];
     peaks: number[];
     revealed: RevealVersion | undefined;
 }
@@ -95,7 +91,6 @@ function blindItem(lane: LaneId, peaks: number[]): LaneItem {
         title: t(`arena.lane.${lane}`),
         version: undefined,
         meta: listeningMeta(lane),
-        keys: LANE_KEYS[lane],
         peaks,
         revealed: undefined,
     };
@@ -112,7 +107,6 @@ function revealedItem(lane: LaneId): LaneItem {
             title: t('arena.lane.input'),
             version: undefined,
             meta: t('arena.lane.inputReveal'),
-            keys: [],
             peaks: reveal.peaks.input,
             revealed: undefined,
         };
@@ -126,7 +120,6 @@ function revealedItem(lane: LaneId): LaneItem {
             reveal.choice === lane
                 ? t('arena.lane.yourPick', { team: version.team })
                 : version.team,
-        keys: [],
         peaks: reveal.peaks[lane],
         revealed: version,
     };

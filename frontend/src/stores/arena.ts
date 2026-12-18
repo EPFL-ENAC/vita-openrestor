@@ -5,6 +5,7 @@ import {
     fetchArenaSession,
     fetchListenerStudy,
     fetchNextRound,
+    fetchRound,
     sendStudyChoice,
 } from 'src/api/arena';
 import { usePlayerStore, type PlayerTrack } from 'src/stores/player';
@@ -49,6 +50,8 @@ export const useArenaStore = defineStore('arena', () => {
     const heard = ref(nothingHeard());
     // A vote is on its way to the server
     const sending = ref(false);
+    // A vote cast on the home page. The Arena sends it when it opens, as the first vote.
+    const queuedVote = ref<{ roundId: string; choice: ArenaChoice } | null>(null);
 
     const track = computed<PlayerTrack | null>(() => {
         const current = round.value;
@@ -128,14 +131,40 @@ export const useArenaStore = defineStore('arena', () => {
         heard.value = nothingHeard();
     }
 
+    // Keep a vote of the home page for the Arena to send when it opens
+    function queueVote(roundId: string, picked: ArenaChoice) {
+        queuedVote.value = { roundId, choice: picked };
+    }
+
     async function openPublic() {
         mode.value = 'public';
         study.value = null;
         setup.value = { ...PUBLIC_SETUP };
         startRound(null);
-        const [nextSession, nextRound] = await Promise.all([fetchArenaSession(), fetchNextRound()]);
+        const queued = queuedVote.value;
+        queuedVote.value = null;
+        const [nextSession, nextRound] = await Promise.all([
+            fetchArenaSession(),
+            queued ? fetchRound(queued.roundId) : fetchNextRound(),
+        ]);
         session.value = nextSession;
         startRound(nextRound);
+        if (!queued) {
+            return;
+        }
+        // The listener heard the clip on the home page, so the vote skips the listening
+        // check. The round shows with the pick while the vote is sent, then the reveal.
+        choice.value = queued.choice;
+        sending.value = true;
+        try {
+            reveal.value = await confirmVote(nextRound.id, queued.choice);
+        } catch (e: unknown) {
+            // No round, so the page shows the error in place of the comparison
+            startRound(null);
+            throw e;
+        } finally {
+            sending.value = false;
+        }
     }
 
     async function openStudy(studyId: string) {
@@ -270,6 +299,7 @@ export const useArenaStore = defineStore('arena', () => {
         canConfirm,
         studyFinished,
         hasHeard,
+        queueVote,
         openPublic,
         openStudy,
         selectLane,

@@ -16,6 +16,7 @@ export interface HomeStats {
 // The comparison of the "Try one round" card: one recording in three versions.
 // Which model made A and which made B stays hidden.
 export interface TryRound {
+    // The id of the Arena round: a vote on the home page is a vote on this round
     id: string;
     title: string;
     artist: string;

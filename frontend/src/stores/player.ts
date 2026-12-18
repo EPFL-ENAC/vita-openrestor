@@ -53,7 +53,13 @@ export const usePlayerStore = defineStore('player', () => {
     // second seek that runs later.
     let pendingSeek: number | null = null;
 
-    audio.addEventListener('timeupdate', () => (currentTime.value = audio.currentTime));
+    // During a source switch the new source reports 0 until it has loaded: the position stays
+    // where it was, so the waveforms do not empty for a moment
+    audio.addEventListener('timeupdate', () => {
+        if (pendingSeek === null) {
+            currentTime.value = audio.currentTime;
+        }
+    });
     audio.addEventListener('loadedmetadata', () => {
         duration.value = audio.duration;
         if (pendingSeek !== null) {
@@ -115,9 +121,17 @@ export const usePlayerStore = defineStore('player', () => {
     }
 
     function seek(fraction: number) {
-        if (duration.value > 0) {
-            audio.currentTime = Math.min(1, Math.max(0, fraction)) * duration.value;
+        if (duration.value <= 0) {
+            return;
         }
+        const target = Math.min(1, Math.max(0, fraction)) * duration.value;
+        // During a source switch, the new source goes to this position once it has loaded
+        if (pendingSeek !== null) {
+            pendingSeek = target;
+            currentTime.value = target;
+            return;
+        }
+        audio.currentTime = target;
     }
 
     // Switch to another version of the clip at the same position
@@ -133,6 +147,7 @@ export const usePlayerStore = defineStore('player', () => {
         const wasPlaying = !audio.paused;
         sourceKey.value = key;
         pendingSeek = position;
+        currentTime.value = position;
         audio.src = urlFor(track.value, key);
         if (wasPlaying) {
             await audio.play();

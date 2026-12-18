@@ -13,13 +13,9 @@ export const leaderboardMessages = {
         en: 'Published model versions, ranked by blind A/B listening. Metrics computed on the Evaluation split sit alongside for reference.',
         fr: "Versions de modèles publiées, classées par écoute A/B à l'aveugle. Les métriques calculées sur la partie Evaluation figurent à côté, à titre de référence.",
     },
-    'leaderboard.scope.public': {
-        en: 'Public',
-        fr: 'Public',
-    },
-    'leaderboard.scope.workspace': {
-        en: 'My workspace',
-        fr: 'Mon espace',
+    'leaderboard.openWorkspace': {
+        en: 'My leaderboard',
+        fr: 'Mon classement',
     },
 
     'leaderboard.workspace.title': {

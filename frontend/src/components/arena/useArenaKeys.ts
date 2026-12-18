@@ -7,7 +7,7 @@ const TYPING = 'input, textarea, select, [contenteditable="true"]';
 // Marks the parts of the page whose buttons leave Enter and Space to the comparison
 const ARENA_SCOPE = '[data-arena-keys]';
 
-// Keyboard of the comparison, as the key caps show it: the arrows and I, A, B switch the
+// Keyboard of the comparison, as the key caps show it: the up and down arrows switch the
 // lane, Space plays or pauses, 1, 2, 3 pick an answer, Enter confirms it or asks for the
 // next pair. `active` is false while a dialog is open or nothing is loaded.
 export function useArenaKeys(
@@ -19,11 +19,6 @@ export function useArenaKeys(
     const handlers: Record<string, () => unknown> = {
         ArrowUp: () => arena.stepLane(-1),
         ArrowDown: () => arena.stepLane(1),
-        ArrowLeft: () => arena.selectLane('a'),
-        ArrowRight: () => arena.selectLane('b'),
-        i: () => arena.selectLane('input'),
-        a: () => arena.selectLane('a'),
-        b: () => arena.selectLane('b'),
         ' ': () => arena.togglePlay(),
         '1': () => arena.pick('a'),
         '2': () => arena.pick('b'),
@@ -44,11 +39,6 @@ export function useArenaKeys(
         const control = target?.closest(INTERACTIVE);
         const activates = event.key === 'Enter' || event.key === ' ';
         if (activates && control && !control.closest(ARENA_SCOPE)) {
-            return;
-        }
-        // On a focused waveform, the left and right arrows move the position
-        const seeks = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
-        if (seeks && target?.closest('[role="slider"]')) {
             return;
         }
         event.preventDefault();

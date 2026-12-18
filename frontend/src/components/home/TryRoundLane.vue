@@ -3,7 +3,6 @@
         class="try-lane row no-wrap items-center"
         :class="{ 'try-lane--selected bg-raised rounded-lg elevation-2': selected }"
         role="radio"
-        tabindex="-1"
         :aria-checked="selected"
         :aria-label="label"
         @click="emit('select')"
@@ -19,15 +18,12 @@
                 {{ t('home.round.playing') }}
             </span>
         </span>
-        <span class="try-lane__key row no-wrap justify-end">
-            <kbd-key :label="shortcut" :tone="selected ? 'accent' : 'default'" />
-        </span>
         <waveform-bars
             class="try-lane__wave"
             :peaks="peaks"
             :progress="progress"
             :height="56"
-            :played="selected ? 'accent' : 'idle'"
+            :played="selected ? 'accent' : 'source-idle'"
         />
         <q-space />
         <span class="text-mono-sm text-tertiary">{{ duration }}</span>
@@ -36,16 +32,16 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import KbdKey from 'components/KbdKey.vue';
 import SourceTag, { type SourceId } from 'components/SourceTag.vue';
 import WaveformBars from 'components/WaveformBars.vue';
 
 // One version of the "Try one round" clip: the degraded input, restoration A or B.
 // The lane that plays is raised and red. A click on the lane switches to its version.
+// The lane takes no focus, so a click and then Space show no focus ring. The keys of the card
+// work on the whole page.
 defineProps<{
     source: SourceId;
     label: string;
-    shortcut: string;
     selected: boolean;
     playing: boolean;
     peaks: number[];
@@ -77,16 +73,12 @@ const { t } = useI18n();
     &__label {
         gap: var(--or-space-2);
         width: 96px;
+        margin-right: var(--or-space-16);
         overflow: hidden;
     }
 
     &__playing {
         color: var(--or-source-selected-text);
-    }
-
-    &__key {
-        width: 34px;
-        margin-right: var(--or-space-16);
     }
 
     &__wave {

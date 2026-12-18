@@ -113,6 +113,13 @@ export function fetchNextRound(): Promise<ArenaRound> {
     return respond(blindRound(round, number));
 }
 
+// GET /arena/rounds/:roundId: one pair, without the model names. The home page votes on
+// a known round, so the Arena opens that round and not the next one.
+// async, so an unknown round reaches the caller as a rejected promise.
+export async function fetchRound(roundId: string): Promise<ArenaRound> {
+    return await respond(blindRound(mockRound(roundId), completed.length + 1));
+}
+
 // POST /arena/rounds/:roundId/vote: records the vote and reveals the two versions.
 // async, so an unknown round reaches the caller as a rejected promise.
 export async function confirmVote(roundId: string, choice: ArenaChoice): Promise<ArenaReveal> {
