@@ -1,4 +1,4 @@
-import { defineBoot } from '#q-app/wrappers';
+import { defineBoot } from '#q-app';
 import * as Sentry from '@sentry/vue';
 
 interface CustomWindow extends Window {

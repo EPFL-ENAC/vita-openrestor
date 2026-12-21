@@ -36,3 +36,6 @@ test:
 
 lint:
 	uvx lefthook run pre-commit --all-files
+
+lighthouse:
+	cd frontend && npm run lighthouse

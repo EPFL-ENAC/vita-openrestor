@@ -1,7 +1,7 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
 
-import { defineConfig } from '#q-app/wrappers';
+import { defineConfig } from '#q-app';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig((ctx) => {
@@ -32,6 +32,16 @@ export default defineConfig((ctx) => {
                 strict: true,
                 vueShim: true,
                 // extendTsConfig (tsConfig) {}
+            },
+
+            // Quasar 3 only ships "@/". These keep the import paths from Quasar 2.
+            alias: {
+                src: ctx.appPaths.srcDir,
+                components: ctx.appPaths.resolve.src('components'),
+                layouts: ctx.appPaths.resolve.src('layouts'),
+                pages: ctx.appPaths.resolve.src('pages'),
+                assets: ctx.appPaths.resolve.src('assets'),
+                boot: ctx.appPaths.resolve.src('boot'),
             },
 
             vueRouterMode: 'history', // available values: 'hash', 'history'
