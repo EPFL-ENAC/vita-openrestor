@@ -164,7 +164,15 @@ onBeforeUnmount(() => {
         gap: var(--or-space-16);
     }
 
+    // As high as the window under the top navigation, and in view while the comparison
+    // scrolls. A long list of rounds scrolls inside the panel. On a very short window the
+    // whole panel scrolls.
     &__rail {
+        position: sticky;
+        top: var(--or-top-nav-height);
+        align-self: start;
+        height: calc(100vh - var(--or-top-nav-height));
+        overflow-y: auto;
         gap: var(--or-space-24);
         padding: var(--or-space-32) var(--or-space-24);
         border-left: 1px solid var(--or-border-subtle);
@@ -183,7 +191,11 @@ onBeforeUnmount(() => {
             padding: var(--or-space-24) var(--or-space-16) var(--or-space-32);
         }
 
+        // Under the comparison, the panel takes the height of its content
         &__rail {
+            position: static;
+            height: auto;
+            overflow-y: visible;
             border-top: 1px solid var(--or-border-subtle);
             border-left: 0;
         }

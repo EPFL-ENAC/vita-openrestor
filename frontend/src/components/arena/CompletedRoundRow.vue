@@ -1,10 +1,5 @@
 <template>
-    <component
-        :is="interactive ? 'button' : 'div'"
-        :type="interactive ? 'button' : undefined"
-        class="round-row row no-wrap items-center border-bottom-subtle"
-        :class="{ 'plain-button': interactive }"
-    >
+    <div class="round-row row no-wrap items-center border-bottom-subtle">
         <span class="round-row__number text-numeric-md text-tertiary">{{ round.number }}</span>
         <span class="round-row__text col column no-wrap items-start">
             <span class="text-label-md text-default">{{ round.clipTitle }}</span>
@@ -24,25 +19,19 @@
                 }}
             </span>
         </span>
-        <app-icon v-if="interactive" name="chevron-right" :size="16" class="text-tertiary" />
-    </component>
+    </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import AppIcon from 'components/AppIcon.vue';
 import SourceTag from 'components/SourceTag.vue';
 import type { CompletedRound } from 'src/types/arena';
 
-// One confirmed comparison in the side panel: the clip, the answer and how listeners split
-withDefaults(
-    defineProps<{
-        round: CompletedRound;
-        // A row of the public Arena opens the round (a button with a chevron)
-        interactive?: boolean;
-    }>(),
-    { interactive: false },
-);
+// One confirmed comparison in the side panel: the clip, the answer and how listeners split.
+// A record, not a link.
+defineProps<{
+    round: CompletedRound;
+}>();
 
 const { t } = useI18n();
 </script>

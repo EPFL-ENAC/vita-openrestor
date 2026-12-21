@@ -24,26 +24,26 @@
             <p class="text-body-sm text-secondary">{{ remainingText }}</p>
         </div>
 
-        <div class="column no-wrap">
+        <div class="study-rail__rounds column no-wrap">
             <span class="text-label-md text-secondary">{{ t('arena.study.rail.choices') }}</span>
-            <p v-if="done === 0" class="study-rail__empty text-body-sm text-tertiary">
-                {{ t('arena.study.rail.none') }}
-            </p>
-            <completed-round-row
-                v-for="round in study.choices"
-                :key="round.number"
-                :round="round"
+            <completed-round-list
+                class="study-rail__list"
+                :rounds="study.choices"
+                :empty-text="t('arena.study.rail.none')"
             />
         </div>
 
-        <p class="text-body-sm text-tertiary">{{ t('arena.study.rail.note') }}</p>
+        <!-- Stays at the bottom of the panel: the list above scrolls -->
+        <p class="study-rail__foot text-body-sm text-tertiary">
+            {{ t('arena.study.rail.note') }}
+        </p>
     </aside>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import CompletedRoundRow from 'components/arena/CompletedRoundRow.vue';
+import CompletedRoundList from 'components/arena/CompletedRoundList.vue';
 import ProgressLine from 'components/arena/ProgressLine.vue';
 import type { ListenerStudy } from 'src/types/arena';
 
@@ -84,8 +84,28 @@ const remainingText = computed(() => {
         padding: var(--or-space-16);
     }
 
-    &__empty {
-        padding: var(--or-space-12) 0;
+    // Takes the height left in the panel; the list in it scrolls
+    &__rounds {
+        flex: 1 1 0;
+        min-height: 160px;
+    }
+
+    &__foot {
+        flex-shrink: 0;
+    }
+}
+
+// Under the comparison (narrow window) the panel has no fixed height: the list keeps a height
+// of its own and scrolls
+@media (max-width: $breakpoint-sm-max) {
+    .study-rail__rounds {
+        flex: none;
+        min-height: 0;
+    }
+
+    .study-rail__list {
+        flex: none;
+        max-height: 480px;
     }
 }
 </style>
