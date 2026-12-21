@@ -16,7 +16,7 @@ FROM cgr.dev/chainguard/wolfi-base
 
 # The wolfi-base meta-package requires apk-tools: remove both to drop the package manager.
 # busybox stays for the shell of the entrypoint. The apk database stays for the scanners.
-RUN apk add --no-cache nginx-stable gettext-envsubst busybox \
+RUN apk add --no-cache nginx-mainline gettext-envsubst busybox \
 	&& apk del --no-cache wolfi-base apk-tools
 
 COPY nginx.conf /etc/nginx/nginx.conf
