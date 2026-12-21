@@ -96,7 +96,7 @@ $radius-12: 12px;
 $radius-16: 16px;
 $radius-999: 999px;
 
-// Font families. index.html loads them from Google Fonts.
+// Font families. App.vue imports them from the @fontsource packages.
 $font-overpass: 'Overpass', sans-serif;
 $font-overpass-mono: 'Overpass Mono', monospace;
 
@@ -114,7 +114,7 @@ $font-size-40: 2.5rem;
 $font-size-56: 3.5rem;
 $font-size-72: 4.5rem;
 
-// Font weights. index.html loads only these three for Overpass, and 400 for Overpass Mono.
+// Font weights. App.vue imports only these three for Overpass, and 400 for Overpass Mono.
 $font-weight-400: 400;
 $font-weight-600: 600;
 $font-weight-700: 700;

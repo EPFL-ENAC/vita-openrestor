@@ -25,9 +25,6 @@ packages = [
     "api",
 ]
 
-[tool.codespell]
-skip = '*.json,uv.lock,tests/**,mcps/meditron/tests/**,api/models/user_profile.py'
-
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
