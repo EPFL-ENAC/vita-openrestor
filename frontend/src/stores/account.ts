@@ -10,7 +10,8 @@ import {
 import type { AccountData, PublishedModel } from 'src/types/account';
 
 // What the account page shows and changes: listening profile, shared links, API keys and
-// published models of the signed-in researcher. Changes stay in memory until a reload.
+// published models of the signed-in researcher. Every change goes through the API module,
+// so the Studio and the next visit of the page see it. The page loads again on each visit.
 export const useAccountStore = defineStore('account', () => {
     // null until loaded
     const data = ref<AccountData | null>(null);

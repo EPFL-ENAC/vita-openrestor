@@ -1,5 +1,20 @@
 <template>
-    <nav class="side-nav" :aria-label="label">
+    <nav v-if="compact" class="side-nav-compact row items-center" :aria-label="label">
+        <template v-for="group in groups" :key="group.title">
+            <router-link
+                v-for="item in group.items"
+                :key="item.label"
+                :to="item.to"
+                class="side-nav__item plain-link rounded-md"
+                :class="item.active ? ACTIVE_CLASSES : IDLE_CLASSES"
+                :aria-current="item.active ? 'page' : undefined"
+                @click="emit('select', item)"
+            >
+                {{ item.label }}
+            </router-link>
+        </template>
+    </nav>
+    <nav v-else class="side-nav" :aria-label="label">
         <div class="side-nav__inner column no-wrap">
             <div v-for="group in groups" :key="group.title" class="side-nav__group column no-wrap">
                 <span class="side-nav__title text-overline text-tertiary">{{ group.title }}</span>
@@ -25,7 +40,8 @@ import type { RouteLocationRaw } from 'vue-router';
 
 // Left navigation of the documentation and of the account page: groups of links under a
 // small title. The parent says which link is the current one. The default slot comes after
-// the groups (the "Sign out" button of the account page).
+// the groups (the "Sign out" button of the account page). `compact` puts every link on one
+// row without the titles, for small screens.
 export interface SideNavItem {
     label: string;
     to: RouteLocationRaw;
@@ -37,11 +53,15 @@ export interface SideNavGroup {
     items: SideNavItem[];
 }
 
-defineProps<{
-    // Accessible name of the navigation
-    label: string;
-    groups: SideNavGroup[];
-}>();
+withDefaults(
+    defineProps<{
+        // Accessible name of the navigation
+        label: string;
+        groups: SideNavGroup[];
+        compact?: boolean;
+    }>(),
+    { compact: false },
+);
 
 const emit = defineEmits<{ select: [item: SideNavItem] }>();
 
@@ -50,6 +70,12 @@ const IDLE_CLASSES = 'text-body-md text-secondary';
 </script>
 
 <style scoped lang="scss">
+.side-nav-compact {
+    gap: var(--or-space-4);
+    padding: var(--or-space-16) var(--or-page-padding-x);
+    border-bottom: 1px solid var(--or-border-subtle);
+}
+
 .side-nav {
     flex-shrink: 0;
     width: 288px;

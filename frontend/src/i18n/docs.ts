@@ -47,7 +47,7 @@ export const docsMessages = {
     },
     'docs.protocol.prepare.template': {
         en: 'Use the audio restoration template to run your model and prepare the files. Download the Test and Evaluation data for your track from Datasets.',
-        fr: 'Utilisez le modèle de projet de restauration audio pour exécuter votre modèle et préparer les fichiers. Téléchargez les données Test et Evaluation de votre piste depuis Jeux de données.',
+        fr: 'Utilisez le modèle de projet de restauration audio pour exécuter votre modèle et préparer les fichiers. Téléchargez les données Test et Evaluation de votre piste depuis Datasets.',
     },
     'docs.protocol.prepare.restoredFile': {
         en: 'One restored WAV per Test ID. Used for listening comparisons.',
@@ -86,8 +86,8 @@ export const docsMessages = {
         fr: 'Actions réservées à une personne',
     },
     'docs.protocol.api.manualText': {
-        en: 'Publishing a result and creating or closing a listening study stay manual, in the Studio. A key cannot do them. Keys should be scoped, revocable and stored securely. The commands above are illustrative: the API and CLI are not implemented in this preview.',
-        fr: "La publication d'un résultat, ainsi que la création ou la clôture d'une étude d'écoute, restent manuelles, dans le Studio. Une clé ne peut pas les faire. Les clés doivent avoir une portée limitée, être révocables et être conservées en lieu sûr. Les commandes ci-dessus sont des exemples : l'API et la CLI ne sont pas implémentées dans cet aperçu.",
+        en: 'Publishing a result and creating or closing a listening study stay manual, in the Studio. A key cannot do them. Keys should be scoped, revocable and stored securely.',
+        fr: "La publication d'un résultat, ainsi que la création ou la clôture d'une étude d'écoute, restent manuelles, dans le Studio. Une clé ne peut pas les faire. Les clés doivent avoir une portée limitée, être révocables et être conservées en lieu sûr.",
     },
     'docs.protocol.api.manageKeys': {
         en: 'Manage API keys in your account',
@@ -125,7 +125,7 @@ export const docsMessages = {
     },
     'docs.about.lead': {
         en: 'OpenRestor compares music restoration models by ear. Researchers run their models on shared datasets, and listeners hear the results blind and pick the better one. Those picks rank the models.',
-        fr: "OpenRestor compare les modèles de restauration musicale à l'oreille. Les chercheurs exécutent leurs modèles sur des jeux de données communs, et les auditeurs écoutent les résultats à l'aveugle et choisissent le meilleur. Ces choix classent les modèles.",
+        fr: "OpenRestor compare les modèles de restauration musicale à l'oreille. Les chercheurs exécutent leurs modèles sur des Datasets communs, et les auditeurs écoutent les résultats à l'aveugle et choisissent le meilleur. Ces choix classent les modèles.",
     },
     'docs.about.what.title': {
         en: 'What you can do here',
@@ -201,7 +201,7 @@ export const docsMessages = {
     },
     'docs.about.data.sources': {
         en: 'The synthetic datasets are built from music in the Free Music Archive (FMA). Live Real uses live recordings from the Internet Archive. The licence of every recording is listed with each dataset.',
-        fr: "Les jeux de données synthétiques sont construits à partir de musique de la Free Music Archive (FMA). Live Real utilise des enregistrements de concerts de l'Internet Archive. La licence de chaque enregistrement est indiquée avec chaque jeu de données.",
+        fr: "Les Datasets synthétiques sont construits à partir de musique de la Free Music Archive (FMA). Live Real utilise des enregistrements de concerts de l'Internet Archive. La licence de chaque enregistrement est indiquée avec chaque Dataset.",
     },
     'docs.about.data.publish': {
         en: 'To publish a result, the model’s code must be public. Links to weights and a paper are optional. For synthetic tracks, compute metrics locally on Evaluation.',
@@ -218,14 +218,6 @@ export const docsMessages = {
     'docs.about.contact.citeText': {
         en: 'Paper to be announced. Until then, cite the website.',
         fr: "Article à venir. D'ici là, citez le site web.",
-    },
-    'docs.about.preview.title': {
-        en: 'This is a design preview',
-        fr: 'Ceci est un aperçu du design',
-    },
-    'docs.about.preview.text': {
-        en: 'The audio and metrics are real: FFmpeg stand-ins on CC BY excerpts. Model names, ratings, votes and reviewers are fictional. Nothing you type is sent anywhere.',
-        fr: "L'audio et les métriques sont réels : des substituts produits avec FFmpeg sur des extraits CC BY. Les noms de modèles, les notes, les votes et les relecteurs sont fictifs. Rien de ce que vous saisissez n'est envoyé.",
     },
 
     // Privacy notice
@@ -299,7 +291,7 @@ export const docsMessages = {
     },
     'docs.privacy.keep.cardsText': {
         en: 'Restored audio, metrics, model names and the links you add. To show your results to you, to the people you share them with, and on the leaderboard once you publish.',
-        fr: 'Audio restauré, métriques, noms de modèles et les liens que vous ajoutez. Pour montrer vos résultats à vous, aux personnes avec qui vous les partagez, et dans le classement une fois que vous publiez.',
+        fr: 'Audio restauré, métriques, noms de modèles et les liens que vous ajoutez. Pour montrer vos résultats à vous, aux personnes avec qui vous les partagez, et dans le Leaderboard une fois que vous publiez.',
     },
     'docs.privacy.keep.votes': {
         en: 'Listening votes',
@@ -351,7 +343,7 @@ export const docsMessages = {
     },
     'docs.privacy.long.text': {
         en: 'Your account and model cards, until you delete them. Anonymised votes, as long as the benchmark runs, because the ranking depends on them.',
-        fr: "Votre compte et vos fiches de modèle, jusqu'à ce que vous les supprimiez. Les votes anonymisés, tant que le benchmark fonctionne, car le classement en dépend.",
+        fr: "Votre compte et vos fiches de modèle, jusqu'à ce que vous les supprimiez. Les votes anonymisés, tant que le benchmark fonctionne, car le Leaderboard en dépend.",
     },
     'docs.privacy.long.logsPlaceholder': {
         en: 'period to be set',

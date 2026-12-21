@@ -35,7 +35,6 @@
                 <span class="site-footer__bullet" aria-hidden="true">•</span>
                 {{ t('footer.datasetsVersion') }}
             </span>
-            <span>{{ t('footer.preview') }}</span>
         </div>
     </footer>
 </template>

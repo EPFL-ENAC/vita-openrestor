@@ -1,7 +1,8 @@
 // Fake Arena endpoints backed by src/mocks/arena.json.
 // The module also plays the part of the server's memory: confirmed votes and study choices
-// stay here until the page reloads. Swapping the functions for real HTTP calls later only
-// changes this file.
+// stay here until the page reloads. Which studies exist, and which are still open, comes
+// from the Studio's copy in ./workspace. Swapping the functions for real HTTP calls later
+// only changes this file.
 import mock from 'src/mocks/arena.json';
 import audio from 'src/mocks/audio.json';
 import type {
@@ -11,11 +12,13 @@ import type {
     ArenaRound,
     ArenaSession,
     CompletedRound,
+    ComparisonSetup,
     ListenerStudy,
     RevealVersion,
 } from 'src/types/arena';
 import { peaksFor } from 'src/utils/waveform';
 import { respond } from './respond';
+import { workspaceStudy } from './workspace';
 
 type MockRound = (typeof mock.rounds)[number];
 type MockVersion = MockRound['versions']['a'];
@@ -25,9 +28,59 @@ const LANES: ArenaLane[] = ['input', 'a', 'b'];
 // What the server remembers. Copies, so the mock file keeps its first state.
 const completed = [...(mock.session.completed as CompletedRound[])];
 let sessionPoints = completed.length * mock.session.pointsPerRating;
-const studyChoices = new Map<string, CompletedRound[]>(
-    mock.studies.map((study) => [study.id, [...(study.choices as CompletedRound[])]]),
+
+// A study as the server keeps it for the listener
+interface StudyRecord {
+    setup: ComparisonSetup;
+    total: number;
+    // Answers the study had before the rounds below
+    startChoices: number;
+    // Rounds that follow those answers, in order
+    rounds: string[];
+    choices: CompletedRound[];
+}
+
+const studies = new Map<string, StudyRecord>(
+    mock.studies.map((study) => [
+        study.id,
+        {
+            setup: study.setup,
+            total: study.total,
+            startChoices: study.choices.length,
+            rounds: study.rounds,
+            choices: [...(study.choices as CompletedRound[])],
+        },
+    ]),
 );
+
+// The study of an id. A study made in the Studio that the mock file does not list gets
+// every round of the mock, from the first one. A closed study takes no more answers.
+function studyRecord(studyId: string): StudyRecord {
+    const own = workspaceStudy(studyId);
+    if (own && own.status !== 'active') {
+        throw new Error(`Listening study "${studyId}" is closed`);
+    }
+    const known = studies.get(studyId);
+    if (known) {
+        return known;
+    }
+    if (!own) {
+        throw new Error(`Unknown listening study "${studyId}"`);
+    }
+    const record: StudyRecord = {
+        setup: {
+            playInput: own.options.degradedInput,
+            allowTie: own.options.allowTie,
+            shortListen: own.options.shortListen,
+        },
+        total: mock.rounds.length,
+        startChoices: 0,
+        rounds: mock.rounds.map((r) => r.id),
+        choices: [],
+    };
+    studies.set(studyId, record);
+    return record;
+}
 
 function mockRound(roundId: string): MockRound {
     const round = mock.rounds.find((r) => r.id === roundId);
@@ -147,15 +200,11 @@ export async function confirmVote(roundId: string, choice: ArenaChoice): Promise
 }
 
 function listenerStudy(studyId: string): ListenerStudy {
-    const study = mock.studies.find((s) => s.id === studyId);
-    const choices = studyChoices.get(studyId);
-    if (!study || !choices) {
-        throw new Error(`Unknown listening study "${studyId}"`);
-    }
-    // The mock lists the rounds that follow the choices it starts with
-    const nextRoundId = study.rounds[choices.length - study.choices.length];
+    const study = studyRecord(studyId);
+    const { choices } = study;
+    const nextRoundId = study.rounds[choices.length - study.startChoices];
     return {
-        id: study.id,
+        id: studyId,
         setup: study.setup,
         total: study.total,
         choices,
@@ -178,8 +227,8 @@ export async function sendStudyChoice(
     choice: ArenaChoice,
 ): Promise<ListenerStudy> {
     const { comparison } = listenerStudy(studyId);
-    const choices = studyChoices.get(studyId);
-    if (!comparison || !choices) {
+    const { choices } = studyRecord(studyId);
+    if (!comparison) {
         throw new Error(`Listening study "${studyId}" has no open comparison`);
     }
     choices.push({

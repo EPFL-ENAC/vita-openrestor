@@ -38,7 +38,7 @@ import WaveformBars from 'components/WaveformBars.vue';
 // One version of the "Try one round" clip: the degraded input, restoration A or B.
 // The lane that plays is raised and red. A click on the lane switches to its version.
 // The lane takes no focus, so a click and then Space show no focus ring. The keys of the card
-// work on the whole page.
+// work on the whole page once the listener has used the card.
 defineProps<{
     source: SourceId;
     label: string;

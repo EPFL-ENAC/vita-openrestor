@@ -1,19 +1,15 @@
 <template>
     <div class="leaderboard-legend row items-center text-body-sm text-tertiary">
-        <template v-if="showMetrics">
-            <span class="row no-wrap items-center leaderboard-legend__best">
-                <span class="leaderboard-legend__chip text-numeric-md text-default">
-                    {{ sample }}
-                </span>
-                <span>{{ t('leaderboard.legend.best') }}</span>
+        <span class="row no-wrap items-center leaderboard-legend__best">
+            <span class="leaderboard-legend__chip text-numeric-md text-default">
+                {{ sample }}
             </span>
-            <span class="row no-wrap leaderboard-legend__arrows">
-                <span>{{ t('leaderboard.legend.higher') }}</span>
-                <span>{{ t('leaderboard.legend.lower') }}</span>
-            </span>
-        </template>
-        <q-space />
-        <span>{{ t('leaderboard.legend.fictional') }}</span>
+            <span>{{ t('leaderboard.legend.best') }}</span>
+        </span>
+        <span class="row no-wrap leaderboard-legend__arrows">
+            <span>{{ t('leaderboard.legend.higher') }}</span>
+            <span>{{ t('leaderboard.legend.lower') }}</span>
+        </span>
     </div>
 </template>
 
@@ -22,12 +18,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { formatDecimal } from 'src/utils/format';
 
-// What the chips and the arrows of the table mean, and the note on the mock scores
-defineProps<{
-    // false when the dataset has no objective metrics: only the note stays
-    showMetrics: boolean;
-}>();
-
+// What the chips and the arrows of the metric columns mean
 const { t, locale } = useI18n();
 
 // A sample value on the chip of a best value

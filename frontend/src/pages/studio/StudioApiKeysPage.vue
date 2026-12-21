@@ -62,7 +62,6 @@
                 <h2 class="text-h4">{{ t('studio.keys.use.title') }}</h2>
                 <p class="text-body-md text-secondary">{{ t('studio.keys.use.text') }}</p>
                 <code-block :code="COMMANDS" :copyable="false" />
-                <p class="text-body-sm text-tertiary">{{ t('studio.keys.use.note') }}</p>
             </section>
         </div>
 

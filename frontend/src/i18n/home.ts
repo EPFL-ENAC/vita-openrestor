@@ -13,11 +13,11 @@ export const homeMessages = {
     },
     'home.hero.lead': {
         en: 'OpenRestor ranks music restoration models by blind listening. Listeners hear two restorations of the same damaged recording, without names, and pick one. Objective metrics sit next to the ranking for reference.',
-        fr: "OpenRestor classe les modèles de restauration musicale par écoute à l'aveugle. Les auditeurs entendent deux restaurations du même enregistrement abîmé, sans les noms, et en choisissent une. Les métriques objectives figurent à côté du classement, à titre de référence.",
+        fr: "OpenRestor classe les modèles de restauration musicale par écoute à l'aveugle. Les auditeurs entendent deux restaurations du même enregistrement abîmé, sans les noms, et en choisissent une. Les métriques objectives figurent à côté du Leaderboard, à titre de référence.",
     },
     'home.hero.exploreDatasets': {
         en: 'Explore datasets',
-        fr: 'Voir les jeux de données',
+        fr: 'Voir les Datasets',
     },
     'home.hero.submitModel': {
         en: 'Submit a model',
@@ -111,7 +111,7 @@ export const homeMessages = {
 
     'home.stats.datasets': {
         en: 'Datasets',
-        fr: 'Jeux de données',
+        fr: 'Datasets',
     },
     'home.stats.datasetsNote': {
         en: 'version {version}',
@@ -236,7 +236,7 @@ export const homeMessages = {
     },
     'home.takePart.submit.text': {
         en: 'Run your model on the shared datasets, upload the results privately, and publish to the leaderboard when you are ready.',
-        fr: 'Faites tourner votre modèle sur les jeux de données communs, téléversez les résultats en privé, et publiez au classement quand vous êtes prêt.',
+        fr: 'Faites tourner votre modèle sur les Datasets communs, téléversez les résultats en privé, et publiez au Leaderboard quand vous êtes prêt.',
     },
     'home.takePart.submit.protocol': {
         en: 'Read the evaluation protocol',
@@ -252,7 +252,7 @@ export const homeMessages = {
     },
     'home.takePart.submit.step1.text': {
         en: 'Get the Test inputs and the files for local Evaluation from Datasets.',
-        fr: "Récupérez les entrées Test et les fichiers pour l'Evaluation locale dans Jeux de données.",
+        fr: "Récupérez les entrées Test et les fichiers pour l'Evaluation locale dans Datasets.",
     },
     'home.takePart.submit.step2.title': {
         en: 'Run locally',
@@ -276,12 +276,12 @@ export const homeMessages = {
     },
     'home.takePart.submit.step4.text': {
         en: 'Send a blind link to reviewers, or publish to the leaderboard. Publishing needs public code.',
-        fr: 'Envoyez un lien anonyme aux relecteurs, ou publiez au classement. La publication demande un code public.',
+        fr: 'Envoyez un lien anonyme aux relecteurs, ou publiez au Leaderboard. La publication demande un code public.',
     },
 
     'home.leaderboard.title': {
         en: 'Leaderboard',
-        fr: 'Classement',
+        fr: 'Leaderboard',
     },
     'home.leaderboard.about.synthetic-simple': {
         en: 'One degradation at a time, 19 classes, built on Free Music Archive music. 201 h of clean audio.',
@@ -297,11 +297,11 @@ export const homeMessages = {
     },
     'home.leaderboard.datasetDetails': {
         en: 'Dataset details',
-        fr: 'Détails du jeu de données',
+        fr: 'Détails du Dataset',
     },
     'home.leaderboard.full': {
         en: 'Full leaderboard',
-        fr: 'Classement complet',
+        fr: 'Leaderboard complet',
     },
     'home.leaderboard.previewClass': {
         en: 'Preview, {name} test clip',

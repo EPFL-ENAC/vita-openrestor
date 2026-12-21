@@ -62,6 +62,6 @@ export const shareMessages = {
     },
     'share.page.leaderboard': {
         en: 'Go to the leaderboard',
-        fr: 'Aller au classement',
+        fr: 'Aller au Leaderboard',
     },
 } satisfies Messages;

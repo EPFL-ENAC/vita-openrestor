@@ -43,14 +43,6 @@
             :loading="busy"
         />
 
-        <div class="signin-form__or row no-wrap items-center">
-            <span class="col signin-form__line" aria-hidden="true" />
-            <span class="text-body-sm text-tertiary">{{ t('signin.or') }}</span>
-            <span class="col signin-form__line" aria-hidden="true" />
-        </div>
-
-        <app-button block :label="t('signin.demo')" :disable="busy" @click="emit('submit')" />
-
         <div class="signin-form__footer row items-center justify-center">
             <span class="text-body-sm text-secondary">{{
                 t(`signin.${mode}.switchQuestion`)
@@ -151,15 +143,6 @@ function switchMode() {
 
     &__notice {
         color: inherit;
-    }
-
-    &__or {
-        gap: var(--or-space-12);
-    }
-
-    &__line {
-        height: 1px;
-        background: var(--or-border-subtle);
     }
 
     &__footer {

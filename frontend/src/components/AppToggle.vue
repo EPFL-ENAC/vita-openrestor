@@ -16,7 +16,8 @@
 </template>
 
 <script setup lang="ts">
-// Immediate on/off setting, such as "Loudness matched" or "Latest version only" (Figma "Toggle")
+// Immediate on/off setting, such as "Loudness matched" or "Latest version only" (Figma "Toggle").
+// The native `disabled` attribute passes through to the button.
 withDefaults(
     defineProps<{
         modelValue: boolean;
@@ -35,6 +36,11 @@ const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>();
     flex-shrink: 0;
     gap: var(--or-space-8);
     color: var(--or-text-primary);
+
+    &:disabled {
+        cursor: not-allowed;
+        color: var(--or-text-disabled);
+    }
 
     &__track {
         position: relative;

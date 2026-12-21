@@ -1,8 +1,9 @@
 import type { Messages } from './types';
 
 // App shell, shared by every page: navigation, footer, player, theme, dialogs. One entry per
-// key, English and French side by side. Product names (OpenRestor, Arena, Studio) and the
-// names of datasets, tracks and models are not translated.
+// key, English and French side by side. Product and page names (OpenRestor, Arena,
+// Leaderboard, Datasets, Studio) and the names of datasets, tracks and models are not
+// translated.
 export const commonMessages = {
     appTitle: {
         en: 'OpenRestor',
@@ -19,11 +20,11 @@ export const commonMessages = {
     },
     'nav.leaderboard': {
         en: 'Leaderboard',
-        fr: 'Classement',
+        fr: 'Leaderboard',
     },
     'nav.datasets': {
         en: 'Datasets',
-        fr: 'Jeux de données',
+        fr: 'Datasets',
     },
     'nav.docs': {
         en: 'Docs',
@@ -63,6 +64,16 @@ export const commonMessages = {
         fr: 'Créer un compte',
     },
 
+    // Each in its own language: the reader may not know the current one
+    'language.toEnglish': {
+        en: 'Switch to English',
+        fr: 'Switch to English',
+    },
+    'language.toFrench': {
+        en: 'Passer en français',
+        fr: 'Passer en français',
+    },
+
     'theme.toDark': {
         en: 'Switch to the dark theme',
         fr: 'Passer au thème sombre',
@@ -98,11 +109,7 @@ export const commonMessages = {
     },
     'footer.datasetsVersion': {
         en: 'Datasets version 1.0',
-        fr: 'Jeux de données version 1.0',
-    },
-    'footer.preview': {
-        en: 'Design preview. Model names, ratings and votes are fictional.',
-        fr: 'Aperçu du design. Les noms de modèles, les notes et les votes sont fictifs.',
+        fr: 'Datasets version 1.0',
     },
 
     // Pages of the documentation, named in the footer and in the docs navigation
@@ -138,7 +145,7 @@ export const commonMessages = {
     },
     'studio.nav.leaderboard': {
         en: 'My leaderboard',
-        fr: 'Mon classement',
+        fr: 'Mon Leaderboard',
     },
     'studio.nav.studies': {
         en: 'Listening studies',
@@ -197,6 +204,10 @@ export const commonMessages = {
         en: 'Unmute',
         fr: 'Rétablir le son',
     },
+    'player.playFailed': {
+        en: 'The clip could not play.',
+        fr: "L'extrait n'a pas pu être lu.",
+    },
 
     // Letters on the source tags, and names of the versions of a clip
     'source.tag.a': {
@@ -238,7 +249,7 @@ export const commonMessages = {
 
     'datasetPicker.label': {
         en: 'Dataset',
-        fr: 'Jeu de données',
+        fr: 'Dataset',
     },
 
     'copy.action': {
@@ -250,10 +261,10 @@ export const commonMessages = {
         fr: 'Copié',
     },
 
-    // Shown when an action has no effect in the design preview (uploads, downloads, accounts)
+    // Shown when an action has no effect yet (uploads, downloads, accounts)
     'preview.notAvailable': {
-        en: 'This action is not available in the design preview.',
-        fr: "Cette action n'est pas disponible dans l'aperçu du design.",
+        en: 'This action is not available yet.',
+        fr: "Cette action n'est pas encore disponible.",
     },
 
     'dialog.close': {

@@ -24,6 +24,9 @@ export const SHORT_LISTEN_SECONDS = 1;
 
 // The public Arena starts with every option on
 const PUBLIC_SETUP: ComparisonSetup = { playInput: true, allowTie: true, shortListen: true };
+// The public Arena keeps the listening check on: a vote counts for the leaderboard.
+// The server must still refuse a public vote that comes before it.
+const PUBLIC_LOCKED: (keyof ComparisonSetup)[] = ['shortListen'];
 
 function nothingHeard(): Record<ArenaLane, number> {
     return { input: 0, a: 0, b: 0 };
@@ -52,6 +55,9 @@ export const useArenaStore = defineStore('arena', () => {
     const sending = ref(false);
     // A vote cast on the home page. The Arena sends it when it opens, as the first vote.
     const queuedVote = ref<{ roundId: string; choice: ArenaChoice } | null>(null);
+    // Counts the calls to openPublic and openStudy. An answer that arrives after a newer
+    // call changes nothing: the newer call owns the state.
+    let openCount = 0;
 
     const track = computed<PlayerTrack | null>(() => {
         const current = round.value;
@@ -70,6 +76,8 @@ export const useArenaStore = defineStore('arena', () => {
             ],
             peaks: current.peaks,
             docked: false,
+            // The clip repeats until the listener answers
+            loops: true,
         };
     });
 
@@ -137,6 +145,7 @@ export const useArenaStore = defineStore('arena', () => {
     }
 
     async function openPublic() {
+        const request = ++openCount;
         mode.value = 'public';
         study.value = null;
         setup.value = { ...PUBLIC_SETUP };
@@ -147,6 +156,9 @@ export const useArenaStore = defineStore('arena', () => {
             fetchArenaSession(),
             queued ? fetchRound(queued.roundId) : fetchNextRound(),
         ]);
+        if (request !== openCount) {
+            return;
+        }
         session.value = nextSession;
         startRound(nextRound);
         if (!queued) {
@@ -157,8 +169,14 @@ export const useArenaStore = defineStore('arena', () => {
         choice.value = queued.choice;
         sending.value = true;
         try {
-            reveal.value = await confirmVote(nextRound.id, queued.choice);
+            const answer = await confirmVote(nextRound.id, queued.choice);
+            if (request === openCount) {
+                reveal.value = answer;
+            }
         } catch (e: unknown) {
+            if (request !== openCount) {
+                return;
+            }
             // No round, so the page shows the error in place of the comparison
             startRound(null);
             throw e;
@@ -168,14 +186,37 @@ export const useArenaStore = defineStore('arena', () => {
     }
 
     async function openStudy(studyId: string) {
+        const request = ++openCount;
         mode.value = 'study';
         session.value = null;
         study.value = null;
         startRound(null);
         const next = await fetchListenerStudy(studyId);
+        if (request !== openCount) {
+            return;
+        }
         study.value = next;
         setup.value = next.setup;
         startRound(next.comparison);
+    }
+
+    function isLocked(option: keyof ComparisonSetup): boolean {
+        return mode.value === 'public' && PUBLIC_LOCKED.includes(option);
+    }
+
+    // Change one option of the setup. A pick or a lane that the new setup no longer allows
+    // goes back to the start: no pick, lane A.
+    async function setOption(option: keyof ComparisonSetup, value: boolean) {
+        if (isLocked(option)) {
+            return;
+        }
+        setup.value[option] = value;
+        if (choice.value === 'tie' && !setup.value.allowTie) {
+            choice.value = null;
+        }
+        if (!lanes.value.includes(lane.value)) {
+            await selectLane('a');
+        }
     }
 
     async function selectLane(next: ArenaLane) {
@@ -206,8 +247,6 @@ export const useArenaStore = defineStore('arena', () => {
             await player.toggle();
             return;
         }
-        // The clip repeats until the listener answers
-        player.setLoop(true);
         await player.load(track.value, lane.value);
     }
 
@@ -274,7 +313,6 @@ export const useArenaStore = defineStore('arena', () => {
     // Called when the listener leaves the Arena
     function leave() {
         stopClip();
-        player.setLoop(false);
     }
 
     return {
@@ -300,6 +338,8 @@ export const useArenaStore = defineStore('arena', () => {
         studyFinished,
         hasHeard,
         queueVote,
+        isLocked,
+        setOption,
         openPublic,
         openStudy,
         selectLane,

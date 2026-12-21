@@ -1,5 +1,7 @@
 // Fake model card endpoint backed by src/mocks/models.json.
-// Swapping it for a real HTTP call later only changes this file.
+// The researcher's own versions follow the shared copy in ./workspace: the Studio publishes,
+// unpublishes, creates and deletes them. Swapping it for a real HTTP call later only changes
+// this file.
 import mock from 'src/mocks/models.json';
 import audio from 'src/mocks/audio.json';
 import type { TrackId } from 'src/constants/datasets';
@@ -14,8 +16,39 @@ import {
 } from 'src/types/models';
 import type { SessionUser } from 'src/types/session';
 import { respond } from './respond';
+import { workspaceModel, workspaceOwner } from './workspace';
 
 type MockVersion = (typeof mock.versions)[number];
+
+// The researcher's version as the Studio has it now. A card created in the Studio is not in
+// the mock file: it gets the fields of a version without results.
+function workspaceVersion(versionId: string): MockVersion | undefined {
+    const known = mock.versions.find((v) => v.id === versionId);
+    const own = workspaceModel(versionId);
+    if (!own) {
+        // A version of the researcher that is not in the Studio was deleted
+        return known?.ownerEmail === workspaceOwner.email ? undefined : known;
+    }
+    const template = known ?? mock.versions.find((v) => v.values === null);
+    if (!template) {
+        throw new Error('The model mock has no version without results');
+    }
+    // The JSON types differ from version to version, as the mock file has null in some places
+    const version: MockVersion = {
+        ...template,
+        id: own.id,
+        model: own.name,
+        version: own.version,
+        team: known?.team ?? workspaceOwner.team,
+        ownerEmail: workspaceOwner.email,
+        visibility: own.visibility,
+        trackId: own.trackId,
+        updatedAt: own.updatedAt,
+        // Only a published version has a place on the leaderboard
+        rank: own.visibility === 'published' ? template.rank : null,
+    } as MockVersion;
+    return version;
+}
 
 // The mock file holds the Noise results of each version
 const STORED_SCOPE = 'noise';
@@ -101,7 +134,7 @@ export async function fetchModelCard(
     scopeId: string | null,
     viewer: SessionUser | null,
 ): Promise<ModelCard | null> {
-    const version = mock.versions.find((v) => v.id === versionId);
+    const version = workspaceVersion(versionId);
     if (!version) {
         return await respond(null);
     }

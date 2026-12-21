@@ -26,9 +26,11 @@ export const useStudioStore = defineStore('studio', () => {
         }
     }
 
-    // The three Studio pages share the data: the first one loads it
+    // The three Studio pages share the data. Each visit loads it again, as the account page
+    // can change it (API keys, published versions, studies). The last data stays on the page
+    // during the load.
     async function ensureLoaded() {
-        if (!studio.value && !loading.value) {
+        if (!loading.value) {
             await load();
         }
     }

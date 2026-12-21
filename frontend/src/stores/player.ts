@@ -24,6 +24,9 @@ export interface PlayerTrack {
     // true: the player bar at the bottom of the window shows the clip.
     // false: the clip has its own player on the page (home, datasets, Arena).
     docked: boolean;
+    // true: the clip repeats until the listener answers (home round, Arena). The loop is the
+    // clip's and not the listener's: it goes off again when another clip replaces this one.
+    loops?: boolean;
 }
 
 // Global audio player. The audio element lives here, so only one clip plays at a time and
@@ -40,6 +43,9 @@ export const usePlayerStore = defineStore('player', () => {
     const duration = ref(0);
     const muted = ref(false);
     const loop = ref(false);
+    // The last time the browser refused to play a clip (autoplay blocked, file missing).
+    // The layout shows it to the listener.
+    const playError = ref<Error | null>(null);
 
     const progress = computed(() => (duration.value > 0 ? currentTime.value / duration.value : 0));
     const queueIndex = computed(() => queue.value.findIndex((t) => t.id === track.value?.id));
@@ -70,6 +76,19 @@ export const usePlayerStore = defineStore('player', () => {
     audio.addEventListener('play', () => (isPlaying.value = true));
     audio.addEventListener('pause', () => (isPlaying.value = false));
 
+    // An interrupted play is normal: a newer clip or version took its place, and it plays.
+    // Any other refusal goes to `playError`, so a caller that does not wait still reports it.
+    async function play() {
+        try {
+            await audio.play();
+        } catch (e: unknown) {
+            if (e instanceof DOMException && e.name === 'AbortError') {
+                return;
+            }
+            playError.value = e instanceof Error ? e : new Error(String(e));
+        }
+    }
+
     function urlFor(next: PlayerTrack, key: SourceKey): string {
         const source = next.sources.find((s) => s.key === key);
         if (!source) {
@@ -85,6 +104,11 @@ export const usePlayerStore = defineStore('player', () => {
         if (startKey === undefined) {
             throw new Error(`Clip "${next.id}" has no audio`);
         }
+        if (next.loops) {
+            setLoop(true);
+        } else if (track.value?.loops) {
+            setLoop(false);
+        }
         track.value = next;
         queue.value = list;
         sourceKey.value = startKey;
@@ -93,12 +117,12 @@ export const usePlayerStore = defineStore('player', () => {
         // A new clip starts at 0, not where a previous switch meant to go
         pendingSeek = null;
         audio.src = urlFor(next, startKey);
-        await audio.play();
+        await play();
     }
 
     async function toggle() {
         if (audio.paused) {
-            await audio.play();
+            await play();
         } else {
             audio.pause();
         }
@@ -110,6 +134,9 @@ export const usePlayerStore = defineStore('player', () => {
 
     // Stop and forget the clip: the player bar closes
     function unload() {
+        if (track.value?.loops) {
+            setLoop(false);
+        }
         audio.pause();
         audio.removeAttribute('src');
         track.value = null;
@@ -150,7 +177,7 @@ export const usePlayerStore = defineStore('player', () => {
         currentTime.value = position;
         audio.src = urlFor(track.value, key);
         if (wasPlaying) {
-            await audio.play();
+            await play();
         }
     }
 
@@ -192,6 +219,7 @@ export const usePlayerStore = defineStore('player', () => {
         progress,
         muted,
         loop,
+        playError,
         hasPrevious,
         hasNext,
         load,
