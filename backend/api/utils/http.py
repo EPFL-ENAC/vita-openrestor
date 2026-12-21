@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 from typing import TypeVar
 
-import requests
+import httpx2
 from pydantic import BaseModel, ValidationError
 
 ResponseModelT = TypeVar("ResponseModelT", bound=BaseModel)
@@ -17,19 +17,13 @@ def fetch_validated_json(
     params: Mapping[str, RequestParamValue] | None = None,
     headers: Mapping[str, str] | None = None,
 ) -> ResponseModelT:
-    if headers is None:
-        response = requests.get(
-            url,
-            params=params,
-            timeout=timeout_seconds,
-        )
-    else:
-        response = requests.get(
-            url,
-            params=params,
-            headers=headers,
-            timeout=timeout_seconds,
-        )
+    response = httpx2.get(
+        url,
+        params=params,
+        headers=headers,
+        timeout=timeout_seconds,
+        follow_redirects=True,
+    )
     response.raise_for_status()
     try:
         return model.model_validate(response.json())
@@ -46,19 +40,13 @@ def post_validated_json(
     malformed_payload_message: str,
     headers: Mapping[str, str] | None = None,
 ) -> ResponseModelT:
-    if headers is None:
-        response = requests.post(
-            url,
-            json=json_body,
-            timeout=timeout_seconds,
-        )
-    else:
-        response = requests.post(
-            url,
-            json=json_body,
-            headers=headers,
-            timeout=timeout_seconds,
-        )
+    response = httpx2.post(
+        url,
+        json=json_body,
+        headers=headers,
+        timeout=timeout_seconds,
+        follow_redirects=True,
+    )
     response.raise_for_status()
     try:
         return model.model_validate(response.json())

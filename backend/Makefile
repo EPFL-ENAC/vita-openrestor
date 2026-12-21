@@ -26,3 +26,6 @@ lint:
 
 format:
 	uvx lefthook run pre-commit --command backend-format --all-files
+
+audit:
+	uv audit --frozen

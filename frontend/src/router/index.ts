@@ -1,4 +1,4 @@
-import { defineRouter } from '#q-app/wrappers';
+import { defineRouter } from '#q-app';
 import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router';
 import routes from './routes';
 import { useAuthStore } from 'src/stores/auth';
@@ -7,7 +7,7 @@ import { useAuthStore } from 'src/stores/auth';
 export const AFTER_SIGNIN_ROUTE = 'studio-models';
 
 export default defineRouter(function ({ store }) {
-    const createHistory = process.env.SERVER ? createMemoryHistory : createWebHistory;
+    const createHistory = import.meta.env.QUASAR_SERVER ? createMemoryHistory : createWebHistory;
 
     const router = createRouter({
         // A link to a section (#api-and-cli) scrolls to it, below the fixed top navigation
@@ -24,7 +24,7 @@ export default defineRouter(function ({ store }) {
             return { left: 0, top: 0 };
         },
         routes,
-        history: createHistory(process.env.VUE_ROUTER_BASE),
+        history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
     });
 
     // Fails closed: a route needs a sign-in unless its meta marks it public.

@@ -6,7 +6,7 @@ download section _(WIP — repository is an initialized skeleton)_.
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/) — Python package/project manager
-- [npm](https://docs.npmjs.com/) — Node.js package manager
+- [Node.js](https://nodejs.org/) 24 or later, with [npm](https://docs.npmjs.com/)
 - [Docker](https://docs.docker.com/) — for PostgreSQL
 - Make
 
@@ -44,6 +44,16 @@ Alternatively, you can run the backend, database, and frontend in a single comma
 ```bash
 make run-all
 ```
+
+### Lighthouse
+
+```bash
+make lighthouse
+```
+
+This command builds the frontend and runs Lighthouse three times on the built home page.
+Lighthouse needs Google Chrome on your computer. The HTML and JSON reports go to
+`frontend/.lighthouseci/reports`.
 
 ## Project structure
 

@@ -1,34 +1,38 @@
-#!/bin/bash
+#!/bin/sh
+set -eu
 
 # the goal of this script is to inject environment variables into the frontend
-# by creating a javascript file that will be injected in the boot file
-WWW_DIR=/app
-ENV_PATH="${WWW_DIR}/env.js"
-# Create the file
-echo -n "window.env = {" > "${ENV_PATH}"
-COMMA=""
-for envrow in $(printenv); do
-  IFS='=' read -r key value <<< "${envrow}"
-  case "${key}" in
-    "API_URL" | "API_PATH" | "KEYCLOAK_URL" | "KEYCLOAK_REALM" | "AUTH_CLIENT_ID" | "SENTRY_ENVIRONMENT" | "SENTRY_RATE")
-      echo -n "${COMMA}" >> "${ENV_PATH}"
-      echo -n "${key}: '${value}'" >> "${ENV_PATH}"
-      COMMA=","
-      ;;
-    *)
-      # ignore the key
-      ;;
-  esac
-done
-echo "};" >> "${ENV_PATH}"
+# by creating a javascript file that will be injected in the boot file.
+# The image runs without privileges, so the generated files go to /tmp:
+# nginx.conf serves /env.js and includes the headers from there.
+ENV_PATH=/tmp/env.js
+HEADERS_PATH=/tmp/security-headers.conf
 
-# Fill the origins in the Content-Security-Policy. The defaults match src/boot/api.ts.
-API_ORIGIN=$(printf '%s' "${API_URL}" | grep -oE '^https?://[^/]+' || true)
-KEYCLOAK_ORIGIN=$(printf '%s' "${KEYCLOAK_URL:-https://enac-it-sso2.epfl.ch}" | grep -oE '^https?://[^/]+')
+# Escape backslashes and single quotes for a JavaScript string in single quotes.
+js_escape() {
+  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e "s/'/\\\\'/g"
+}
+
+{
+  printf 'window.env = {'
+  COMMA=""
+  for key in API_URL API_PATH KEYCLOAK_URL KEYCLOAK_REALM AUTH_CLIENT_ID SENTRY_ENVIRONMENT SENTRY_RATE; do
+    if value=$(printenv "${key}"); then
+      printf "%s%s: '%s'" "${COMMA}" "${key}" "$(js_escape "${value}")"
+      COMMA=","
+    fi
+  done
+  printf '};\n'
+} > "${ENV_PATH}"
+
+# Fill the origins in the Content-Security-Policy from the environment only.
+# An origin stays empty when its URL is not set, and the policy then does not allow it.
+API_ORIGIN=$(printf '%s' "${API_URL:-}" | grep -oE '^https?://[^/]+' || true)
+KEYCLOAK_ORIGIN=$(printf '%s' "${KEYCLOAK_URL:-}" | grep -oE '^https?://[^/]+' || true)
 export API_ORIGIN KEYCLOAK_ORIGIN
 envsubst '${API_ORIGIN} ${KEYCLOAK_ORIGIN}' \
   < /etc/nginx/security-headers.conf.template \
-  > /etc/nginx/security-headers.conf
+  > "${HEADERS_PATH}"
 
-# execute the web server
-nginx -g 'daemon off;'
+# execute the web server as PID 1, so that it receives the stop signals
+exec nginx -g 'daemon off;'
