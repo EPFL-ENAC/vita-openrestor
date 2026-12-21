@@ -138,7 +138,7 @@ export const studioMessages = {
     },
     'studio.card.about.published': {
         en: 'On the public leaderboard. Anyone can hear it and vote.',
-        fr: "Dans le classement public. Tout le monde peut l'écouter et voter.",
+        fr: "Dans le Leaderboard public. Tout le monde peut l'écouter et voter.",
     },
     'studio.card.about.private': {
         en: 'Results are in. Only you can see this card.',
@@ -286,7 +286,7 @@ export const studioMessages = {
     },
     'studio.action.getDataset': {
         en: 'Get the dataset',
-        fr: 'Obtenir le jeu de données',
+        fr: 'Obtenir le Dataset',
     },
     'studio.action.publish': {
         en: 'Publish',
@@ -378,7 +378,7 @@ export const studioMessages = {
     },
     'studio.publish.subtitle': {
         en: 'Complete results join the public leaderboard.',
-        fr: 'Les résultats complets rejoignent le classement public.',
+        fr: 'Les résultats complets rejoignent le Leaderboard public.',
     },
     'studio.publish.complete': {
         en: 'Complete results',
@@ -670,7 +670,7 @@ export const studioMessages = {
     },
     'studio.studies.help.separate.title': {
         en: 'Separate from the leaderboard',
-        fr: 'Séparé du classement',
+        fr: 'Séparé du Leaderboard',
     },
     'studio.studies.help.separate.text': {
         en: 'Study votes never change public ratings. Only votes in the public Arena do.',
@@ -747,8 +747,8 @@ export const studioMessages = {
         fr: 'Aucune clé active. Générez-en une pour vos scripts.',
     },
     'studio.keys.note': {
-        en: 'The key itself is shown once, right after you generate it. Preview only: no real key is created or stored.',
-        fr: "La clé elle-même s'affiche une seule fois, juste après sa génération. Aperçu seulement : aucune clé réelle n'est créée ni conservée.",
+        en: 'The key itself is shown once, right after you generate it.',
+        fr: "La clé elle-même s'affiche une seule fois, juste après sa génération.",
     },
     'studio.keys.use.title': {
         en: 'Use a key from your terminal',
@@ -757,10 +757,6 @@ export const studioMessages = {
     'studio.keys.use.text': {
         en: 'Check your restored audio locally, then upload it to a private model card.',
         fr: 'Vérifiez votre audio restauré en local, puis envoyez-le vers une fiche de modèle privée.',
-    },
-    'studio.keys.use.note': {
-        en: 'Illustrative commands only. The API and command-line tool are not implemented in this preview.',
-        fr: "Commandes données à titre d'exemple. L'API et l'outil en ligne de commande ne sont pas implémentés dans cet aperçu.",
     },
     'studio.keys.help.title': {
         en: 'What a key can do',

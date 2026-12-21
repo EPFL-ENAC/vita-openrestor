@@ -5,14 +5,7 @@
             <h1 class="text-display-lg">{{ t('signin.pitch.title') }}</h1>
         </div>
 
-        <waveform-bars
-            class="pitch-panel__waveform"
-            :peaks="PITCH_WAVEFORM_PEAKS"
-            :progress="PITCH_WAVEFORM_PROGRESS"
-            :height="PITCH_WAVEFORM_HEIGHT"
-            played="accent"
-            rest="idle"
-        />
+        <span class="pitch-panel__waveform" :style="waveformStyle" aria-hidden="true" />
 
         <ol class="pitch-panel__steps column no-wrap">
             <li
@@ -32,16 +25,19 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import WaveformBars from 'components/WaveformBars.vue';
-import {
-    PITCH_WAVEFORM_HEIGHT,
-    PITCH_WAVEFORM_PEAKS,
-    PITCH_WAVEFORM_PROGRESS,
-} from './pitchWaveform';
+import waveform from 'assets/illustrations/pitch-waveform.svg';
 
 // The left half of the sign-in page: what a private studio is for, in four steps.
 // The panel keeps the dark colors in both themes (class theme-dark).
 const { t } = useI18n();
+
+// The waveform of the design is a picture: the SVG cuts the bars out of a background that
+// is red for the played part and grey after it, so both colors come from the theme.
+// Quoted: Vite inlines small SVGs as data URLs that contain quotes.
+const waveformStyle = {
+    maskImage: `url("${waveform}")`,
+    WebkitMaskImage: `url("${waveform}")`,
+};
 
 const steps = computed(() => [
     t('signin.pitch.step1'),
@@ -62,9 +58,22 @@ const steps = computed(() => [
         gap: var(--or-space-16);
     }
 
+    // 133 bars, 2 px wide and 4 px apart. The first 48 are the played part: the color
+    // changes in the gap after bar 48, at x = 191 of 530.
     &__waveform {
-        width: 532px;
+        display: block;
+        width: 530px;
         max-width: 100%;
+        height: 72px;
+        background: linear-gradient(
+            to right,
+            var(--or-wave-played) calc(100% * 191 / 530),
+            var(--or-wave-idle) calc(100% * 191 / 530)
+        );
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
     }
 
     &__steps {

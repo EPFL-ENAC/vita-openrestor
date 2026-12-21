@@ -1,12 +1,10 @@
 // Fake Studio endpoints backed by src/mocks/studio.json.
-// The preview has no server, so this module also keeps what a server would keep: a copy of
-// the mock file that the calls below change. The copy lives in memory only, so a page reload
-// starts again from the mock file. Each call answers with the whole Studio, as one request
-// then serves a whole page. Swapping the calls for real HTTP calls later only changes this file.
-import audio from 'src/mocks/audio.json';
+// The preview has no server: the calls below change the shared copy in ./workspace, which the
+// account, model card, leaderboard, share and Arena mocks also read. Each call answers with
+// the whole Studio, as one request then serves a whole page. Swapping the calls for real HTTP
+// calls later only changes this file.
 import mock from 'src/mocks/studio.json';
 import type {
-    ApiKey,
     DraftFile,
     ListeningStudy,
     ModelCardDraft,
@@ -18,54 +16,21 @@ import type {
     StudioSummary,
 } from 'src/types/studio';
 import { respond } from './respond';
-
-// The mock file writes "today" for a date that the design shows as today
-const TODAY = 'today';
+import {
+    addApiKey,
+    addSharedLink,
+    findModel,
+    findStudy,
+    previewAudio,
+    removeApiKey,
+    stopStudy,
+    todayIso,
+    unpublish,
+    workspace as state,
+} from './workspace';
 
 // Ratings count up to this many choices before a study has a score
 const CHOICES_FOR_SCORE = 3;
-
-function todayIso(): string {
-    const now = new Date();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    return `${now.getFullYear()}-${month}-${day}`;
-}
-
-function resolveDate(value: string): string {
-    return value === TODAY ? todayIso() : value;
-}
-
-const previewAudio = { input: audio.degraded, restored: audio.restored };
-
-const state = {
-    models: mock.models.map(
-        (model): StudioModel => ({
-            ...model,
-            trackId: model.trackId as StudioModel['trackId'],
-            updatedAt: resolveDate(model.updatedAt),
-            visibility: model.visibility as StudioModel['visibility'],
-            coverage: model.coverage as StudioModel['coverage'],
-            preview: model.preview && { ...model.preview, audio: previewAudio },
-        }),
-    ),
-    studies: mock.studies.map(
-        (study): ListeningStudy => ({
-            ...study,
-            status: study.status as ListeningStudy['status'],
-            createdAt: resolveDate(study.createdAt),
-        }),
-    ),
-    apiKeys: mock.apiKeys.map(
-        (key): ApiKey => ({
-            ...key,
-            createdAt: resolveDate(key.createdAt),
-            lastUsedAt: key.lastUsedAt && resolveDate(key.lastUsedAt),
-        }),
-    ),
-    // Number of the last key, for the name of the next one
-    lastKeyNumber: mock.apiKeys.length,
-};
 
 const cardDraft: ModelCardDraft = {
     ...mock.cardDraft,
@@ -107,31 +72,6 @@ function answer(): Promise<Studio> {
         opponents: mock.opponents,
         cardDraft,
     });
-}
-
-function findModel(id: string): StudioModel {
-    const model = state.models.find((m) => m.id === id);
-    if (!model) {
-        throw new Error(`Unknown model version "${id}"`);
-    }
-    return model;
-}
-
-function findStudy(id: string): ListeningStudy {
-    const study = state.studies.find((s) => s.id === id);
-    if (!study) {
-        throw new Error(`Unknown listening study "${id}"`);
-    }
-    return study;
-}
-
-// A study that stops (closed or removed) no longer counts as active on its model card.
-// The card can be gone already: a study outlives a deleted card as a closed study.
-function releaseStudy(study: ListeningStudy) {
-    const model = state.models.find((m) => m.id === study.model.id);
-    if (study.status === 'active' && model) {
-        model.activeStudies -= 1;
-    }
 }
 
 // Eight hexadecimal digits in two groups, like the ids of the design (7c41-e2)
@@ -203,21 +143,19 @@ export async function publishModel(id: string, links: PublishLinks): Promise<Stu
 
 // POST /me/studio/models/:id/unpublish: the version leaves the leaderboard, its votes stay
 export async function unpublishModel(id: string): Promise<Studio> {
-    const model = findModel(id);
-    model.visibility = 'private';
-    model.rank = null;
+    unpublish(id);
     return await answer();
 }
 
 // DELETE /me/studio/models/:id: also closes the studies of the version, as their links stop
 export async function deleteModel(id: string): Promise<Studio> {
     findModel(id);
-    state.models = state.models.filter((m) => m.id !== id);
     for (const study of state.studies) {
         if (study.model.id === id) {
-            study.status = 'closed';
+            stopStudy(study);
         }
     }
+    state.models = state.models.filter((m) => m.id !== id);
     return await answer();
 }
 
@@ -250,42 +188,36 @@ export async function createStudy(
     state.studies = [study, ...state.studies];
     model.shared = true;
     model.activeStudies += 1;
+    addSharedLink({
+        id: `link-${study.id}`,
+        kind: 'study',
+        name: study.name,
+        url: `/arena?study=${study.id}`,
+    });
     return { studio: await answer(), studyId: study.id };
 }
 
 // POST /me/studio/studies/:id/close: the link stops accepting votes
 export async function closeStudy(id: string): Promise<Studio> {
-    const study = findStudy(id);
-    releaseStudy(study);
-    study.status = 'closed';
+    stopStudy(findStudy(id));
     return await answer();
 }
 
 // DELETE /me/studio/studies/:id
 export async function removeStudy(id: string): Promise<Studio> {
-    releaseStudy(findStudy(id));
+    stopStudy(findStudy(id));
     state.studies = state.studies.filter((s) => s.id !== id);
     return await answer();
 }
 
 // POST /me/api-keys
 export function generateApiKey(): Promise<Studio> {
-    state.lastKeyNumber += 1;
-    const key: ApiKey = {
-        id: `key-${state.lastKeyNumber}`,
-        name: `preview-key-${state.lastKeyNumber}`,
-        createdAt: todayIso(),
-        lastUsedAt: null,
-    };
-    state.apiKeys = [key, ...state.apiKeys];
+    addApiKey();
     return answer();
 }
 
 // DELETE /me/api-keys/:id
 export async function revokeApiKey(id: string): Promise<Studio> {
-    if (!state.apiKeys.some((k) => k.id === id)) {
-        throw new Error(`Unknown API key "${id}"`);
-    }
-    state.apiKeys = state.apiKeys.filter((k) => k.id !== id);
+    removeApiKey(id);
     return await answer();
 }

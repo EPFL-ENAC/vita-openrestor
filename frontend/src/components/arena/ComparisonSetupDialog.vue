@@ -21,7 +21,8 @@
                     :model-value="arena.setup[option]"
                     :label="t(`arena.setupDialog.${option}.title`)"
                     hide-label
-                    @update:model-value="(value) => (arena.setup[option] = value)"
+                    :disabled="arena.isLocked(option)"
+                    @update:model-value="(value) => arena.setOption(option, value)"
                 />
             </div>
         </div>

@@ -263,7 +263,7 @@ export const accountMessages = {
     },
     'account.data.unpublish.description': {
         en: 'It leaves the leaderboard and goes back to private. Its votes are kept.',
-        fr: 'Il quitte le classement et redevient privé. Ses votes sont conservés.',
+        fr: 'Il quitte le Leaderboard et redevient privé. Ses votes sont conservés.',
     },
     'account.data.unpublish.action': {
         en: 'Unpublish',

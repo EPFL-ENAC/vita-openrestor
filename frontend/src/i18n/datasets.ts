@@ -6,11 +6,11 @@ import type { Messages } from './types';
 export const datasetsMessages = {
     'datasets.title': {
         en: 'Datasets',
-        fr: 'Jeux de données',
+        fr: 'Datasets',
     },
     'datasets.intro': {
         en: 'Three datasets of 30-second excerpts. Restore the Test split for listening submissions and compute metrics locally on the separate Evaluation split.',
-        fr: "Trois jeux de données d'extraits de 30 secondes. Restaurez la partition Test pour les soumissions d'écoute et calculez les métriques en local sur la partition Evaluation, qui est séparée.",
+        fr: "Trois Datasets d'extraits de 30 secondes. Restaurez la partition Test pour les soumissions d'écoute et calculez les métriques en local sur la partition Evaluation, qui est séparée.",
     },
     'datasets.runLocally': {
         en: 'Run and score locally',
@@ -22,11 +22,11 @@ export const datasetsMessages = {
     },
     'datasets.loading': {
         en: 'Loading the datasets…',
-        fr: 'Chargement des jeux de données…',
+        fr: 'Chargement des Datasets…',
     },
     'datasets.loadError': {
         en: 'The datasets did not load.',
-        fr: "Les jeux de données n'ont pas pu être chargés.",
+        fr: "Les Datasets n'ont pas pu être chargés.",
     },
     'datasets.retry': {
         en: 'Try again',
@@ -34,17 +34,17 @@ export const datasetsMessages = {
     },
     'datasets.empty': {
         en: 'No dataset is published yet.',
-        fr: "Aucun jeu de données n'est encore publié.",
+        fr: "Aucun Dataset n'est encore publié.",
     },
 
     // Comparison table
     'datasets.table.label': {
         en: 'The datasets compared',
-        fr: 'Comparaison des jeux de données',
+        fr: 'Comparaison des Datasets',
     },
     'datasets.table.dataset': {
         en: 'Dataset',
-        fr: 'Jeu de données',
+        fr: 'Dataset',
     },
     'datasets.table.tracks': {
         en: 'Tracks',
@@ -118,7 +118,7 @@ export const datasetsMessages = {
     // Dataset card: heading and facts
     'datasets.card.number': {
         en: 'Dataset {number}',
-        fr: 'Jeu de données {number}',
+        fr: 'Dataset {number}',
     },
     'datasets.card.version': {
         en: 'version {version}',
@@ -362,7 +362,7 @@ export const datasetsMessages = {
     // Download actions of a card
     'datasets.actions.downloadDataset': {
         en: 'Download dataset',
-        fr: 'Télécharger le jeu de données',
+        fr: 'Télécharger le Dataset',
     },
     'datasets.actions.sampleZip': {
         en: 'Sample ZIP',
@@ -374,7 +374,7 @@ export const datasetsMessages = {
     },
     'datasets.note': {
         en: 'Download dataset gives you a terminal command to copy (full set {size}, requires Python). The sample ZIP downloads directly: one clean/degraded Validation pair.',
-        fr: "« Télécharger le jeu de données » vous donne une commande de terminal à copier (ensemble complet de {size}, Python requis). Le ZIP d'exemple se télécharge directement : une paire propre/dégradée de la partition Validation.",
+        fr: "« Télécharger le Dataset » vous donne une commande de terminal à copier (ensemble complet de {size}, Python requis). Le ZIP d'exemple se télécharge directement : une paire propre/dégradée de la partition Validation.",
     },
 
     // Live Real: the clips are rebuilt on the user's machine
@@ -384,7 +384,7 @@ export const datasetsMessages = {
     },
     'datasets.rebuild.text': {
         en: 'The clips are rebuilt on your machine from the Internet Archive recordings. Download dataset gives you the terminal command to copy for each split. Requires Python 3 and FFmpeg.',
-        fr: "Les extraits sont reconstruits sur votre machine à partir des enregistrements de l'Internet Archive. « Télécharger le jeu de données » vous donne la commande de terminal à copier pour chaque partition. Python 3 et FFmpeg sont requis.",
+        fr: "Les extraits sont reconstruits sur votre machine à partir des enregistrements de l'Internet Archive. « Télécharger le Dataset » vous donne la commande de terminal à copier pour chaque partition. Python 3 et FFmpeg sont requis.",
     },
     'datasets.rebuild.listen': {
         en: 'Listen on Internet Archive',

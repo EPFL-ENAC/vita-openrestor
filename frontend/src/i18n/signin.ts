@@ -25,7 +25,7 @@ export const signinMessages = {
     },
     'signin.pitch.step4': {
         en: 'Publish a version to the leaderboard when it is ready.',
-        fr: 'Publiez une version dans le classement quand elle est prête.',
+        fr: 'Publiez une version dans le Leaderboard quand elle est prête.',
     },
 
     'signin.create.title': {
@@ -105,14 +105,6 @@ export const signinMessages = {
         fr: 'avis de confidentialité',
     },
 
-    'signin.or': {
-        en: 'or',
-        fr: 'ou',
-    },
-    'signin.demo': {
-        en: 'Try it with a demo account',
-        fr: 'Essayer avec un compte de démonstration',
-    },
     'signin.forgot': {
         en: 'Forgot your password?',
         fr: 'Mot de passe oublié ?',

@@ -1,7 +1,11 @@
 <template>
-    <div class="docs-layout row no-wrap items-stretch">
-        <side-nav class="gt-sm" :label="t('docs.navLabel')" :groups="groups" />
-        <router-view class="col" />
+    <div class="docs-layout column no-wrap">
+        <!-- Small screens have no room for the side navigation: the links go on one row -->
+        <side-nav class="lt-md" compact :label="t('docs.navLabel')" :groups="groups" />
+        <div class="row no-wrap items-stretch col-grow">
+            <side-nav class="gt-sm" :label="t('docs.navLabel')" :groups="groups" />
+            <router-view class="col" />
+        </div>
     </div>
 </template>
 

@@ -42,6 +42,7 @@
                 <app-icon name="headphones" :size="16" />
                 <span>{{ t('nav.points', { points: auth.user.listenerPoints }) }}</span>
             </router-link>
+            <language-toggle />
             <theme-toggle />
             <router-link
                 :to="{ name: 'account' }"
@@ -52,6 +53,7 @@
             </router-link>
         </div>
         <div v-else class="top-nav__account row no-wrap items-center">
+            <language-toggle />
             <theme-toggle />
             <app-button
                 variant="ghost"
@@ -82,6 +84,13 @@
                             t(link.labelKey)
                         }}</q-item-section>
                     </q-item>
+                    <!-- The account page has its Sign out button in a side navigation that
+                         small screens hide -->
+                    <q-item v-if="auth.user" v-close-popup clickable @click="signOut">
+                        <q-item-section class="text-label-lg">{{
+                            t('account.signOut')
+                        }}</q-item-section>
+                    </q-item>
                 </q-list>
             </q-menu>
         </icon-button>
@@ -99,6 +108,7 @@ import AppIcon from 'components/AppIcon.vue';
 import AppInput from 'components/AppInput.vue';
 import IconButton from 'components/IconButton.vue';
 import UserAvatar from 'components/UserAvatar.vue';
+import LanguageToggle from 'components/layout/LanguageToggle.vue';
 import ThemeToggle from 'components/layout/ThemeToggle.vue';
 import { useAuthStore } from 'src/stores/auth';
 
@@ -129,6 +139,11 @@ const query = ref('');
 async function search() {
     await router.push({ name: 'leaderboard', query: { find: query.value.trim() } });
     query.value = '';
+}
+
+async function signOut() {
+    await auth.signOut();
+    await router.push({ name: 'home' });
 }
 </script>
 

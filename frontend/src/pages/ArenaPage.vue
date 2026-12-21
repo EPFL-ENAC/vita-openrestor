@@ -97,7 +97,11 @@ function toError(e: unknown): Error {
     return e instanceof Error ? e : new Error(String(e));
 }
 
+// Counts the loads: when ?study changes during a load, only the newest load shows its result
+let loadCount = 0;
+
 async function load() {
+    const request = ++loadCount;
     loading.value = true;
     loadError.value = null;
     try {
@@ -107,9 +111,13 @@ async function load() {
             await arena.openStudy(studyId.value);
         }
     } catch (e: unknown) {
-        loadError.value = toError(e);
+        if (request === loadCount) {
+            loadError.value = toError(e);
+        }
     } finally {
-        loading.value = false;
+        if (request === loadCount) {
+            loading.value = false;
+        }
     }
 }
 

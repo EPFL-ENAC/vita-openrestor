@@ -30,9 +30,6 @@
         <docs-section id="contact-and-citation" :title="t('docs.about.contact.title')">
             <docs-rows :rows="contactRows" />
             <code-block :code="CITATION" />
-            <info-note :title="t('docs.about.preview.title')">
-                {{ t('docs.about.preview.text') }}
-            </info-note>
         </docs-section>
     </docs-article>
 </template>
@@ -41,7 +38,6 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CodeBlock from 'components/CodeBlock.vue';
-import InfoNote from 'components/InfoNote.vue';
 import DocsArticle from 'components/docs/DocsArticle.vue';
 import DocsRows, { type DocsRow } from 'components/docs/DocsRows.vue';
 import DocsSection from 'components/docs/DocsSection.vue';

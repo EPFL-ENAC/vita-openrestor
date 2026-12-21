@@ -76,7 +76,8 @@
                     {{ t('leaderboard.state.empty') }}
                 </p>
             </div>
-            <leaderboard-legend :show-metrics="board.visibleMetrics.length > 0" />
+            <!-- A dataset without objective metrics has no chips and no arrows to explain -->
+            <leaderboard-legend v-if="board.visibleMetrics.length > 0" />
         </template>
     </div>
 </template>

@@ -26,7 +26,7 @@ export const modelMessages = {
     },
     'model.notFound.back': {
         en: 'Back to the leaderboard',
-        fr: 'Retour au classement',
+        fr: 'Retour au Leaderboard',
     },
 
     // Bar that only the owner of the version sees
@@ -57,7 +57,7 @@ export const modelMessages = {
     },
     'model.breadcrumb.leaderboard': {
         en: 'Leaderboard',
-        fr: 'Classement',
+        fr: 'Leaderboard',
     },
 
     'model.badge.published': {
@@ -100,7 +100,7 @@ export const modelMessages = {
     },
     'model.stat.rankNone': {
         en: 'not on the public leaderboard',
-        fr: 'hors du classement public',
+        fr: 'hors du Leaderboard public',
     },
     'model.stat.preference': {
         en: 'Preference',
@@ -300,7 +300,7 @@ export const modelMessages = {
     },
     'model.about.dataset': {
         en: 'Dataset',
-        fr: 'Jeu de données',
+        fr: 'Dataset',
     },
     'model.about.datasetValue': {
         en: '{dataset} v{version}',

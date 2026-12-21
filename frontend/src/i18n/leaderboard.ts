@@ -7,7 +7,7 @@ import type { Messages } from './types';
 export const leaderboardMessages = {
     'leaderboard.title': {
         en: 'Leaderboard',
-        fr: 'Classement',
+        fr: 'Leaderboard',
     },
     'leaderboard.lead': {
         en: 'Published model versions, ranked by blind A/B listening. Metrics computed on the Evaluation split sit alongside for reference.',
@@ -15,16 +15,16 @@ export const leaderboardMessages = {
     },
     'leaderboard.openWorkspace': {
         en: 'My leaderboard',
-        fr: 'Mon classement',
+        fr: 'Mon Leaderboard',
     },
 
     'leaderboard.workspace.title': {
         en: 'My leaderboard',
-        fr: 'Mon classement',
+        fr: 'Mon Leaderboard',
     },
     'leaderboard.workspace.lead': {
         en: 'Your model versions next to results from the public leaderboard. Private versions are visible only to you.',
-        fr: 'Vos versions de modèles à côté des résultats du classement public. Les versions privées ne sont visibles que par vous.',
+        fr: 'Vos versions de modèles à côté des résultats du Leaderboard public. Les versions privées ne sont visibles que par vous.',
     },
 
     'leaderboard.filters.track': {
@@ -129,11 +129,11 @@ export const leaderboardMessages = {
     },
     'leaderboard.note.overall': {
         en: 'This view weights all {count} classes equally; it needs complete results from the same dataset release and metric pack.',
-        fr: 'Cette vue donne le même poids aux {count} classes. Elle demande des résultats complets pour la même version du jeu de données et le même lot de métriques.',
+        fr: 'Cette vue donne le même poids aux {count} classes. Elle demande des résultats complets pour la même version du Dataset et le même lot de métriques.',
     },
     'leaderboard.note.overallHint': {
         en: 'Choose Overall to weight all {count} classes equally; it needs complete results from the same dataset release and metric pack.',
-        fr: 'Choisissez Global pour donner le même poids aux {count} classes. Cette vue demande des résultats complets pour la même version du jeu de données et le même lot de métriques.',
+        fr: 'Choisissez Global pour donner le même poids aux {count} classes. Cette vue demande des résultats complets pour la même version du Dataset et le même lot de métriques.',
     },
 
     'leaderboard.group.listening': {
@@ -211,14 +211,10 @@ export const leaderboardMessages = {
         en: '↓ lower is better',
         fr: '↓ plus bas, c’est mieux',
     },
-    'leaderboard.legend.fictional': {
-        en: 'Built-in model scores are fictional. Preference illustrates the rating from blind A/B choices.',
-        fr: "Les scores des modèles intégrés sont fictifs. La préférence illustre la note issue des choix A/B à l'aveugle.",
-    },
 
     'leaderboard.state.loading': {
         en: 'Loading the leaderboard…',
-        fr: 'Chargement du classement…',
+        fr: 'Chargement du Leaderboard…',
     },
     'leaderboard.state.empty': {
         en: 'No model version matches this selection.',
@@ -226,7 +222,7 @@ export const leaderboardMessages = {
     },
     'leaderboard.state.error': {
         en: 'The leaderboard did not load.',
-        fr: "Le classement ne s'est pas chargé.",
+        fr: "Le Leaderboard ne s'est pas chargé.",
     },
     'leaderboard.state.retry': {
         en: 'Try again',

@@ -1,4 +1,6 @@
 // Fake leaderboard endpoints backed by src/mocks/leaderboard.json.
+// The researcher's own versions follow the shared copy in ./workspace: a version published
+// or unpublished in the Studio joins or leaves the public board.
 // Swapping them for real HTTP calls later only changes this file.
 //
 // The mock file holds the results of one selection (Synthetic Simple Blind, Noise), as the
@@ -20,6 +22,7 @@ import type {
     RowVisibility,
 } from 'src/types/leaderboard';
 import { respond } from './respond';
+import { workspace, workspaceModel } from './workspace';
 
 // The bar of a rating spans this range, with the starting rating (1000) in the middle
 const RATING_BAR_MIN = 880;
@@ -27,6 +30,41 @@ const RATING_BAR_MAX = 1120;
 
 type MockVersion = (typeof mock.versions)[number];
 type MockResult = (typeof mock.base.results)[number];
+
+// Every version on the board: the mock versions, with the researcher's own versions as the
+// Studio has them now. A card created in the Studio has no votes and no metrics yet.
+function boardVersions(): { version: MockVersion; base: MockResult }[] {
+    const known = mock.versions.flatMap((version) => {
+        const base = mock.base.results.find((r) => r.versionId === version.id);
+        if (!base) {
+            throw new Error(`No results for "${version.id}"`);
+        }
+        if (!version.mine) {
+            return [{ version, base }];
+        }
+        const own = workspaceModel(version.id);
+        // Deleted in the Studio
+        if (!own) {
+            return [];
+        }
+        return [{ version: { ...version, published: own.visibility === 'published' }, base }];
+    });
+    const created = workspace.models
+        .filter((own) => !mock.versions.some((v) => v.id === own.id))
+        .map((own) => ({
+            version: {
+                id: own.id,
+                model: own.name,
+                versionLabel: own.version,
+                team: mock.versions.find((v) => v.mine)?.team ?? '',
+                mine: true,
+                published: own.visibility === 'published',
+                supersededBy: null,
+            },
+            base: { versionId: own.id, rating: null, votes: 0, metrics: {} } as MockResult,
+        }));
+    return [...known, ...created];
+}
 
 const metrics = mock.metrics as LeaderboardMetric[];
 const datasets = mock.datasets as LeaderboardDatasetOptions[];
@@ -82,7 +120,8 @@ function resultFor(result: MockResult, query: LeaderboardQuery, hasMetrics: bool
         votes: Math.round(result.votes * (1 + jitter(`${seed}/votes`) * 0.25)),
         metrics: Object.fromEntries(
             metrics
-                .filter(() => hasMetrics)
+                // A version without a metric report keeps none
+                .filter((metric) => hasMetrics && values[metric.key] !== undefined)
                 .map((metric) => [
                     metric.key,
                     roundTo(
@@ -141,17 +180,18 @@ export async function fetchLeaderboard(query: LeaderboardQuery): Promise<Leaderb
     }
 
     // The public board has published versions only. The workspace adds the private ones.
-    const shown = mock.versions.filter((v) => v.published || query.scope === 'workspace');
-    const shownIds = new Set(shown.map((v) => v.id));
+    const shown = boardVersions().filter(
+        ({ version }) => version.published || query.scope === 'workspace',
+    );
+    const shownIds = new Set(shown.map(({ version }) => version.id));
     const latest = shown.filter(
-        (v) => !query.latestOnly || v.supersededBy === null || !shownIds.has(v.supersededBy),
+        ({ version }) =>
+            !query.latestOnly ||
+            version.supersededBy === null ||
+            !shownIds.has(version.supersededBy),
     );
 
-    const unranked = latest.map((version): LeaderboardRow => {
-        const base = mock.base.results.find((r) => r.versionId === version.id);
-        if (!base) {
-            throw new Error(`No results for "${version.id}"`);
-        }
+    const unranked = latest.map(({ version, base }): LeaderboardRow => {
         const result = resultFor(base, query, options.hasMetrics);
         const share =
             result.rating === null

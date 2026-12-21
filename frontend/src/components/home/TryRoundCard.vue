@@ -1,5 +1,6 @@
 <template>
     <section
+        ref="card"
         class="try-round column no-wrap bg-surface border-subtle rounded-xl"
         :aria-label="t('home.round.label')"
     >
@@ -132,6 +133,11 @@ const router = useRouter();
 const player = usePlayerStore();
 const arena = useArenaStore();
 
+const card = ref<HTMLElement | null>(null);
+// The keys of the card work once the listener uses the card (a click or focus inside it),
+// until they use another part of the page. Before that, the keys scroll the page as usual.
+const keysActive = ref(false);
+
 // The listener's pick, set with a click or the keys 1, 2 and 3. Enter sends it.
 const pick = ref<ArenaChoice | null>(null);
 // The lane chosen before the first play
@@ -173,6 +179,8 @@ function track(): PlayerTrack {
         ],
         peaks: peaks.value,
         docked: false,
+        // The clip loops, as the steps of the page say
+        loops: true,
     };
 }
 
@@ -182,8 +190,6 @@ async function togglePlay() {
         return;
     }
     await player.load(track(), chosen.value);
-    // The clip loops, as the steps of the page say
-    player.setLoop(true);
 }
 
 async function select(lane: Lane) {
@@ -203,10 +209,18 @@ async function openArena() {
 
 const ORDER: Lane[] = ['input', 'a', 'b'];
 
+// The lanes take no focus, so the card follows where the listener clicks or tabs
+function onPointerOrFocus(event: Event) {
+    keysActive.value = event.target instanceof Node && card.value?.contains(event.target) === true;
+}
+
 // The keys of the card. Ignored while the visitor types in a field or presses a button.
 function onKeydown(event: KeyboardEvent) {
-    const target = event.target as HTMLElement;
-    if (target.closest('input, textarea, select, button, a, [contenteditable="true"]')) {
+    if (!keysActive.value || event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+    }
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('input, textarea, select, button, a, [contenteditable="true"]')) {
         return;
     }
     const index = ORDER.indexOf(selected.value);
@@ -227,9 +241,15 @@ function onKeydown(event: KeyboardEvent) {
     void action();
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown));
+onMounted(() => {
+    window.addEventListener('keydown', onKeydown);
+    window.addEventListener('pointerdown', onPointerOrFocus);
+    window.addEventListener('focusin', onPointerOrFocus);
+});
 onBeforeUnmount(() => {
     window.removeEventListener('keydown', onKeydown);
+    window.removeEventListener('pointerdown', onPointerOrFocus);
+    window.removeEventListener('focusin', onPointerOrFocus);
     // The clip belongs to this card: leaving the page stops it
     if (loaded.value) {
         player.unload();

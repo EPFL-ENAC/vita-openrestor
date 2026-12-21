@@ -59,8 +59,8 @@ export const arenaMessages = {
         fr: "Tant que le vote est à l'aveugle, chaque version montre la même forme d'onde illustrative : l'image ne peut pas trahir la réponse.",
     },
     'arena.stage.revealNote': {
-        en: 'Names revealed. Waveforms now show each version’s measured peaks. Demo audio is an FFmpeg stand-in.',
-        fr: "Noms révélés. Les formes d'onde montrent maintenant les crêtes mesurées de chaque version. L'audio de démonstration est un substitut FFmpeg.",
+        en: 'Names revealed. Waveforms now show each version’s measured peaks.',
+        fr: "Noms révélés. Les formes d'onde montrent maintenant les crêtes mesurées de chaque version.",
     },
 
     'arena.lane.input': {
@@ -242,7 +242,7 @@ export const arenaMessages = {
     },
     'arena.rail.rules': {
         en: 'Every confirmed rating earns 10 points, ties included. Regular at 250 pts, Specialist at 1,000, Expert at 2,500. Bronze, Silver and Gold badges at 15, 50 and 125 ratings per dataset.',
-        fr: 'Chaque évaluation confirmée rapporte 10 points, égalités comprises. Régulier à 250 pts, Spécialiste à 1 000, Expert à 2 500. Badges Bronze, Argent et Or à 15, 50 et 125 évaluations par jeu de données.',
+        fr: 'Chaque évaluation confirmée rapporte 10 points, égalités comprises. Régulier à 250 pts, Spécialiste à 1 000, Expert à 2 500. Badges Bronze, Argent et Or à 15, 50 et 125 évaluations par Dataset.',
     },
     'arena.rail.completed': {
         en: 'Completed rounds',
@@ -308,7 +308,7 @@ export const arenaMessages = {
     },
     'arena.study.banner.text': {
         en: 'Your choices count only in this study. They never change the public leaderboard.',
-        fr: 'Vos choix ne comptent que dans cette étude. Ils ne changent jamais le classement public.',
+        fr: 'Vos choix ne comptent que dans cette étude. Ils ne changent jamais le Leaderboard public.',
     },
     'arena.study.banner.noAccount': {
         en: 'No account needed',
@@ -410,7 +410,7 @@ export const arenaMessages = {
     },
     'arena.finished.text': {
         en: 'Thank you. Your {count} choices were added to this study. They do not change the public leaderboard.',
-        fr: 'Merci. Vos {count} choix ont été ajoutés à cette étude. Ils ne changent pas le classement public.',
+        fr: 'Merci. Vos {count} choix ont été ajoutés à cette étude. Ils ne changent pas le Leaderboard public.',
     },
     'arena.finished.action': {
         en: 'Try the public Arena',
