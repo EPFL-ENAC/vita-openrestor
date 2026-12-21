@@ -182,6 +182,7 @@ Each page group has its own folder in `components/` and its own files in `api/`,
 - The leaderboard page has a "My leaderboard" link button in place of the Public / My workspace switch, because the second choice opens another page (Studio · My leaderboard).
 - The split rows on the Datasets page have no download icon. The buttons of the dataset card are the only downloads.
 - The docs navigation lists pages only: Evaluation protocol, About and Privacy notice. The design also lists sections of pages and API keys (a Studio page). The sections stay in the "On this page" list, and the protocol page links to API keys.
+- The completed rounds in the Arena side panel are not links and have no chevron. The side panel is as high as the window and stays in view. The rounds, newest first, scroll inside it, and "See results" and the note stay visible at its bottom.
 - On the home page, the vote is the first Arena vote. After a pick, "Open the Arena" reads "Submit and continue to the Arena" and shows the Enter key cap. The Arena opens on the same clip, sends the vote and shows the reveal.
 - Players start at 0:00 with no played bars. The frames show a clip in the middle of playback.
 - The dark Arena reveal frame has a larger side panel than the light frame. Both themes use the content of the light frame.

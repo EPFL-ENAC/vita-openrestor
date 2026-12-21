@@ -16,6 +16,588 @@
         "pointsPerRating": 10,
         "completed": [
             {
+                "number": 100,
+                "clipTitle": "Test clip 6869d6",
+                "choice": "b",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 99,
+                "clipTitle": "Test clip fe86f7",
+                "choice": "b",
+                "listenerSplit": [55, 45]
+            },
+            {
+                "number": 98,
+                "clipTitle": "Test clip e3b724",
+                "choice": "b",
+                "listenerSplit": [65, 35]
+            },
+            {
+                "number": 97,
+                "clipTitle": "Test clip 573895",
+                "choice": "a",
+                "listenerSplit": [69, 31]
+            },
+            {
+                "number": 96,
+                "clipTitle": "Test clip ffcbd6",
+                "choice": "b",
+                "listenerSplit": [33, 67]
+            },
+            {
+                "number": 95,
+                "clipTitle": "Test clip 84954f",
+                "choice": "b",
+                "listenerSplit": [48, 52]
+            },
+            {
+                "number": 94,
+                "clipTitle": "Test clip e31544",
+                "choice": "a",
+                "listenerSplit": [67, 33]
+            },
+            {
+                "number": 93,
+                "clipTitle": "Test clip 69f430",
+                "choice": "b",
+                "listenerSplit": [68, 32]
+            },
+            {
+                "number": 92,
+                "clipTitle": "Test clip 447a29",
+                "choice": "a",
+                "listenerSplit": [69, 31]
+            },
+            {
+                "number": 91,
+                "clipTitle": "Test clip 068f8a",
+                "choice": "a",
+                "listenerSplit": [43, 57]
+            },
+            {
+                "number": 90,
+                "clipTitle": "Test clip c6f266",
+                "choice": "a",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 89,
+                "clipTitle": "Test clip f7496f",
+                "choice": "b",
+                "listenerSplit": [68, 32]
+            },
+            {
+                "number": 88,
+                "clipTitle": "Test clip 092f6f",
+                "choice": "a",
+                "listenerSplit": [47, 53]
+            },
+            {
+                "number": 87,
+                "clipTitle": "Test clip 99a86c",
+                "choice": "b",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 86,
+                "clipTitle": "Test clip 6ec614",
+                "choice": "tie",
+                "listenerSplit": [69, 31]
+            },
+            {
+                "number": 85,
+                "clipTitle": "Test clip a3a4bc",
+                "choice": "tie",
+                "listenerSplit": [34, 66]
+            },
+            {
+                "number": 84,
+                "clipTitle": "Test clip 525614",
+                "choice": "a",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 83,
+                "clipTitle": "Test clip fea040",
+                "choice": "tie",
+                "listenerSplit": [60, 40]
+            },
+            {
+                "number": 82,
+                "clipTitle": "Test clip 2f1f1b",
+                "choice": "a",
+                "listenerSplit": [34, 66]
+            },
+            {
+                "number": 81,
+                "clipTitle": "Test clip 7d8bb1",
+                "choice": "b",
+                "listenerSplit": [59, 41]
+            },
+            {
+                "number": 80,
+                "clipTitle": "Test clip b671e0",
+                "choice": "b",
+                "listenerSplit": [48, 52]
+            },
+            {
+                "number": 79,
+                "clipTitle": "Test clip 3af50f",
+                "choice": "a",
+                "listenerSplit": [54, 46]
+            },
+            {
+                "number": 78,
+                "clipTitle": "Test clip 878a14",
+                "choice": "a",
+                "listenerSplit": [47, 53]
+            },
+            {
+                "number": 77,
+                "clipTitle": "Test clip e06173",
+                "choice": "a",
+                "listenerSplit": [36, 64]
+            },
+            {
+                "number": 76,
+                "clipTitle": "Test clip 0b1369",
+                "choice": "tie",
+                "listenerSplit": [49, 51]
+            },
+            {
+                "number": 75,
+                "clipTitle": "Test clip a142e0",
+                "choice": "a",
+                "listenerSplit": [53, 47]
+            },
+            {
+                "number": 74,
+                "clipTitle": "Test clip 56e4ac",
+                "choice": "a",
+                "listenerSplit": [48, 52]
+            },
+            {
+                "number": 73,
+                "clipTitle": "Test clip 62cbf4",
+                "choice": "b",
+                "listenerSplit": [55, 45]
+            },
+            {
+                "number": 72,
+                "clipTitle": "Test clip 7a1281",
+                "choice": "a",
+                "listenerSplit": [70, 30]
+            },
+            {
+                "number": 71,
+                "clipTitle": "Test clip 3aa88f",
+                "choice": "a",
+                "listenerSplit": [41, 59]
+            },
+            {
+                "number": 70,
+                "clipTitle": "Test clip d335fe",
+                "choice": "b",
+                "listenerSplit": [61, 39]
+            },
+            {
+                "number": 69,
+                "clipTitle": "Test clip c0f438",
+                "choice": "a",
+                "listenerSplit": [35, 65]
+            },
+            {
+                "number": 68,
+                "clipTitle": "Test clip 369f5d",
+                "choice": "tie",
+                "listenerSplit": [54, 46]
+            },
+            {
+                "number": 67,
+                "clipTitle": "Test clip 52b91b",
+                "choice": "b",
+                "listenerSplit": [38, 62]
+            },
+            {
+                "number": 66,
+                "clipTitle": "Test clip 1df486",
+                "choice": "a",
+                "listenerSplit": [36, 64]
+            },
+            {
+                "number": 65,
+                "clipTitle": "Test clip b650b0",
+                "choice": "a",
+                "listenerSplit": [42, 58]
+            },
+            {
+                "number": 64,
+                "clipTitle": "Test clip 32bad0",
+                "choice": "a",
+                "listenerSplit": [43, 57]
+            },
+            {
+                "number": 63,
+                "clipTitle": "Test clip ea7ce2",
+                "choice": "a",
+                "listenerSplit": [54, 46]
+            },
+            {
+                "number": 62,
+                "clipTitle": "Test clip 20133d",
+                "choice": "b",
+                "listenerSplit": [47, 53]
+            },
+            {
+                "number": 61,
+                "clipTitle": "Test clip 252ad5",
+                "choice": "b",
+                "listenerSplit": [38, 62]
+            },
+            {
+                "number": 60,
+                "clipTitle": "Test clip 6a9a0f",
+                "choice": "tie",
+                "listenerSplit": [38, 62]
+            },
+            {
+                "number": 59,
+                "clipTitle": "Test clip f9e128",
+                "choice": "a",
+                "listenerSplit": [31, 69]
+            },
+            {
+                "number": 58,
+                "clipTitle": "Test clip 4d95fc",
+                "choice": "tie",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 57,
+                "clipTitle": "Test clip a292ed",
+                "choice": "a",
+                "listenerSplit": [62, 38]
+            },
+            {
+                "number": 56,
+                "clipTitle": "Test clip 2d22b7",
+                "choice": "a",
+                "listenerSplit": [42, 58]
+            },
+            {
+                "number": 55,
+                "clipTitle": "Test clip c4bfa1",
+                "choice": "b",
+                "listenerSplit": [32, 68]
+            },
+            {
+                "number": 54,
+                "clipTitle": "Test clip 2b4381",
+                "choice": "b",
+                "listenerSplit": [35, 65]
+            },
+            {
+                "number": 53,
+                "clipTitle": "Test clip ef1c22",
+                "choice": "a",
+                "listenerSplit": [51, 49]
+            },
+            {
+                "number": 52,
+                "clipTitle": "Test clip e435ed",
+                "choice": "tie",
+                "listenerSplit": [36, 64]
+            },
+            {
+                "number": 51,
+                "clipTitle": "Test clip 10c48a",
+                "choice": "a",
+                "listenerSplit": [34, 66]
+            },
+            {
+                "number": 50,
+                "clipTitle": "Test clip bcc8b0",
+                "choice": "tie",
+                "listenerSplit": [51, 49]
+            },
+            {
+                "number": 49,
+                "clipTitle": "Test clip 6c9e1c",
+                "choice": "a",
+                "listenerSplit": [59, 41]
+            },
+            {
+                "number": 48,
+                "clipTitle": "Test clip 97c599",
+                "choice": "a",
+                "listenerSplit": [40, 60]
+            },
+            {
+                "number": 47,
+                "clipTitle": "Test clip 5270ad",
+                "choice": "b",
+                "listenerSplit": [63, 37]
+            },
+            {
+                "number": 46,
+                "clipTitle": "Test clip 40a91e",
+                "choice": "b",
+                "listenerSplit": [55, 45]
+            },
+            {
+                "number": 45,
+                "clipTitle": "Test clip ddb3be",
+                "choice": "b",
+                "listenerSplit": [30, 70]
+            },
+            {
+                "number": 44,
+                "clipTitle": "Test clip d7b905",
+                "choice": "a",
+                "listenerSplit": [37, 63]
+            },
+            {
+                "number": 43,
+                "clipTitle": "Test clip 690f47",
+                "choice": "a",
+                "listenerSplit": [41, 59]
+            },
+            {
+                "number": 42,
+                "clipTitle": "Test clip 32da18",
+                "choice": "a",
+                "listenerSplit": [57, 43]
+            },
+            {
+                "number": 41,
+                "clipTitle": "Test clip 14e241",
+                "choice": "a",
+                "listenerSplit": [63, 37]
+            },
+            {
+                "number": 40,
+                "clipTitle": "Test clip 42af1b",
+                "choice": "a",
+                "listenerSplit": [68, 32]
+            },
+            {
+                "number": 39,
+                "clipTitle": "Test clip 705b2f",
+                "choice": "b",
+                "listenerSplit": [44, 56]
+            },
+            {
+                "number": 38,
+                "clipTitle": "Test clip 935c6a",
+                "choice": "tie",
+                "listenerSplit": [57, 43]
+            },
+            {
+                "number": 37,
+                "clipTitle": "Test clip e47a76",
+                "choice": "a",
+                "listenerSplit": [38, 62]
+            },
+            {
+                "number": 36,
+                "clipTitle": "Test clip 641da2",
+                "choice": "a",
+                "listenerSplit": [55, 45]
+            },
+            {
+                "number": 35,
+                "clipTitle": "Test clip 88a93e",
+                "choice": "b",
+                "listenerSplit": [40, 60]
+            },
+            {
+                "number": 34,
+                "clipTitle": "Test clip f078c9",
+                "choice": "b",
+                "listenerSplit": [65, 35]
+            },
+            {
+                "number": 33,
+                "clipTitle": "Test clip 526afc",
+                "choice": "a",
+                "listenerSplit": [70, 30]
+            },
+            {
+                "number": 32,
+                "clipTitle": "Test clip 084c1e",
+                "choice": "tie",
+                "listenerSplit": [58, 42]
+            },
+            {
+                "number": 31,
+                "clipTitle": "Test clip 282ff7",
+                "choice": "a",
+                "listenerSplit": [51, 49]
+            },
+            {
+                "number": 30,
+                "clipTitle": "Test clip 757c5e",
+                "choice": "b",
+                "listenerSplit": [47, 53]
+            },
+            {
+                "number": 29,
+                "clipTitle": "Test clip 973557",
+                "choice": "a",
+                "listenerSplit": [69, 31]
+            },
+            {
+                "number": 28,
+                "clipTitle": "Test clip 00d404",
+                "choice": "a",
+                "listenerSplit": [33, 67]
+            },
+            {
+                "number": 27,
+                "clipTitle": "Test clip 4b448b",
+                "choice": "a",
+                "listenerSplit": [66, 34]
+            },
+            {
+                "number": 26,
+                "clipTitle": "Test clip 2d1b89",
+                "choice": "b",
+                "listenerSplit": [44, 56]
+            },
+            {
+                "number": 25,
+                "clipTitle": "Test clip d97aac",
+                "choice": "a",
+                "listenerSplit": [31, 69]
+            },
+            {
+                "number": 24,
+                "clipTitle": "Test clip 4dc6b6",
+                "choice": "a",
+                "listenerSplit": [69, 31]
+            },
+            {
+                "number": 23,
+                "clipTitle": "Test clip eaffd9",
+                "choice": "b",
+                "listenerSplit": [46, 54]
+            },
+            {
+                "number": 22,
+                "clipTitle": "Test clip a82a91",
+                "choice": "b",
+                "listenerSplit": [48, 52]
+            },
+            {
+                "number": 21,
+                "clipTitle": "Test clip 5fae80",
+                "choice": "a",
+                "listenerSplit": [42, 58]
+            },
+            {
+                "number": 20,
+                "clipTitle": "Test clip 2fdc65",
+                "choice": "a",
+                "listenerSplit": [36, 64]
+            },
+            {
+                "number": 19,
+                "clipTitle": "Test clip aa99e5",
+                "choice": "a",
+                "listenerSplit": [32, 68]
+            },
+            {
+                "number": 18,
+                "clipTitle": "Test clip 54c676",
+                "choice": "a",
+                "listenerSplit": [66, 34]
+            },
+            {
+                "number": 17,
+                "clipTitle": "Test clip be537f",
+                "choice": "b",
+                "listenerSplit": [35, 65]
+            },
+            {
+                "number": 16,
+                "clipTitle": "Test clip 0a50ce",
+                "choice": "tie",
+                "listenerSplit": [61, 39]
+            },
+            {
+                "number": 15,
+                "clipTitle": "Test clip 2153bf",
+                "choice": "b",
+                "listenerSplit": [35, 65]
+            },
+            {
+                "number": 14,
+                "clipTitle": "Test clip b8b953",
+                "choice": "b",
+                "listenerSplit": [51, 49]
+            },
+            {
+                "number": 13,
+                "clipTitle": "Test clip 220667",
+                "choice": "a",
+                "listenerSplit": [50, 50]
+            },
+            {
+                "number": 12,
+                "clipTitle": "Test clip a0eb9c",
+                "choice": "b",
+                "listenerSplit": [43, 57]
+            },
+            {
+                "number": 11,
+                "clipTitle": "Test clip e38326",
+                "choice": "tie",
+                "listenerSplit": [58, 42]
+            },
+            {
+                "number": 10,
+                "clipTitle": "Test clip d59bdb",
+                "choice": "b",
+                "listenerSplit": [60, 40]
+            },
+            {
+                "number": 9,
+                "clipTitle": "Test clip 280081",
+                "choice": "a",
+                "listenerSplit": [38, 62]
+            },
+            {
+                "number": 8,
+                "clipTitle": "Test clip 3bd11f",
+                "choice": "b",
+                "listenerSplit": [34, 66]
+            },
+            {
+                "number": 7,
+                "clipTitle": "Test clip 066f5b",
+                "choice": "a",
+                "listenerSplit": [56, 44]
+            },
+            {
+                "number": 6,
+                "clipTitle": "Test clip 290fca",
+                "choice": "tie",
+                "listenerSplit": [40, 60]
+            },
+            {
+                "number": 5,
+                "clipTitle": "Test clip 4c1b5f",
+                "choice": "a",
+                "listenerSplit": [50, 50]
+            },
+            {
+                "number": 4,
+                "clipTitle": "Test clip 71523b",
+                "choice": "a",
+                "listenerSplit": [46, 54]
+            },
+            {
                 "number": 3,
                 "clipTitle": "Test clip 38e22d",
                 "choice": "b",
@@ -35,7 +617,7 @@
             }
         ]
     },
-    "firstRoundNumber": 4,
+    "firstRoundNumber": 101,
     "rounds": [
         {
             "id": "cantiga-99",

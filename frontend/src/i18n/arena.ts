@@ -264,10 +264,6 @@ export const arenaMessages = {
         en: 'Listeners {a} / {b}',
         fr: 'Auditeurs {a} / {b}',
     },
-    'arena.rail.openRound': {
-        en: 'Round {n}, {clip}',
-        fr: 'Manche {n}, {clip}',
-    },
     'arena.rail.results': {
         en: 'See results',
         fr: 'Voir les résultats',

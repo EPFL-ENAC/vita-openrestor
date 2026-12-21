@@ -53,31 +53,24 @@
             <p class="text-body-sm text-tertiary">{{ t('arena.rail.rules') }}</p>
         </div>
 
-        <div class="column no-wrap">
+        <div class="session-rail__rounds column no-wrap">
             <span class="text-label-md text-secondary">{{ t('arena.rail.completed') }}</span>
-            <p
-                v-if="session.completed.length === 0"
-                class="session-rail__empty text-body-sm text-tertiary"
-            >
-                {{ t('arena.rail.noRound') }}
-            </p>
-            <completed-round-row
-                v-for="round in session.completed"
-                :key="round.number"
-                :round="round"
-                interactive
-                :aria-label="t('arena.rail.openRound', { n: round.number, clip: round.clipTitle })"
-                @click="notice.preview()"
+            <completed-round-list
+                class="session-rail__list"
+                :rounds="session.completed"
+                :empty-text="t('arena.rail.noRound')"
             />
         </div>
 
-        <app-button
-            class="self-start"
-            :label="t('arena.rail.results')"
-            :to="{ name: 'leaderboard' }"
-        />
-
-        <p class="text-body-sm text-tertiary">{{ t('arena.rail.note') }}</p>
+        <!-- Stays at the bottom of the panel: the list above scrolls -->
+        <div class="column no-wrap session-rail__foot">
+            <app-button
+                class="self-start"
+                :label="t('arena.rail.results')"
+                :to="{ name: 'leaderboard' }"
+            />
+            <p class="text-body-sm text-tertiary">{{ t('arena.rail.note') }}</p>
+        </div>
     </aside>
 </template>
 
@@ -86,9 +79,8 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AppButton from 'components/AppButton.vue';
 import AppIcon from 'components/AppIcon.vue';
-import CompletedRoundRow from 'components/arena/CompletedRoundRow.vue';
+import CompletedRoundList from 'components/arena/CompletedRoundList.vue';
 import ProgressLine from 'components/arena/ProgressLine.vue';
-import { useNotice } from 'src/composables/useNotice';
 import type { ArenaSession } from 'src/types/arena';
 import { formatNumber } from 'src/utils/format';
 
@@ -101,7 +93,6 @@ const props = defineProps<{
 }>();
 
 const { t, locale } = useI18n();
-const notice = useNotice();
 
 const profile = computed(() => props.session.profile);
 const points = computed(() => props.confirmedPoints ?? props.session.points);
@@ -127,6 +118,17 @@ const points = computed(() => props.confirmedPoints ?? props.session.points);
     }
 
     // A badge not earned yet is grey
+    // Takes the height left in the panel; the list in it scrolls
+    &__rounds {
+        flex: 1 1 0;
+        min-height: 160px;
+    }
+
+    &__foot {
+        flex-shrink: 0;
+        gap: var(--or-space-24);
+    }
+
     &__badge {
         gap: var(--or-space-4);
         height: 28px;
@@ -140,14 +142,24 @@ const points = computed(() => props.confirmedPoints ?? props.session.points);
             color: var(--or-status-warning-text);
         }
     }
-
-    &__empty {
-        padding: var(--or-space-12) 0;
-    }
 }
 
 // Texts with a bullet keep the two spaces on each side of it, as in the design
 .arena-pre {
     white-space: pre-wrap;
+}
+
+// Under the comparison (narrow window) the panel has no fixed height: the list keeps a height
+// of its own and scrolls
+@media (max-width: $breakpoint-sm-max) {
+    .session-rail__rounds {
+        flex: none;
+        min-height: 0;
+    }
+
+    .session-rail__list {
+        flex: none;
+        max-height: 480px;
+    }
 }
 </style>
